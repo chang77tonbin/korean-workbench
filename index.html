@@ -392,6 +392,93 @@ background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,no-repeat,no-repe
 .qrevstem{margin-top:5px;font-size:17px;font-weight:900;line-height:1.6}
 .qrevans{margin-top:7px;font-weight:900;color:#2e7d46}
 .qrevexp{margin-top:5px;font-size:13.5px;line-height:1.7;color:#5c4d3a}
+
+/* ===== 紧凑版：页面缩短、选项不再吸底遮盖卡片 ===== */
+.wrap{padding:8px 12px 84px}
+.guardian{margin:0 0 6px;gap:8px}
+.g-stage{width:74px;height:74px}
+.g-info{padding:7px 10px;border-radius:16px;gap:8px}
+.g-info img{width:38px;height:38px}
+.g-info b{font-size:14px}
+.g-info .grole{font-size:10.5px}
+.g-info p{font-size:12px;line-height:1.4;margin-top:1px}
+@media(max-width:430px){.g-stage{width:68px;height:68px}.g-info img{width:34px;height:34px}}
+.decktop{gap:7px}.decktop h2{font-size:17px}
+.decktop img.ghead{width:32px;height:32px}
+.decktop .sheetbtn{padding:7px 13px}
+.deckprog{height:6px;margin:6px 0 0}
+.bigcard{padding:16px 16px 14px;margin-top:8px;min-height:0;border-radius:26px}
+.prompt{margin-top:4px;line-height:1.15}
+.psub{margin-top:5px;font-size:14px}
+.bigplay{margin:11px auto 0;padding:11px 26px;font-size:16px}
+.writebtn{margin-top:9px;padding:8px 18px;font-size:14px}
+.bigcard .deckq{margin-top:11px;font-size:15px}
+.bigcard .hint{margin-top:6px}
+.thumbzone{position:static;padding:10px 0 0;background:none}
+.deckopts{gap:8px}
+.deckopts button{min-height:52px;padding:10px 13px;font-size:16px;border-radius:16px}
+.deckopts.scenes button{min-height:60px}
+.decknav{margin-top:8px}
+.decknav .prevb{padding:11px 14px}.decknav .nextb{padding:11px 18px}
+.card{padding:20px 16px 18px;margin-top:8px}
+.q{margin:12px 0 8px}
+.opts{gap:8px;margin-top:10px}
+.opts button{padding:12px 14px}
+.mascots .hm{max-width:78px}
+h1{font-size:22px;margin:2px 0 0}
+.stats{margin:8px 0;gap:6px}.stat{padding:7px 4px;border-radius:13px}.stat b{font-size:17px}
+.offline{padding:10px 12px;border-radius:15px}
+.headstrip{margin:8px 0 0}
+h2{margin:14px 0 6px}
+.tabs{padding:6px 6px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.tabs button{padding:6px 1px;white-space:nowrap}
+@media(max-width:430px){.tabs button{font-size:11px}}
+.boardpanel{min-height:0;padding:13px 12px 14px;margin-top:8px}
+.tile{min-height:64px}
+.qopts{gap:8px;margin-top:12px}.qopts button{padding:12px 14px}
+.qstem{font-size:19px;margin-top:8px}
+/* ===== 答对/答错强反馈 ===== */
+.deckopts button.right,.opts button.right,.qopts button.right{background:#d9f2d9!important;border-color:#2e9e52!important;outline:3px solid #2e9e52;color:#14532d;font-weight:900;animation:fx-pop .55s cubic-bezier(.2,1.6,.4,1)}
+.deckopts button.wrong,.opts button.wrong,.qopts button.wrong{background:#ffd2d2!important;border-color:#d92d20!important;outline:3px solid #d92d20;color:#7a1208;font-weight:900;animation:fx-shake .55s ease}
+.tile.bad{background:#ffc9c9!important;outline:3px solid #d92d20;animation:fx-shake .55s ease}
+.tile.done{animation:fx-pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fx-pop{0%{transform:scale(1)}35%{transform:scale(1.07)}65%{transform:scale(.98)}100%{transform:scale(1)}}
+@keyframes fx-shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px) rotate(-1deg)}35%{transform:translateX(9px) rotate(1deg)}55%{transform:translateX(-7px)}75%{transform:translateX(7px)}90%{transform:translateX(-3px)}}
+.fxwrap{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
+.fxwrap.bad{background:radial-gradient(ellipse at center,transparent 52%,rgba(217,45,32,.30) 100%);animation:fx-flash .9s ease forwards}
+@keyframes fx-flash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+.fx-mascot{position:absolute;left:50%;bottom:9dvh;width:min(168px,44vw);transform:translateX(-50%);filter:drop-shadow(0 14px 16px rgba(0,0,0,.28))}
+.fxwrap.good .fx-mascot{animation:fx-jump 1.35s cubic-bezier(.2,1.4,.4,1) forwards}
+.fxwrap.bad .fx-mascot{animation:fx-droop 1.15s ease forwards}
+.fxwrap.mini .fx-mascot{width:min(104px,30vw);bottom:12dvh}
+@keyframes fx-jump{0%{transform:translate(-50%,115%) scale(.7);opacity:0}22%{transform:translate(-50%,-16%) scale(1.06);opacity:1}38%{transform:translate(-50%,2%) scale(.97)}55%{transform:translate(-50%,-11%) scale(1.03)}72%{transform:translate(-50%,0)}86%{opacity:1}100%{transform:translate(-50%,24%);opacity:0}}
+@keyframes fx-droop{0%{transform:translate(-50%,115%) rotate(0);opacity:0}20%{transform:translate(-50%,0) rotate(-4deg);opacity:1}35%{transform:translate(-50%,0) rotate(5deg)}50%{transform:translate(-50%,3%) rotate(-5deg)}65%{transform:translate(-50%,5%) rotate(3deg)}82%{opacity:1}100%{transform:translate(-50%,32%) rotate(-3deg);opacity:0}}
+.fx-badge{position:absolute;left:50%;top:16dvh;transform:translateX(-50%);white-space:nowrap;font-size:clamp(24px,7vw,36px);font-weight:900;padding:12px 26px;border-radius:99px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.fxwrap.good .fx-badge{background:linear-gradient(135deg,#2e9e52,#57c96b);animation:fx-badge-in 1.35s cubic-bezier(.2,1.6,.4,1) forwards}
+.fxwrap.bad .fx-badge{background:linear-gradient(135deg,#d92d20,#f04438);animation:fx-badge-shake 1.15s ease forwards}
+.fxwrap.mini .fx-badge{top:12dvh;font-size:clamp(19px,5.5vw,26px);padding:9px 20px}
+@keyframes fx-badge-in{0%{transform:translateX(-50%) scale(.3) rotate(-8deg);opacity:0}25%{transform:translateX(-50%) scale(1.14) rotate(2deg);opacity:1}42%{transform:translateX(-50%) scale(1)}82%{opacity:1}100%{transform:translateX(-50%) translateY(-16px) scale(.96);opacity:0}}
+@keyframes fx-badge-shake{0%{transform:translateX(-50%) scale(.4);opacity:0}18%{transform:translateX(-54%) scale(1.1);opacity:1}32%{transform:translateX(-46%)}46%{transform:translateX(-53%)}60%{transform:translateX(-47%)}74%{transform:translateX(-50%)}86%{opacity:1}100%{transform:translateX(-50%) translateY(10px);opacity:0}}
+.fx-burst{position:absolute;width:0;height:0}
+.fx-spark{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4px;border-radius:3px;animation:fx-spark 1.05s cubic-bezier(.1,.8,.3,1) forwards}
+.fx-spark.star{background:transparent!important;font-size:19px;line-height:1;width:auto;height:auto;margin:-9px;font-weight:900}
+@keyframes fx-spark{0%{transform:translate(0,0) scale(1) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.35) rotate(220deg);opacity:0}}
+.fx-ring{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px;border:4px solid var(--rc);border-radius:50%;animation:fx-ring .85s ease-out forwards}
+@keyframes fx-ring{0%{transform:scale(.4);opacity:.95}100%{transform:scale(9);opacity:0}}
+.fx-drop{position:absolute;top:-30px;width:11px;height:16px;border-radius:50% 50% 60% 60%/40% 40% 70% 70%;background:rgba(90,150,220,.85);animation:fx-rain .95s ease-in forwards}
+@keyframes fx-rain{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(46dvh);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fx-mascot,.fx-badge,.fx-spark,.fx-ring,.fx-drop,.deckopts button.right,.deckopts button.wrong,.opts button.right,.opts button.wrong,.qopts button.right,.qopts button.wrong,.tile.bad,.tile.done{animation:none!important}}
+
+/* ===== 章节目录：六模块入口，40音在前，点进对应模块 ===== */
+.modlist{display:grid;gap:8px;margin-top:8px}
+.modcard{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.92);box-shadow:0 7px 18px rgba(90,80,60,.10)}
+.modcard img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.14)}
+.modcard .mmain{flex:1;min-width:0}
+.modcard .mname{font-size:16.5px;font-weight:900;display:block}
+.modcard .mdesc{font-size:12.5px;color:var(--muted);font-weight:600;display:block;margin-top:1px;line-height:1.45}
+.modcard .mgo{flex:none;font-size:19px;font-weight:900;color:var(--accent)}
+.modcard .mnum{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:900;color:#fff;background:var(--accent)}
+.kpop .slowsay{display:block;margin-top:11px;padding:11px 18px;border-radius:99px;font-size:15px}
 </style>
 </head>
 <body>
@@ -474,13 +561,13 @@ function playFile(file,text,btn){
     }catch(e){speakFallback(text,btn);}
   }else speakFallback(text,btn);
 }
-function speakFallback(text,btn){
+function speakFallback(text,btn,rate){
   stopMark();
   if(!text||!("speechSynthesis" in window))return;
   try{
     speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(text);
-    u.lang="ko-KR";u.rate=.85;u.pitch=1;
+    u.lang="ko-KR";u.rate=rate||.85;u.pitch=1;
     var vs=speechSynthesis.getVoices()||[],pick=null;
     for(var i=0;i<vs.length;i++){if(/^ko/i.test(vs[i].lang)&&/yuna|sunhi|injoon|heami/i.test(vs[i].name)){pick=vs[i];break;}}
     if(!pick)for(var j=0;j<vs.length;j++){if(/^ko/i.test(vs[j].lang)){pick=vs[j];break;}}
@@ -489,6 +576,12 @@ function speakFallback(text,btn){
   }catch(e){}
 }
 if("speechSynthesis" in window){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};}catch(e){}}
+function speakSlow(text,btn){
+  try{player.pause();}catch(e){}
+  if(btn){var old=btn.textContent;btn.textContent="慢速播放中…";
+    setTimeout(function(){btn.textContent=old;},Math.max(1800,text.length*260));}
+  speakFallback(text,null,.52);
+}
 function preloadFiles(files){
   if(files&&files.length){try{initAudio();}catch(e){}}
 }
@@ -497,18 +590,12 @@ document.addEventListener("click",function(e){
   if(b){playFile(b.getAttribute("data-play")||null,b.getAttribute("data-text")||"",b);}
 });
 
-/* ---------- 离线：读音与形象已内嵌，无需下载离线包 ---------- */
-function cacheOffline(btn){
-  var msg=document.getElementById("cachemsg");
-  if(msg)msg.textContent="全部读音和椅孙形象已经内嵌在这个页面里，不用下载离线包。把页面存到主屏幕，断网打开也能学、能听读音（B站视频需要网络）。";
-  btn.textContent="已内嵌 ✓";
-}
 
 /* ---------- 视图 ---------- */
 var view="home",stageFilter="all",sourceFilter="all",query="";
 var openFold={intro:true};
 var session=null,match=null;
-var TABS=[["home","章节目录"],["words","单词"],["grammar","语法"],["scenes","句子"],["intro","40音·音变"],["match","消消乐"],["review","复习"]];
+var TABS=[["home","章节目录"],["intro","40音·音变"],["words","单词"],["grammar","语法"],["scenes","句子"],["match","消消乐"],["review","复习"]];
 function renderTabs(){
   document.getElementById("tabs").innerHTML=TABS.map(function(t){
     var dots={home:"#4f9fd0",words:"#e0527e",grammar:"#d9a91e",scenes:"#dd8438",intro:"#7a6fc0",match:"#d94f70",review:"#43965a"};
@@ -535,6 +622,44 @@ function guardianHTML(key){
   +'<span class="g-prop p1">'+g.p1+'</span><span class="g-prop p2">'+g.p2+'</span></div>'
   +'<div class="g-info"><img src="'+IMG["head-"+g.m]+'" alt=""><div><span class="grole">'+g.role+'</span><b>'+g.name+'守着这一页</b><p>'+g.line+'</p></div></div></div>';
 }
+
+/* ---------- 答对烟花 / 答错动效：椅孙跳出来 ---------- */
+function fxMascot(key){
+  var map={words:"words",grammar:"grammar",scenes:"scenes",sounds:"intro",changes:"intro",intro:"intro",match:"match",review:"review"};
+  var g=GUARDIANS[map[key]];return g?g.m:MASCOTS[Math.floor(Math.random()*MASCOTS.length)];
+}
+function celebrate(ok,key,mini,label){
+  try{if(navigator.vibrate)navigator.vibrate(ok?[35,45,35]:140);}catch(e){}
+  var old=document.querySelector(".fxwrap");if(old)old.remove();
+  var wrap=document.createElement("div");
+  wrap.className="fxwrap "+(ok?"good":"bad")+(mini?" mini":"");
+  wrap.setAttribute("aria-hidden","true");
+  var html='<div class="fx-badge">'+esc(label||(ok?"✓ 맞아요! 答对了":"✗ 아쉬워요 答错了"))+'</div>'
+    +'<img class="fx-mascot" src="'+IMG["angel-"+fxMascot(key)]+'" alt="">';
+  var colors=["#ffcf3f","#ff6b9d","#4f9fd0","#57c96b","#b388ff","#ff8a3d"];
+  if(ok){
+    var bursts=mini?[[50,34]]:[[24,26],[50,18],[76,26],[38,40],[64,40]];
+    bursts.forEach(function(pos,bi){
+      html+='<span class="fx-burst" style="left:'+pos[0]+'%;top:'+pos[1]+'dvh">';
+      html+='<i class="fx-ring" style="--rc:'+colors[bi%colors.length]+';animation-delay:'+(bi*0.13)+'s"></i>';
+      var n=mini?16:20;
+      for(var i=0;i<n;i++){
+        var ang=(Math.PI*2*i)/n+bi*0.35,dist=(mini?74:104)+((i*37)%46);
+        var dx=Math.round(Math.cos(ang)*dist),dy=Math.round(Math.sin(ang)*dist+34);
+        if(i%5===0)html+='<i class="fx-spark star" style="color:'+colors[(bi+i)%colors.length]+';--dx:'+dx+'px;--dy:'+dy+'px;animation-delay:'+(bi*0.13)+'s">★</i>';
+        else html+='<i class="fx-spark" style="background:'+colors[(bi+i)%colors.length]+';--dx:'+dx+'px;--dy:'+dy+'px;animation-delay:'+(bi*0.13)+'s"></i>';
+      }
+      html+='</span>';
+    });
+  }else{
+    for(var d=0;d<(mini?7:13);d++){
+      html+='<i class="fx-drop" style="left:'+(6+d*7.4)+'%;animation-delay:'+((d%5)*0.09)+'s"></i>';
+    }
+  }
+  wrap.innerHTML=html;
+  document.body.appendChild(wrap);
+  setTimeout(function(){if(wrap.parentNode)wrap.remove();},mini?950:(ok?1450:1250));
+}
 function bindTilt(){
   Array.prototype.forEach.call(document.querySelectorAll("[data-tilt]"),function(el){
     function move(e){
@@ -555,16 +680,10 @@ function header(){
   +'<div class="stats"><div class="stat"><b>'+learned()+'</b><span>已学卡片</span></div>'
   +'<div class="stat"><b>'+mastered()+'</b><span>已掌握</span></div>'
   +'<div class="stat"><b>'+due+'</b><span>待复习</span></div>'
-  +'<div class="stat"><b>'+CARDS.length+'</b><span>全部卡片</span></div></div>'
-  +'<div class="offline"><p id="cachemsg">全部读音和椅孙形象已经内嵌在这个页面里，断网打开也能学、能听读音。B站视频需要网络。</p>'
-  +'<button class="primary" id="cachebtn">已内嵌</button></div>'
-  +'<div class="headstrip">'+["words","grammar","scenes","intro","match","review"].map(function(k){var g=GUARDIANS[k];return '<button data-goto="'+k+'" aria-label="去'+g.name+'守的页面"><img src="'+IMG["head-"+g.m]+'" alt="'+g.name+'"></button>';}).join("")+'</div>';
+  +'<div class="stat"><b>'+CARDS.length+'</b><span>全部卡片</span></div></div>';
 }
-function sourcePill(src){
-  if(!src)return "";
-  var cls=src.indexOf("延世")>=0&&src.indexOf("首尔大")>=0?"both":(src.indexOf("首尔大")===0?"snu":"");
-  return '<span class="pill '+cls+'">'+esc(src)+'</span>';
-}
+function sourcePill(src){return "";}
+function cleanLabel(s){return String(s||"").replace(/^(延世|首尔大)\d+(\s*·\s*(延世|首尔大)\d+)?\s*·\s*/,"");}
 function groupsOf(cards){
   var map={},order=[];
   cards.forEach(function(c){
@@ -579,7 +698,7 @@ function seriesRank(src){if(!src)return 2;if(src.indexOf("延世")===0&&src.inde
 function groupRow(g){
   var done=g.cards.filter(function(c){return state(c.id).seen>0;}).length;
   var pct=Math.round(done/g.cards.length*100);
-  return '<div class="group"><div class="gmain"><div class="gname">'+sourcePill(g.source)+esc(g.group)+'</div>'
+  return '<div class="group"><div class="gmain"><div class="gname">'+esc(cleanLabel(g.group))+'</div>'
   +'<div class="gmeta">'+STAGES[g.stage]+' · '+g.cards.length+'张 · 已学'+done+'张</div>'
   +'<div class="prog"><i style="width:'+pct+'%"></i></div></div>'
   +'<button class="primary" data-study="'+esc(g.stage+"|"+g.group+"|"+(g.source||""))+'">学这一组</button></div>';
@@ -597,19 +716,24 @@ function foldSection(key,title,desc,groups){
   return html+'</section>';
 }
 function homeHTML(){
-  var html=header();
-  html+='<h2>章节目录</h2>';
-  html+=foldSection("intro","入门先行 · 40音与音变","先把40音读顺，再看8条音变：写出来和读出来不一样的地方都在这里。",
-    groupsOf(CARDS.filter(function(c){return c.stage==="sounds"||c.stage==="changes";})));
-  for(var v=1;v<=6;v++){
-    var gs=groupsOf(CARDS.filter(function(c){return volOf(c.source)===v&&(c.stage==="words"||c.stage==="grammar"||c.stage==="scenes");}));
-    gs.sort(function(a,b){
-      var sr=seriesRank(a.source)-seriesRank(b.source);if(sr)return sr;
-      var st={words:0,grammar:1,scenes:2};return st[a.stage]-st[b.stage];
-    });
-    html+=foldSection("vol"+v,"第"+v+"册","",gs);
-  }
-  html+='<p class="note" style="margin-top:18px">说明：这是按两套书1–6册章节顺序整理的核心精选卡片，例句自编，不是两套教材的原文逐字全收。</p>';
+  function cnt(stages){var cs=CARDS.filter(function(c){return stages.indexOf(c.stage)>=0;});
+    return cs.length+" 张 · 学过 "+cs.filter(function(c){return state(c.id).seen>0;}).length+" 张";}
+  var unlocked=Math.max(1,Math.min(1000,store.game.unlocked||1));
+  var mods=[
+    ["intro","40音 · 音变","先把40音读顺，再看8条音变 · "+cnt(["sounds","changes"])],
+    ["words","单词速背","一张一张刷，选意思 · "+cnt(["words"])],
+    ["grammar","语法速记","一条一条过，配例句 · "+cnt(["grammar"])],
+    ["scenes","句子场景","开口说，敬语半语一起记 · "+cnt(["scenes"])],
+    ["match","消消乐","配对爬椅孙大树 · 已解锁 "+unlocked+"/1000 关"],
+    ["review","复习","到期卡片收在这里 · 待复习 "+dueList().length+" 张"]
+  ];
+  var html=header()+'<h2>章节目录</h2><div class="modlist">'
+  +mods.map(function(m,i){var g=GUARDIANS[m[0]];
+    return '<button class="modcard" data-goto="'+m[0]+'"><span class="mnum">'+(i+1)+'</span>'
+    +'<img src="'+IMG["head-"+g.m]+'" alt="'+g.name+'">'
+    +'<span class="mmain"><span class="mname">'+m[1]+'</span><span class="mdesc">'+m[2]+'</span></span>'
+    +'<span class="mgo">›</span></button>';}).join("")
+  +'</div>';
   return html;
 }
 /* ---------- 刷卡页：单词/语法/句子统一大玻璃卡，左滑下一张、右滑上一张 ---------- */
@@ -618,7 +742,7 @@ function promptStyle(c){
   var s=String(c.prompt),u=0;
   for(var i=0;i<s.length;i++)u+=/[\u1100-\u11FF\u2E80-\u9FFF\uA960-\uA97F\uAC00-\uD7AF\uF900-\uFAFF\uFF00-\uFF60]/.test(s[i])?1:0.55;
   u=Math.max(u,1);
-  var cap=c.stage==="scenes"?46:u<=2?108:u<=3?92:u<=5?76:u<=8?58:u<=12?46:38;
+  var cap=c.stage==="scenes"?38:u<=2?78:u<=3?72:u<=5?62:u<=8?50:u<=12?40:34;
   return "font-size:min("+cap+"px,calc((100vw - 84px)/"+u.toFixed(2)+"))";
 }
 function initDeck(stage){
@@ -651,6 +775,7 @@ function answerDeck(choice){
   if(!correct)deck.cards.splice(Math.min(deck.index+4,deck.cards.length),0,c);
   deck.pop=true;
   saveDeckPos();render();
+  celebrate(correct,deck.stage,false,correct?"✓ 맞아요! 答对了":(choice===null?"没关系，先记住它":"✗ 아쉬워요 答错了"));
   if(c.audio&&!cardVideo(c))playFile(c.audio,c.audioText,document.querySelector(".bigplay"));
 }
 function openDeckAt(stage,cardId){
@@ -676,7 +801,7 @@ function sheetHTML(stage,c){
       var learned=g.cards.filter(function(x){return state(x.id).seen>0;}).length;
       var cur=c.group===g.group&&(c.source||"")===(g.source||"");
       html+='<button class="sheetrow" data-jump-group="'+esc(g.group+"|"+(g.source||""))+'"><span class="smain">'
-      +'<span class="sname">'+sourcePill(g.source)+esc(g.group)+(cur?' <span class="pill">正在刷</span>':"")+'</span>'
+      +'<span class="sname">'+esc(cleanLabel(g.group))+(cur?' <span class="pill">正在刷</span>':"")+'</span>'
       +'<span class="smeta" style="display:block">'+g.cards.length+' 张'+(learned?' · 学过 '+learned:"")+'</span></span><span>›</span></button>';
     });
   }
@@ -696,9 +821,9 @@ function deckHTML(stage){
   +'<button class="sheetbtn" data-open-sheet="1">章节 ▾</button></div>'
   +'<div class="deckprog"><i style="width:'+Math.round((deck.index+1)/deck.cards.length*100)+'%"></i></div>'
   +'<section class="bigcard glass" id="bigcard" aria-label="'+esc(c.prompt)+'">'
-  +'<div>'+sourcePill(c.source)+'<span class="pill">'+esc(c.group)+'</span></div>'
+  +'<div><span class="pill">'+esc(cleanLabel(c.group))+'</span></div>'
   +'<div class="prompt" style="'+promptStyle(c)+'">'+esc(c.prompt)+'</div>'
-  +(c.sub?'<div class="psub">'+esc(c.sub)+'</div>':"")
+  +((c.sub&&cleanLabel(c.sub)!==cleanLabel(c.group))?'<div class="psub">'+esc(cleanLabel(c.sub))+'</div>':"")
   +'<button class="bigplay" data-play="'+esc(c.audio||"")+'" data-text="'+esc(c.audioText)+'">🔊 '+(stage==="words"?"读音":"听例句")+'</button>'
   +(stage==="words"?'<button class="writebtn" data-write="'+esc(c.prompt)+'" data-write-audio="'+esc(c.audio||"")+'" data-write-say="'+esc(c.audioText)+'">✎ 手写练习这个词</button>':"")
   +'<div class="deckq">'+esc(c.q)+'</div>'
@@ -757,7 +882,7 @@ document.addEventListener("keydown",function(e){
   else if(e.key==="ArrowRight")deckNext();
 });
 function wordRow(c){
-  return '<div class="wordrow"><div class="w"><div class="ko">'+esc(c.prompt)+'</div><div class="zh">'+sourcePill(c.source)+esc(c.meaning||c.sub||"")+'</div></div>'
+  return '<div class="wordrow"><div class="w"><div class="ko">'+esc(c.prompt)+'</div><div class="zh">'+esc(c.meaning||cleanLabel(c.sub||""))+'</div></div>'
   +'<button class="play" data-play="'+esc(c.audio||"")+'" data-text="'+esc(c.audioText)+'" aria-label="听读音">▶</button>'
   +((c.stage==="sounds"||c.stage==="words")?'<button data-write="'+esc(c.prompt)+'" data-write-audio="'+esc(c.audio||"")+'" data-write-say="'+esc(c.audioText)+'" aria-label="手写练习">✎</button>':"")
   +'<button data-open="'+c.id+'">学</button></div>';
@@ -1458,6 +1583,7 @@ function drawMatch(){
     +(match.level<LEVELS?'<button class="primary" data-level="'+(match.level+1)+'">下一关 ›</button>':'<button class="primary" data-level="'+LEVELS+'">再爬一次树顶</button>')
     +'</div>';
     el.innerHTML=html;
+    if(!match.celebrated){match.celebrated=true;celebrate(true,"match",false,"★ 过关啦!");}
     var sc=document.getElementById("sumscroll"),dots=document.getElementById("sumdots");
     if(sc&&dots)sc.addEventListener("scroll",function(){
       var card=sc.querySelector(".sumcard");if(!card)return;
@@ -1548,13 +1674,14 @@ function kpopHTML(c,auto,noVideo){
   var k=c.kpop;
   return '<div class="kpop"><div class="meta">歌词例句 · '+esc(k.artist)+'《'+esc(k.song)+'》 · 点单词听发音</div>'
   +'<div class="line">'+koTokens(k.line,k.surface)+'</div><div>'+esc(k.zh)+'</div>'
+  +'<button class="primary slowsay" data-slow-say="'+esc(k.line)+'">🐢 慢速播放完整句子</button>'
   +(k.bvid&&noVideo?'<div class="meta">视频在上面播放中。</div>':k.bvid?(auto?videoHTML(c,true):'<button class="primary" data-video="'+k.bvid+'" data-start="'+k.start+'">▶ 听这一句（视频在卡里播）</button><div class="video-slot"></div>')
           :'<div class="meta">这一句暂时没有可内嵌的视频，只看歌词记。</div>')
   +'</div>';
 }
 function detailHTML(c,auto,noVideo){
   var html='<div class="detail"><div class="dt">'+esc(c.title)+'</div>';
-  c.lines.forEach(function(l){html+='<div><span class="lab">'+esc(l.label)+'：</span>'+esc(l.text)+'</div>';});
+  c.lines.forEach(function(l){if(l.label==="出处")return;html+='<div><span class="lab">'+esc(l.label)+'：</span>'+esc(l.text)+'</div>';});
   if(c.exKo)html+='<div><span class="lab">例句（点单词听发音）：</span>'+koTokens(c.exKo)+(c.exZh?"（"+esc(c.exZh)+"）":"")+'</div>';
   if(c.polite||c.casual){
     html+='<div class="polite">';
@@ -1562,7 +1689,7 @@ function detailHTML(c,auto,noVideo){
     if(c.casual)html+='<div class="prow casual"><div class="txt"><div class="tag">日常 · 对朋友（半语）· 点单词听发音</div>'+koTokens(c.casual)+'</div><button class="play" data-play="'+esc(c.casualAudio||"")+'" data-text="'+esc(c.casual)+'" aria-label="听整句">▶</button></div>';
     html+='</div>';
   }
-  if(c.compare)html+='<div class="compare"><b>延世 vs 首尔大 · 讲法比对</b><br>'+esc(c.compare)+'</div>';
+  if(c.compare)html+='<div class="compare"><b>讲法比对</b><br>'+esc(c.compare)+'</div>';
   html+=kpopHTML(c,auto,noVideo);
   if(c.video&&!noVideo)html+=videoHTML(c,auto);
   html+='</div>';
@@ -1642,9 +1769,9 @@ function sessionHTML(){
     return header()+'<div class="empty">这一组学完了，答对 '+session.correct+' / '+session.total+'。<br>'
     +'<button class="primary" id="backbtn" style="margin-top:14px">回到目录</button></div>';
   }
-  var html='<div class="sessionbar"><button id="backbtn">← 返回</button><div class="cnt">'+esc(session.title)+' · 还剩 '+session.queue.length+' 张</div></div>';
-  html+='<div class="card glass"><div style="text-align:center">'+sourcePill(c.source)+'<span class="pill">'+esc(c.group)+'</span></div>'
-  +'<div class="prompt" style="'+promptStyle(c)+'">'+esc(c.prompt)+'</div><div class="psub">'+esc(c.sub||"")+'</div>'
+  var html='<div class="sessionbar"><button id="backbtn">← 返回</button><div class="cnt">'+esc(cleanLabel(session.title))+' · 还剩 '+session.queue.length+' 张</div></div>';
+  html+='<div class="card glass"><div style="text-align:center"><span class="pill">'+esc(cleanLabel(c.group))+'</span></div>'
+  +'<div class="prompt" style="'+promptStyle(c)+'">'+esc(c.prompt)+'</div>'+((c.sub&&cleanLabel(c.sub)!==cleanLabel(c.group))?'<div class="psub">'+esc(cleanLabel(c.sub))+'</div>':"")
   +'<button class="bigplay" data-play="'+esc(c.audio||"")+'" data-text="'+esc(c.audioText)+'">🔊 听读音 · '+esc(c.audioText)+'</button>'
   +((c.stage==="sounds"||c.stage==="words")?'<div style="text-align:center"><button class="writebtn" data-write="'+esc(c.prompt)+'" data-write-audio="'+esc(c.audio||"")+'" data-write-say="'+esc(c.audioText)+'">✎ 手写练习'+(c.stage==="sounds"?"这个字母":"这个词")+'</button></div>':"")
   +'<div class="q">'+esc(c.q)+'</div><div class="opts">'
@@ -1677,8 +1804,6 @@ function render(){
   else if(view==="match")app.innerHTML=matchHTML();
   else if(view==="review")app.innerHTML=reviewHTML();
   else app.innerHTML=deckHTML(view);
-  var cb=document.getElementById("cachebtn");
-  if(cb)cb.onclick=function(){cacheOffline(cb);};
   var q=document.getElementById("deckq");
   if(q){q.oninput=function(){query=q.value.trim();var pos=q.selectionStart;render();var nq=document.getElementById("deckq");if(nq){nq.focus();try{nq.setSelectionRange(pos,pos);}catch(e){}}};}
   bindDeckSwipe();bindTilt();
@@ -1701,6 +1826,8 @@ document.getElementById("app").addEventListener("click",function(e){
   var t=e.target;
   var go=t.closest("[data-goto]");
   if(go){view=go.getAttribute("data-goto");session=null;match=null;render();window.scrollTo(0,0);return;}
+  var slow=t.closest("[data-slow-say]");
+  if(slow){speakSlow(slow.getAttribute("data-slow-say"),slow);return;}
   var speak=t.closest("[data-speak]");
   if(speak){var st=speak.getAttribute("data-speak");playFile(TOKAUDIO[st]||null,st,speak);return;}
   var wr=t.closest("[data-write]");
@@ -1749,7 +1876,7 @@ document.getElementById("app").addEventListener("click",function(e){
   if(opt&&session&&!session.answered){
     var card=session.queue[0];session.picked=Number(opt.getAttribute("data-opt"));session.answered=true;session.pop=true;
     var ok=session.picked===card.ans;if(ok)session.correct++;
-    answerCard(card,ok);render();
+    answerCard(card,ok);render();celebrate(ok,card.stage,false);
     if(card.audio&&!cardVideo(card))playFile(card.audio,card.audioText,document.querySelector(".bigplay"));
     return;
   }
@@ -1767,8 +1894,9 @@ document.getElementById("app").addEventListener("click",function(e){
   var qopt=t.closest("[data-quiz-opt]");
   if(qopt&&match&&match.kind==="quiz"&&match.picked===null){
     match.picked=Number(qopt.getAttribute("data-quiz-opt"));
-    if(match.picked!==match.questions[match.qi].ans)match.mistakes++;
-    drawMatch();return;
+    var qok=match.picked===match.questions[match.qi].ans;
+    if(!qok)match.mistakes++;
+    drawMatch();celebrate(qok,"match",false);return;
   }
   if(t.closest("[data-quiz-next]")&&match&&match.kind==="quiz"){
     match.qi++;match.done=match.qi;match.picked=null;drawMatch();window.scrollTo(0,0);return;
@@ -1783,10 +1911,11 @@ document.getElementById("app").addEventListener("click",function(e){
     if(match.sel===null){match.sel=i;drawMatch();return;}
     if(match.sel===i){match.sel=null;drawMatch();return;}
     var prev=match.tiles[match.sel],prevIdx=match.sel;
-    if(prev.id===cur.id&&prev.side!==cur.side){prev.done=true;cur.done=true;match.done++;match.sel=null;match.bad=null;}
+    var pairOk=prev.id===cur.id&&prev.side!==cur.side;
+    if(pairOk){prev.done=true;cur.done=true;match.done++;match.sel=null;match.bad=null;}
     else{match.mistakes++;match.sel=null;match.bad=[prevIdx,i];
-      var mref=match;setTimeout(function(){if(match===mref&&mref.bad){mref.bad=null;drawMatch();}},480);}
-    drawMatch();return;
+      var mref=match;setTimeout(function(){if(match===mref&&mref.bad){mref.bad=null;drawMatch();}},620);}
+    drawMatch();celebrate(pairOk,"match",true,pairOk?"✓ 配对成功":"✗ 配错了");return;
   }
 });
 render();

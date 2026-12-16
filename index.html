@@ -132,6 +132,98 @@ h2{font-size:19px;margin:20px 0 8px}h3{font-size:15px;margin:16px 0 7px;color:#6
 .empty{text-align:center;padding:34px 10px;color:#7a6a35;line-height:1.8}
 .hidden{display:none!important}
 .danger{background:#fff;color:#b33}
+
+/* ===== 章节折叠 ===== */
+.fold{background:rgba(255,253,240,.72);border:1px solid rgba(255,255,255,.8);border-radius:22px;margin:10px 0;overflow:hidden;box-shadow:0 8px 22px rgba(150,115,0,.10)}
+.foldhead{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:transparent;box-shadow:none;padding:15px 16px;border-radius:0}
+.foldhead .ft{flex:1;min-width:0}.foldhead .fname{font-size:17px;font-weight:900}
+.foldhead .fmeta{font-size:12px;color:#8a7a45;margin-top:3px;font-weight:700}
+.foldhead .chev{flex:none;width:34px;height:34px;border-radius:50%;background:#ffcf3f;display:grid;place-items:center;font-size:16px;transition:transform .25s}
+.fold.open .chev{transform:rotate(180deg)}
+.foldbody{padding:2px 10px 10px}.foldbody .note{padding:0 6px}
+.fold .prog{margin-top:8px}
+/* ===== 椅孙大树 ===== */
+.matchtop{display:flex;align-items:flex-end;gap:10px;margin-top:6px}
+.matchtop h2{margin:0;font-size:23px}.matchtop .note{flex:1;margin:0}
+.treewrap{position:relative;height:min(74dvh,660px);min-height:520px;margin-top:8px;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#fff8d6,#ffeeb0 62%,#ffe39a);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 18px 40px rgba(150,115,0,.16)}
+.treewrap>svg{position:absolute;inset:0;width:100%;height:100%}
+.tnode{position:absolute;transform:translate(-50%,-50%);width:78px;padding:0;background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:1px;z-index:2}
+.tnode:active{transform:translate(-50%,-50%) scale(.96)}
+.doll{position:relative;display:block;line-height:0}
+.doll img{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 6px rgba(120,80,0,.28))}
+.doll svg{position:absolute;left:0;top:-4%;width:100%;height:74%;pointer-events:none}
+.tnode .doll{width:56px;animation:bob 2.6s ease-in-out infinite}
+.tnode:nth-child(odd) .doll{animation-delay:.5s}
+.tlv{background:#33302a;color:#ffdf6b;font-size:11.5px;font-weight:900;border-radius:99px;padding:3px 9px;white-space:nowrap;box-shadow:0 3px 8px rgba(90,65,0,.3)}
+.tstars{color:#e08a00;font-size:12px;letter-spacing:1px;text-shadow:0 1px 0 #fff}
+.tlock{font-size:10.5px;color:#8a7a45;font-weight:800;background:rgba(255,253,240,.85);border-radius:99px;padding:2px 7px}
+.tnode.locked{opacity:.5}.tnode.locked .doll img{filter:grayscale(.85) drop-shadow(0 4px 5px rgba(120,80,0,.2))}
+.tnode.locked .tlv{background:#8a7a45;color:#fff7d6}
+.treehint{text-align:center;font-size:12.5px;color:#7a6a35;font-weight:700;margin:10px 0 2px}
+@media(max-width:420px){.tnode{width:68px}.tnode .doll{width:48px}.treewrap{min-height:500px}}
+@media(prefers-reduced-motion:reduce){.tnode .doll{animation:none}}
+/* ===== 消消乐棋盘 ===== */
+.boardpanel{border-radius:28px;padding:16px 14px 18px;margin-top:12px;min-height:calc(100dvh - 215px);display:flex;flex-direction:column}
+.boardpanel .tiles{flex:1;grid-auto-rows:1fr}
+.boardhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.boardhead .bt{font-size:18px;font-weight:900}
+.boardhead .bmeta{font-size:12.5px;color:#7a6a35;font-weight:800;flex:1}
+.boardhead button{padding:8px 13px;border-radius:99px;font-size:13px}
+.vine{height:10px;background:rgba(255,255,255,.6);border-radius:99px;overflow:hidden;margin:12px 0 4px}
+.vine i{display:block;height:100%;background:linear-gradient(90deg,#ffb830,#ffdf6b);border-radius:99px;transition:width .35s}
+.tiles{gap:10px}
+.tile{min-height:82px;font-size:17px;border-radius:22px;position:relative;transition:transform .18s,opacity .25s,background .18s;box-shadow:0 6px 16px rgba(150,115,0,.13),inset 0 1px 0 rgba(255,255,255,.9)}
+.tile.ko{border-radius:24px 24px 24px 7px;color:#33302a}
+.tile.zh{border-radius:24px 24px 7px 24px;font-size:15.5px}
+.tile.s0{background:#fff3c4}.tile.s1{background:#ffe3ec}.tile.s2{background:#e3ecff}
+.tile.s3{background:#ffe9d2}.tile.s4{background:#f3e5ff}.tile.s5{background:#fffdf0}
+.tile:nth-child(3n){transform:rotate(-1.1deg)}.tile:nth-child(4n+1){transform:rotate(1deg)}
+.tile.sel{background:#ffcf3f;outline:3px solid #33302a;transform:scale(1.05) rotate(0)}
+.tile.bad{background:#ffc9c9;animation:shake .4s ease}
+@keyframes shake{20%{transform:translateX(-5px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.tile.done{opacity:.5;transform:scale(.93);color:rgba(51,48,42,.35);background:#ffe89a}
+.tile.done::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:900;color:#a07d10}
+@media(prefers-reduced-motion:reduce){.tile.bad{animation:none}}
+/* ===== 过关总结滑图 ===== */
+.sumhead{text-align:center;padding:8px 6px 2px}
+.sumhead .big{font-size:24px;font-weight:900}
+.sumscroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 8% 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sumscroll::-webkit-scrollbar{display:none}
+.sumcard{flex:0 0 84%;scroll-snap-align:center;border-radius:28px;padding:20px 18px 18px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,240,190,.75));border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 32px rgba(150,115,0,.16)}
+.sumcard .doll{width:104px;margin:0 auto}
+.sumcard .sko{font-size:37px;font-weight:900;margin-top:8px;line-height:1.2;word-break:break-word}
+.sumcard .szh{font-size:18px;font-weight:800;color:#6b5a1e;margin-top:4px}
+.sumcard .ssub{font-size:13px;color:#8a7a45;margin-top:3px}
+.sumcard .sex{margin-top:13px;background:rgba(255,255,255,.65);border-radius:16px;padding:11px 12px;line-height:1.8;font-size:15.5px}
+.sumcard .sex .lab{font-weight:900;color:#a07d10;font-size:12px;display:block}
+.sumdots{display:flex;justify-content:center;gap:6px;margin:8px 0 4px}
+.sumdots i{width:8px;height:8px;border-radius:99px;background:#e3cf7e;transition:all .25s}
+.sumdots i.on{width:22px;background:#33302a}
+.sumbtns{display:flex;gap:9px;margin-top:12px}.sumbtns button{flex:1;padding:14px;border-radius:16px}
+/* ===== 例句逐词发音 ===== */
+.tok{display:inline;background:transparent;box-shadow:none;border:0;border-bottom:2px dotted #d9a91e;border-radius:6px;padding:1px 2px;margin:0 1px;font:inherit;font-weight:700;color:inherit;min-height:0}
+.tok:active{background:#ffcf3f;transform:none}
+.tok.hot{background:#ffcf3f;border-bottom-color:transparent;padding:1px 5px}
+.kpop .tok{border-bottom-color:#ffdf6b;color:#fff7d6}
+.kpop .tok.hot{color:#33302a}
+/* ===== 答题后弹出例句+视频 ===== */
+.popwrap{position:fixed;inset:0;z-index:40;background:rgba(60,48,0,.42);display:flex;align-items:flex-end;justify-content:center}
+.popsheet{width:min(760px,100%);max-height:88dvh;overflow-y:auto;border-radius:30px 30px 0 0;padding:16px 18px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(255,253,240,.94);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border-top:1px solid rgba(255,255,255,.9);box-shadow:0 -16px 48px rgba(120,90,0,.3);animation:pop-up .34s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes pop-up{from{transform:translateY(56px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.popsheet{animation:none}}
+.popgrab{width:46px;height:5px;border-radius:99px;background:#e3cf7e;margin:0 auto 10px}
+.popbtns{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap;position:sticky;bottom:0;background:rgba(255,253,240,.96);padding:10px 0 4px;border-radius:16px}
+.popbtns button{flex:1;min-width:120px;padding:14px;border-radius:16px}
+.popsheet .video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
+/* ===== 手写练习 ===== */
+.writebtn{margin-top:14px;background:rgba(255,255,255,.65);border:1.5px dashed #d9a91e;border-radius:99px;padding:11px 22px;font-size:15px;box-shadow:none}
+.writewrap{position:fixed;inset:0;z-index:50;background:rgba(60,48,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.writesheet{width:min(640px,100%);max-height:92dvh;overflow-y:auto;border-radius:30px 30px 0 0;padding:18px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#fffdf0;box-shadow:0 -16px 48px rgba(120,90,0,.3);animation:pop-up .3s ease}
+.writesheet h3{margin:0;color:#33302a;font-size:18px}
+.writesheet .wsub{font-size:13px;color:#7a6a35;margin:5px 0 12px;line-height:1.6}
+#writecanvas{width:100%;display:block;border:2px solid #ecd97e;border-radius:20px;background:#fffef8;touch-action:none}
+.writebtns{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.writebtns button{flex:1;min-width:96px;padding:13px 8px;border-radius:15px}
 </style>
 </head>
 <body>
@@ -217,6 +309,7 @@ function cacheOffline(btn){
 
 /* ---------- 视图 ---------- */
 var view="home",stageFilter="all",sourceFilter="all",query="";
+var openFold={intro:true};
 var session=null,match=null;
 var TABS=[["home","章节目录"],["words","单词"],["grammar","语法"],["scenes","句子"],["intro","40音·音变"],["match","消消乐"],["review","复习"]];
 function renderTabs(){
@@ -264,18 +357,30 @@ function groupRow(g){
   +'<div class="prog"><i style="width:'+pct+'%"></i></div></div>'
   +'<button class="primary" data-study="'+esc(g.stage+"|"+g.group+"|"+(g.source||""))+'">学这一组</button></div>';
 }
+function foldSection(key,title,desc,groups){
+  var total=0,done=0;
+  groups.forEach(function(g){total+=g.cards.length;done+=g.cards.filter(function(c){return state(c.id).seen>0;}).length;});
+  var open=!!openFold[key];
+  var html='<section class="fold'+(open?" open":"")+'"><button class="foldhead" data-fold="'+key+'" aria-expanded="'+open+'">'
+  +'<span class="ft"><span class="fname">'+esc(title)+'</span>'
+  +'<span class="fmeta" style="display:block">'+groups.length+' 组 · '+total+' 张 · 已学 '+done+' 张'+(open?"":" · 点开看章节")+'</span>'
+  +'<span class="prog" style="display:block"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></span></span>'
+  +'<span class="chev">▾</span></button>';
+  if(open)html+='<div class="foldbody">'+(desc?'<p class="note">'+desc+'</p>':"")+groups.map(groupRow).join("")+'</div>';
+  return html+'</section>';
+}
 function homeHTML(){
   var html=header();
-  html+='<h2>入门先行</h2><p class="note">先40音，再音变，然后按册往下学。每册先延世、后首尔大；两套书讲法不同的地方，卡片下面有比对框。</p>';
-  groupsOf(CARDS.filter(function(c){return c.stage==="sounds"||c.stage==="changes";})).forEach(function(g){html+=groupRow(g);});
+  html+='<h2>章节目录</h2><p class="note">章节都叠好了，点哪一册展开哪一册。顺序：先40音，再音变，然后按册往下学；每册先延世、后首尔大。</p>';
+  html+=foldSection("intro","入门先行 · 40音与音变","先把40音读顺，再看8条音变：写出来和读出来不一样的地方都在这里。",
+    groupsOf(CARDS.filter(function(c){return c.stage==="sounds"||c.stage==="changes";})));
   for(var v=1;v<=6;v++){
     var gs=groupsOf(CARDS.filter(function(c){return volOf(c.source)===v&&(c.stage==="words"||c.stage==="grammar"||c.stage==="scenes");}));
     gs.sort(function(a,b){
       var sr=seriesRank(a.source)-seriesRank(b.source);if(sr)return sr;
       var st={words:0,grammar:1,scenes:2};return st[a.stage]-st[b.stage];
     });
-    html+='<h2>第'+v+'册</h2>';
-    gs.forEach(function(g){html+=groupRow(g);});
+    html+=foldSection("vol"+v,"第"+v+"册","",gs);
   }
   html+='<p class="note" style="margin-top:18px">说明：这是按两套书1–6册章节顺序整理的核心精选卡片，例句自编，不是两套教材的原文逐字全收。</p>';
   return html;
@@ -291,14 +396,14 @@ function initDeck(stage){
   var idx=cards.findIndex(isDue);
   if(idx<0&&store.pos[stage])idx=cards.findIndex(function(c){return c.id===store.pos[stage];});
   if(idx<0)idx=cards.findIndex(function(c){return state(c.id).seen===0;});
-  deck={stage:stage,cards:cards.slice(),index:idx<0?0:idx,picked:null,gaveUp:false,recorded:{},sheet:false};
+  deck={stage:stage,cards:cards.slice(),index:idx<0?0:idx,picked:null,gaveUp:false,recorded:{},sheet:false,pop:false};
   preloadFiles(deck.cards.slice(deck.index,deck.index+6).map(function(c){return c.audio;}));
 }
 function deckCard(){return deck.cards[deck.index];}
 function saveDeckPos(){var c=deckCard();if(c){store.pos[deck.stage]=c.id;save();}}
 function goDeck(nextIndex,play){
   var clamped=Math.max(0,Math.min(nextIndex,deck.cards.length-1));
-  deck.index=clamped;deck.picked=null;deck.gaveUp=false;
+  deck.index=clamped;deck.picked=null;deck.gaveUp=false;deck.pop=false;
   saveDeckPos();
   preloadFiles(deck.cards.slice(clamped,clamped+6).map(function(c){return c.audio;}));
   render();window.scrollTo(0,0);
@@ -314,8 +419,9 @@ function answerDeck(choice){
   if(choice===null)deck.gaveUp=true;else deck.picked=choice;
   if(!deck.recorded[c.id]){deck.recorded[c.id]=1;answerCard(c,correct);}
   if(!correct)deck.cards.splice(Math.min(deck.index+4,deck.cards.length),0,c);
+  deck.pop=true;
   saveDeckPos();render();
-  if(c.audio)playFile(c.audio,c.audioText,document.querySelector(".bigplay"));
+  if(c.audio&&!cardVideo(c))playFile(c.audio,c.audioText,document.querySelector(".bigplay"));
 }
 function openDeckAt(stage,cardId){
   view=stage;session=null;match=null;deck=null;initDeck(stage);
@@ -363,6 +469,7 @@ function deckHTML(stage){
   +'<div class="prompt '+promptClass(c)+'">'+esc(c.prompt)+'</div>'
   +(c.sub?'<div class="psub">'+esc(c.sub)+'</div>':"")
   +'<button class="bigplay" data-play="'+esc(c.audio||"")+'" data-text="'+esc(c.audioText)+'">🔊 '+(stage==="words"?"读音":"听例句")+'</button>'
+  +(stage==="words"?'<button class="writebtn" data-write="'+esc(c.prompt)+'">✎ 手写练习这个词</button>':"")
   +'<div class="deckq">'+esc(c.q)+'</div>'
   +(!revealed?'<div class="hint">选答案，或左滑下一张 · 右滑上一张</div>':"")
   +'</section>';
@@ -384,6 +491,8 @@ function deckHTML(stage){
               :'<span class="mid">左滑也能下一张</span>')
   +'<button class="nextb" data-deck-next="1">'+(deck.index+1>=deck.cards.length?"回到开头":"下一张 ›")+'</button>'
   +'</div></div>';
+  if(revealed&&deck.pop)html+=popHTML(c,deck.picked===c.ans?"맞아요! 答对了":deck.gaveUp?"没关系，先记住这一张":"아쉬워요，稍后再练一次",
+    '<button data-close-pop="1">关掉，看选项</button><button class="primary" data-deck-next="1">'+(deck.index+1>=deck.cards.length?"回到开头":"下一张 ›")+'</button>');
   if(deck.sheet)html+=sheetHTML(stage,c);
   return html+'</div>';
 }
@@ -419,6 +528,7 @@ document.addEventListener("keydown",function(e){
 function wordRow(c){
   return '<div class="wordrow"><div class="w"><div class="ko">'+esc(c.prompt)+'</div><div class="zh">'+sourcePill(c.source)+esc(c.meaning||c.sub||"")+'</div></div>'
   +'<button class="play" data-play="'+esc(c.audio||"")+'" data-text="'+esc(c.audioText)+'" aria-label="听读音">▶</button>'
+  +((c.stage==="sounds"||c.stage==="words")?'<button data-write="'+esc(c.prompt)+'" aria-label="手写练习">✎</button>':"")
   +'<button data-open="'+c.id+'">学</button></div>';
 }
 function introHTML(){
@@ -441,14 +551,45 @@ function reviewHTML(){
   +'<button class="danger" id="resetbtn">清空这台手机的进度</button>';
   return html;
 }
-/* ---------- 消消乐 ---------- */
+/* ---------- 消消乐 · 椅孙大树 ---------- */
+var OUTFITS=[
+ '<svg viewBox="0 0 100 100"><path d="M24 26a26 20 0 0 1 52 0z" fill="#e05252"/><rect x="16" y="24" width="68" height="8" rx="4" fill="#b83a3a"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M50 16 30 4v24zM50 16l20-12v24z" fill="#ff8fb5"/><circle cx="50" cy="16" r="7" fill="#e0527e"/></svg>',
+ '<svg viewBox="0 0 100 100"><rect x="22" y="66" width="56" height="13" rx="6" fill="#e05252"/><rect x="60" y="74" width="13" height="24" rx="5" fill="#c73e3e"/></svg>',
+ '<svg viewBox="0 0 100 100"><circle cx="34" cy="40" r="13" fill="rgba(40,36,30,.88)"/><circle cx="66" cy="40" r="13" fill="rgba(40,36,30,.88)"/><rect x="45" y="37" width="10" height="5" fill="#28241e"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M72 2l4.5 11 12 1-9 8 2.8 11.6L72 27l-10.3 6.6L64.5 22l-9-8 12-1z" fill="#ffcf3f" stroke="#d9a91e" stroke-width="2"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M28 26l6-18 16 12 16-12 6 18z" fill="#ffcf3f" stroke="#d9a91e" stroke-width="2"/><circle cx="50" cy="17" r="4" fill="#e0527e"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M22 34a30 26 0 0 1 56 0" fill="none" stroke="#7aa7e0" stroke-width="7"/><circle cx="20" cy="42" r="12" fill="#a9c8f2"/><circle cx="80" cy="42" r="12" fill="#a9c8f2"/></svg>',
+ '<svg viewBox="0 0 100 100"><g fill="#ffb7d1"><circle cx="50" cy="6" r="8"/><circle cx="38" cy="13" r="8"/><circle cx="62" cy="13" r="8"/><circle cx="42" cy="24" r="8"/><circle cx="58" cy="24" r="8"/></g><circle cx="50" cy="15" r="6" fill="#ffcf3f"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M50 78 28 66v24zM50 78l22-12v24z" fill="#4a6fa5"/><circle cx="50" cy="78" r="6" fill="#33507c"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M30 24a24 18 0 0 1 34-14l14 8-12 6a24 18 0 0 1-36 0z" fill="#8f7fd6"/><circle cx="78" cy="20" r="7" fill="#fff3b8"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M28 14c-8-10-26-2-22 10 3 9 14 14 22 20 8-6 19-11 22-20 4-12-14-20-22-10z" fill="#ff6b8a" transform="translate(38,-4) scale(.72)"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M28 28v-8a12 12 0 0 1 8-11 14 14 0 0 1 28 0 12 12 0 0 1 8 11v8z" fill="#ffffff" stroke="#e3d9b8" stroke-width="2"/><rect x="26" y="26" width="48" height="8" rx="3" fill="#f0e6c8"/></svg>'
+];
+function dollHTML(i){
+  return '<span class="doll"><img src="assets/mascots/'+MASCOTS[i%6]+'.png" alt="">'+OUTFITS[i%12]+'</span>';
+}
+var TREE_POS=[[50,90],[20,82],[78,80],[38,70],[68,64],[16,57],[50,52],[84,45],[30,39],[64,31],[22,21],[54,11]];
+var TREE_SVG='<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
++'<ellipse cx="200" cy="578" rx="190" ry="34" fill="#f7d774"/>'
++'<path d="M188 600c4-70 2-120-6-175-5-34-16-58-34-82l14-10c20 24 32 48 38 76 4-42 2-84-6-124l18-4c9 42 11 86 6 128 10-30 26-56 50-78l12 12c-30 28-46 60-52 96-6 38-4 92 2 161z" fill="#8a5a33"/>'
++'<path d="M196 430c-34-8-64-26-88-52M204 400c36-10 66-30 90-58M198 330c-28-16-48-38-60-66M206 310c26-20 44-44 54-74" stroke="#8a5a33" stroke-width="13" fill="none" stroke-linecap="round"/>'
++'<g opacity=".92"><circle cx="200" cy="120" r="118" fill="#ffc94d"/><circle cx="96" cy="196" r="82" fill="#ffb84d"/><circle cx="308" cy="190" r="86" fill="#ffcf6b"/><circle cx="140" cy="300" r="70" fill="#ffd97a"/><circle cx="272" cy="300" r="72" fill="#ffb7a5"/><circle cx="200" cy="228" r="96" fill="#ffe08a"/><circle cx="70" cy="330" r="46" fill="#ffc2d1"/><circle cx="336" cy="330" r="48" fill="#ffc94d"/></g>'
++'<g fill="#fff3b8"><circle cx="120" cy="120" r="7"/><circle cx="282" cy="92" r="6"/><circle cx="330" cy="240" r="7"/><circle cx="82" cy="268" r="6"/><circle cx="210" cy="330" r="6"/><circle cx="160" cy="180" r="5"/><circle cx="250" cy="170" r="5"/></g>'
++'<g fill="#e0527e" opacity=".75"><circle cx="96" cy="150" r="5"/><circle cx="300" cy="150" r="5"/><circle cx="188" cy="66" r="5"/><circle cx="140" cy="352" r="5"/><circle cx="292" cy="356" r="5"/></g>'
++'</svg>';
 function matchHTML(){
-  var html=header()+'<h2>消消乐</h2><p class="note">韩语和中文意思配对。过一关解锁下一关，词越来越难。</p><div class="chips">';
+  var html='<div class="matchtop"><h2>消消乐</h2><p class="note">椅孙们都爬上大树啦，点一只开始配对。过一关解锁下一关，词越来越难。</p></div>'
+  +'<div class="treewrap" id="treewrap">'+TREE_SVG;
   for(var lv=1;lv<=12;lv++){
-    var stars=store.game.stars[lv]?" "+"★".repeat(store.game.stars[lv]):"";
-    html+='<button '+(lv>store.game.unlocked?"disabled":"")+' data-level="'+lv+'">第'+lv+'关'+stars+'</button>';
+    var locked=lv>store.game.unlocked;
+    var stars=store.game.stars[lv]||0;
+    html+='<button class="tnode'+(locked?" locked":"")+'" style="left:'+TREE_POS[lv-1][0]+'%;top:'+TREE_POS[lv-1][1]+'%" data-level="'+lv+'" '+(locked?"disabled":"")+' aria-label="第'+lv+'关'+(locked?"，未解锁":"")+'">'
+    +dollHTML(lv-1)+'<span class="tlv">第'+lv+'关</span>'
+    +(stars?'<span class="tstars">'+"★".repeat(stars)+'</span>':locked?'<span class="tlock">未解锁</span>':"")
+    +'</button>';
   }
-  html+='</div><div id="matchboard"></div>';
+  html+='</div><p class="treehint" id="treehint">从树根的第1关往上爬，爬到树顶就是第12关</p><div id="matchboard"></div>';
   return html;
 }
 function startMatch(level){
@@ -463,8 +604,10 @@ function startMatch(level){
   var tiles=[];
   picked.forEach(function(c){tiles.push({id:c.id,text:c.prompt,ko:true,audio:c.audio,audioText:c.audioText});tiles.push({id:c.id,text:c.meaning,ko:false});});
   tiles.sort(function(){return Math.random()-.5;});
-  match={level:level,tiles:tiles,sel:null,done:0,mistakes:0,total:picked.length};
-  drawMatch();
+  match={level:level,tiles:tiles,sel:null,done:0,mistakes:0,total:picked.length,cards:picked,bad:null};
+  var tw=document.getElementById("treewrap"),th=document.getElementById("treehint");
+  if(tw)tw.style.display="none";if(th)th.style.display="none";
+  drawMatch();window.scrollTo(0,0);
 }
 function drawMatch(){
   var el=document.getElementById("matchboard");if(!el||!match)return;
@@ -473,14 +616,42 @@ function drawMatch(){
     if(!store.game.stars[match.level]||store.game.stars[match.level]<stars)store.game.stars[match.level]=stars;
     if(match.level>=store.game.unlocked&&match.level<12)store.game.unlocked=match.level+1;
     save();
-    el.innerHTML='<div class="empty">过关！错了 '+match.mistakes+' 次，拿到 '+'★'.repeat(stars)+'<br><button class="primary" data-level="'+Math.min(12,match.level+1)+'" style="margin-top:12px">下一关</button></div>';
+    var html='<div class="sumhead"><div class="big">过关！'+"★".repeat(stars)+'</div>'
+    +'<p class="note">错了 '+match.mistakes+' 次。左右滑动下面的卡，把这一关的词再看一遍记牢——点韩语单词能听发音。</p></div>'
+    +'<div class="sumscroll" id="sumscroll">';
+    match.cards.forEach(function(c,i){
+      var ex=c.polite||c.exKo||"";
+      html+='<article class="sumcard">'+dollHTML((match.level-1)*2+i)
+      +'<div class="sko">'+esc(c.prompt)+'</div><div class="szh">'+esc(c.meaning)+'</div>'
+      +(c.sub?'<div class="ssub">'+esc(c.sub)+'</div>':"")
+      +(ex?'<div class="sex"><span class="lab">例句 · 点单词听发音</span>'+koTokens(ex)+(c.politeZh&&c.politeZh!==c.meaning?'<br><span style="color:#7a6a35;font-size:13.5px">'+esc(c.politeZh)+'</span>':"")+'</div>':"")
+      +'<button class="bigplay" data-play="'+esc(c.audio||"")+'" data-text="'+esc(c.audioText)+'">🔊 听读音</button>'
+      +'</article>';
+    });
+    html+='</div><div class="sumdots" id="sumdots">'+match.cards.map(function(_,i){return '<i class="'+(i===0?"on":"")+'"></i>';}).join("")+'</div>'
+    +'<div class="sumbtns"><button data-match-home="1">回椅孙大树</button>'
+    +(match.level<12?'<button class="primary" data-level="'+(match.level+1)+'">下一关 ›</button>':'<button class="primary" data-level="12">再爬一次树顶</button>')
+    +'</div>';
+    el.innerHTML=html;
+    var sc=document.getElementById("sumscroll"),dots=document.getElementById("sumdots");
+    if(sc&&dots)sc.addEventListener("scroll",function(){
+      var card=sc.querySelector(".sumcard");if(!card)return;
+      var idx=Math.round(sc.scrollLeft/(card.offsetWidth+14));
+      idx=Math.max(0,Math.min(match.cards.length-1,idx));
+      Array.prototype.forEach.call(dots.children,function(d,i){d.className=i===idx?"on":"";});
+    },{passive:true});
+    window.scrollTo(0,0);
     return;
   }
-  el.innerHTML='<p class="note">第'+match.level+'关 · 已配 '+match.done+'/'+match.total+' · 错 '+match.mistakes+' 次</p><div class="tiles">'
+  el.innerHTML='<section class="boardpanel glass"><div class="boardhead"><span class="bt">第'+match.level+'关</span>'
+  +'<span class="bmeta">韩语和中文意思配对 · 已配 '+match.done+'/'+match.total+' · 错 '+match.mistakes+' 次</span>'
+  +'<button data-match-home="1">回大树</button></div>'
+  +'<div class="vine"><i style="width:'+Math.round(match.done/match.total*100)+'%"></i></div>'
+  +'<div class="tiles">'
   +match.tiles.map(function(t,i){
-    var cls="tile"+(t.done?" done":"")+(match.sel===i?" sel":"");
+    var cls="tile s"+(i%6)+(t.ko?" ko":" zh")+(t.done?" done":"")+(match.sel===i?" sel":"")+((match.bad&&(match.bad[0]===i||match.bad[1]===i))?" bad":"");
     return '<button class="'+cls+'" data-tile="'+i+'">'+esc(t.text)+'</button>';
-  }).join("")+'</div>';
+  }).join("")+'</div></section>';
 }
 /* ---------- 学习会话 ---------- */
 function orderForStudy(cards){
@@ -489,7 +660,7 @@ function orderForStudy(cards){
 }
 function startSession(cards,title){
   if(!cards.length)return;
-  session={queue:orderForStudy(cards).slice(),title:title,total:cards.length,done:0,answered:false,correct:0};
+  session={queue:orderForStudy(cards).slice(),title:title,total:cards.length,done:0,answered:false,correct:0,pop:false};
   preloadFiles(session.queue.map(function(c){return c.audio;}));
   render();window.scrollTo(0,0);
 }
@@ -499,31 +670,118 @@ function answerCard(c,ok){
   else{s.streak=0;s.lapses++;s.next=Date.now()+10*60e3;}
   store.cards[c.id]=s;save();
 }
-function kpopHTML(c){
+function koTokens(text,mark){
+  if(!text)return "";
+  return String(text).split(/(\s+)/).map(function(part){
+    if(!part||/^\s+$/.test(part))return part;
+    var clean=part.replace(/[^가-힣a-zA-Z0-9]/g,"");
+    if(!clean)return esc(part);
+    return '<button type="button" class="tok'+(mark&&clean===mark?" hot":"")+'" data-speak="'+esc(clean)+'" aria-label="听 '+esc(clean)+' 的发音">'+esc(part)+'</button>';
+  }).join("");
+}
+function cardVideo(c){
+  if(c.video&&c.video.bvid)return {bvid:c.video.bvid,start:0,label:"讲解视频"};
+  if(c.kpop&&c.kpop.bvid)return {bvid:c.kpop.bvid,start:c.kpop.start||0,label:"听这一句"};
+  return null;
+}
+function videoHTML(c,auto){
+  var v=cardVideo(c);
+  if(!v)return "";
+  if(auto)return '<div class="video"><iframe src="https://player.bilibili.com/player.html?bvid='+v.bvid+'&page=1&high_quality=1&autoplay=1&danmaku=0&t='+v.start+'" allowfullscreen scrolling="no" frameborder="0" title="视频"></iframe></div>';
+  return '<div class="video"><button data-video="'+v.bvid+'" data-start="'+v.start+'">▶ '+v.label+'（卡里直接播）</button><div class="video-slot"></div></div>';
+}
+function kpopHTML(c,auto,noVideo){
   if(!c.kpop)return "";
-  var k=c.kpop,line=esc(k.line);
-  if(k.surface&&line.indexOf(esc(k.surface))>=0)line=line.replace(esc(k.surface),"<mark>"+esc(k.surface)+"</mark>");
-  return '<div class="kpop"><div class="meta">歌词例句 · '+esc(k.artist)+'《'+esc(k.song)+'》</div>'
-  +'<div class="line">'+line+'</div><div>'+esc(k.zh)+'</div>'
-  +(k.bvid?'<button class="primary" data-video="'+k.bvid+'" data-start="'+k.start+'">▶ 听这一句（视频在卡里播）</button><div class="video-slot"></div>'
+  var k=c.kpop;
+  return '<div class="kpop"><div class="meta">歌词例句 · '+esc(k.artist)+'《'+esc(k.song)+'》 · 点单词听发音</div>'
+  +'<div class="line">'+koTokens(k.line,k.surface)+'</div><div>'+esc(k.zh)+'</div>'
+  +(k.bvid&&noVideo?'<div class="meta">视频在上面播放中。</div>':k.bvid?(auto?videoHTML(c,true):'<button class="primary" data-video="'+k.bvid+'" data-start="'+k.start+'">▶ 听这一句（视频在卡里播）</button><div class="video-slot"></div>')
           :'<div class="meta">这一句暂时没有可内嵌的视频，只看歌词记。</div>')
   +'</div>';
 }
-function detailHTML(c){
+function detailHTML(c,auto,noVideo){
   var html='<div class="detail"><div class="dt">'+esc(c.title)+'</div>';
   c.lines.forEach(function(l){html+='<div><span class="lab">'+esc(l.label)+'：</span>'+esc(l.text)+'</div>';});
-  if(c.exKo)html+='<div><span class="lab">例句：</span>'+esc(c.exKo)+(c.exZh?"（"+esc(c.exZh)+"）":"")+'</div>';
+  if(c.exKo)html+='<div><span class="lab">例句（点单词听发音）：</span>'+koTokens(c.exKo)+(c.exZh?"（"+esc(c.exZh)+"）":"")+'</div>';
   if(c.polite||c.casual){
     html+='<div class="polite">';
-    if(c.polite)html+='<div class="prow"><div class="txt"><div class="tag">敬语 · 对老师/长辈/店员</div>'+esc(c.polite)+'</div><button class="play" data-play="'+esc(c.politeAudio||"")+'" data-text="'+esc(c.polite)+'">▶</button></div>';
-    if(c.casual)html+='<div class="prow casual"><div class="txt"><div class="tag">日常 · 对朋友（半语）</div>'+esc(c.casual)+'</div><button class="play" data-play="'+esc(c.casualAudio||"")+'" data-text="'+esc(c.casual)+'">▶</button></div>';
+    if(c.polite)html+='<div class="prow"><div class="txt"><div class="tag">敬语 · 对老师/长辈/店员 · 点单词听发音</div>'+koTokens(c.polite)+'</div><button class="play" data-play="'+esc(c.politeAudio||"")+'" data-text="'+esc(c.polite)+'" aria-label="听整句">▶</button></div>';
+    if(c.casual)html+='<div class="prow casual"><div class="txt"><div class="tag">日常 · 对朋友（半语）· 点单词听发音</div>'+koTokens(c.casual)+'</div><button class="play" data-play="'+esc(c.casualAudio||"")+'" data-text="'+esc(c.casual)+'" aria-label="听整句">▶</button></div>';
     html+='</div>';
   }
   if(c.compare)html+='<div class="compare"><b>延世 vs 首尔大 · 讲法比对</b><br>'+esc(c.compare)+'</div>';
-  html+=kpopHTML(c);
-  if(c.video)html+='<div class="video"><button data-video="'+c.video.bvid+'" data-start="0">▶ 讲解视频（卡里直接播）</button><div class="video-slot"></div></div>';
+  html+=kpopHTML(c,auto,noVideo);
+  if(c.video&&!noVideo)html+=videoHTML(c,auto);
   html+='</div>';
   return html;
+}
+function popHTML(c,feedback,btns){
+  return '<div class="popwrap" data-close-pop="1"><div class="popsheet" role="dialog" aria-label="例句和视频">'
+  +'<div class="popgrab"></div><div class="feedback" style="margin:0 0 4px">'+esc(feedback)+'</div>'
+  +'<p class="note" style="text-align:center;margin:0">例句里的韩语单词都可以单独点，听它的发音。</p>'
+  +videoHTML(c,true)
+  +detailHTML(c,true,true)
+  +'<div class="popbtns">'
+  +((c.stage==="words"||c.stage==="sounds")?'<button data-write="'+esc(c.prompt)+'">✎ 手写练习</button>':"")
+  +btns+'</div></div></div>';
+}
+/* ---------- 手写练习 ---------- */
+function openWrite(text){
+  var old=document.getElementById("writewrap");if(old)old.remove();
+  var chars=String(text).split("").filter(function(ch){return /[가-힣]/.test(ch);});
+  if(!chars.length)chars=[String(text)];
+  var wrap=document.createElement("div");
+  wrap.className="writewrap";wrap.id="writewrap";
+  wrap.innerHTML='<div class="writesheet" role="dialog" aria-label="手写练习"><div class="popgrab"></div>'
+  +'<h3>手写练习 · '+esc(text)+'</h3><p class="wsub">用手指照着淡字描一遍，写完点「隐藏描红」自己再写一次。韩语一个字一个格子，顺序别乱。</p>'
+  +'<canvas id="writecanvas"></canvas>'
+  +'<div class="writebtns"><button id="wguide">隐藏描红</button><button id="wclear">清除重写</button>'
+  +'<button id="wspeak">🔊 听读音</button><button class="primary" id="wdone">写完了</button></div></div>';
+  document.body.appendChild(wrap);
+  var canvas=wrap.querySelector("#writecanvas"),ctx=canvas.getContext("2d");
+  var strokes=[],cur=null,showGuide=true;
+  var cols=Math.min(chars.length,3),rows=Math.ceil(chars.length/cols);
+  function layout(){
+    var w=canvas.clientWidth||320,cell=w/cols,h=cell*rows;
+    var dpr=window.devicePixelRatio||1;
+    canvas.style.height=h+"px";canvas.width=w*dpr;canvas.height=h*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);draw();
+  }
+  function draw(){
+    var w=canvas.clientWidth,cell=w/cols,h=cell*rows;
+    ctx.clearRect(0,0,w,h);ctx.fillStyle="#fffef8";ctx.fillRect(0,0,w,h);
+    for(var i=0;i<chars.length;i++){
+      var x=(i%cols)*cell,y=Math.floor(i/cols)*cell;
+      ctx.strokeStyle="#ecd97e";ctx.lineWidth=1.5;ctx.strokeRect(x+1,y+1,cell-2,cell-2);
+      ctx.setLineDash([5,5]);ctx.strokeStyle="#f3e5a8";
+      ctx.beginPath();ctx.moveTo(x+cell/2,y+6);ctx.lineTo(x+cell/2,y+cell-6);
+      ctx.moveTo(x+6,y+cell/2);ctx.lineTo(x+cell-6,y+cell/2);ctx.stroke();ctx.setLineDash([]);
+      if(showGuide){
+        ctx.fillStyle="rgba(160,125,16,.20)";
+        ctx.font="900 "+Math.round(cell*.68)+"px -apple-system,'PingFang SC',sans-serif";
+        ctx.textAlign="center";ctx.textBaseline="middle";
+        ctx.fillText(chars[i],x+cell/2,y+cell/2+2);
+      }
+    }
+    ctx.strokeStyle="#33302a";ctx.lineWidth=7;ctx.lineCap="round";ctx.lineJoin="round";
+    strokes.forEach(function(st){
+      if(st.length<2){ctx.beginPath();ctx.arc(st[0][0],st[0][1],3.5,0,7);ctx.fillStyle="#33302a";ctx.fill();return;}
+      ctx.beginPath();ctx.moveTo(st[0][0],st[0][1]);
+      for(var j=1;j<st.length;j++)ctx.lineTo(st[j][0],st[j][1]);
+      ctx.stroke();
+    });
+  }
+  function pos(e){var r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+  canvas.addEventListener("pointerdown",function(e){e.preventDefault();canvas.setPointerCapture(e.pointerId);cur=[pos(e)];strokes.push(cur);draw();});
+  canvas.addEventListener("pointermove",function(e){if(!cur)return;cur.push(pos(e));draw();});
+  function end(){cur=null;}
+  canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);
+  wrap.querySelector("#wclear").onclick=function(){strokes=[];draw();};
+  wrap.querySelector("#wguide").onclick=function(){showGuide=!showGuide;this.textContent=showGuide?"隐藏描红":"显示描红";draw();};
+  wrap.querySelector("#wspeak").onclick=function(){speakFallback(text,null);};
+  wrap.querySelector("#wdone").onclick=function(){wrap.remove();};
+  wrap.addEventListener("click",function(e){if(e.target===wrap)wrap.remove();});
+  layout();
 }
 function sessionHTML(){
   var c=session.queue[0];
@@ -535,6 +793,7 @@ function sessionHTML(){
   html+='<div class="card glass"><div style="text-align:center">'+sourcePill(c.source)+'<span class="pill">'+esc(c.group)+'</span></div>'
   +'<div class="prompt '+promptClass(c)+'">'+esc(c.prompt)+'</div><div class="psub">'+esc(c.sub||"")+'</div>'
   +'<button class="bigplay" data-play="'+esc(c.audio||"")+'" data-text="'+esc(c.audioText)+'">🔊 听读音 · '+esc(c.audioText)+'</button>'
+  +((c.stage==="sounds"||c.stage==="words")?'<div style="text-align:center"><button class="writebtn" data-write="'+esc(c.prompt)+'">✎ 手写练习'+(c.stage==="sounds"?"这个字母":"这个词")+'</button></div>':"")
   +'<div class="q">'+esc(c.q)+'</div><div class="opts">'
   +c.opts.map(function(o,i){
       var cls="";
@@ -548,6 +807,8 @@ function sessionHTML(){
     +'<div class="nextrow"><button class="primary" id="nextbtn">下一张</button></div>';
   }
   html+='</div>';
+  if(session.answered&&session.pop)html+=popHTML(c,session.picked===c.ans?"맞아요! 答对了":"아쉬워요，这张10分钟后会再回来",
+    '<button data-close-pop="1">关掉，看选项</button><button class="primary" id="nextbtn">下一张 ›</button>');
   return html;
 }
 function render(){
@@ -568,17 +829,29 @@ function render(){
   if(rb)rb.onclick=function(){if(rb.textContent.indexOf("确定")<0){rb.textContent="确定清空？再点一次";return;}store={cards:{},game:{unlocked:1,stars:{}},cached:store.cached,pos:{}};deck=null;save();render();};
   var bb=document.getElementById("backbtn");
   if(bb)bb.onclick=function(){session=null;render();window.scrollTo(0,0);};
-  var nb=document.getElementById("nextbtn");
-  if(nb)nb.onclick=function(){
-    var c=session.queue.shift();session.done++;
-    if(session.picked!==c.ans)session.queue.push(c);
-    session.answered=false;session.picked=null;
-    preloadFiles(session.queue.slice(0,6).map(function(x){return x.audio;}));
-    render();window.scrollTo(0,0);
-  };
+  Array.prototype.forEach.call(document.querySelectorAll("#nextbtn"),function(nb){
+    nb.onclick=function(){
+      var c=session.queue.shift();session.done++;
+      if(session.picked!==c.ans)session.queue.push(c);
+      session.answered=false;session.picked=null;session.pop=false;
+      preloadFiles(session.queue.slice(0,6).map(function(x){return x.audio;}));
+      render();window.scrollTo(0,0);
+    };
+  });
 }
 document.getElementById("app").addEventListener("click",function(e){
   var t=e.target;
+  var speak=t.closest("[data-speak]");
+  if(speak){speakFallback(speak.getAttribute("data-speak"),null);return;}
+  var wr=t.closest("[data-write]");
+  if(wr){openWrite(wr.getAttribute("data-write"));return;}
+  var fold=t.closest("[data-fold]");
+  if(fold){var fk=fold.getAttribute("data-fold");openFold[fk]=!openFold[fk];render();return;}
+  var closePop=t.closest("[data-close-pop]");
+  if(closePop&&(closePop===t||closePop.tagName==="BUTTON")){
+    if(deck)deck.pop=false;if(session)session.pop=false;render();return;
+  }
+  if(t.closest("[data-match-home]")){match=null;render();window.scrollTo(0,0);return;}
   var study=t.closest("[data-study]");
   if(study){var parts=study.getAttribute("data-study").split("|");
     var groupCards=CARDS.filter(function(c){return c.stage===parts[0]&&c.group===parts[1]&&(c.source||"")===parts[2];});
@@ -614,10 +887,10 @@ document.getElementById("app").addEventListener("click",function(e){
     return;}
   var opt=t.closest("[data-opt]");
   if(opt&&session&&!session.answered){
-    var card=session.queue[0];session.picked=Number(opt.getAttribute("data-opt"));session.answered=true;
+    var card=session.queue[0];session.picked=Number(opt.getAttribute("data-opt"));session.answered=true;session.pop=true;
     var ok=session.picked===card.ans;if(ok)session.correct++;
     answerCard(card,ok);render();
-    if(card.audio)playFile(card.audio,card.audioText,document.querySelector(".bigplay"));
+    if(card.audio&&!cardVideo(card))playFile(card.audio,card.audioText,document.querySelector(".bigplay"));
     return;
   }
   var vid=t.closest("[data-video]");
@@ -638,9 +911,10 @@ document.getElementById("app").addEventListener("click",function(e){
     if(cur.ko&&cur.audio)playFile(cur.audio,cur.audioText,null);
     if(match.sel===null){match.sel=i;drawMatch();return;}
     if(match.sel===i){match.sel=null;drawMatch();return;}
-    var prev=match.tiles[match.sel];
-    if(prev.id===cur.id&&prev.ko!==cur.ko){prev.done=true;cur.done=true;match.done++;match.sel=null;}
-    else{match.mistakes++;match.sel=null;}
+    var prev=match.tiles[match.sel],prevIdx=match.sel;
+    if(prev.id===cur.id&&prev.ko!==cur.ko){prev.done=true;cur.done=true;match.done++;match.sel=null;match.bad=null;}
+    else{match.mistakes++;match.sel=null;match.bad=[prevIdx,i];
+      var mref=match;setTimeout(function(){if(match===mref&&mref.bad){mref.bad=null;drawMatch();}},480);}
     drawMatch();return;
   }
 });

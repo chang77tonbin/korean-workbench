@@ -343,6 +343,55 @@ body{min-height:100dvh}
 .tnode.mile .tlv{background:#e0527e;color:#fff}
 .tiles.many .tile{min-height:62px;font-size:15px;padding:6px}
 .tiles.many .tile.zh{font-size:13.5px}
+/* 消消乐1000关 · 虚拟滚动大树 + 分段题型 */
+.jumpchips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 2px}
+.jumpchips button{padding:7px 11px;border-radius:99px;font-size:12.5px;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(150,80,100,.14)}
+.jumpchips button.on{background:#d94f70;color:#fff}
+.matchtop{display:block}.matchtop .note{margin-top:4px}
+.treewrap{height:calc(100dvh - 372px);min-height:380px;max-height:720px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.treespacer{position:relative;width:100%;
+background:
+ radial-gradient(circle at 16% 52px,rgba(255,183,207,.85) 0 52px,transparent 53px),
+ radial-gradient(circle at 84% 150px,rgba(255,170,199,.8) 0 58px,transparent 59px),
+ radial-gradient(circle at 30% 248px,rgba(255,205,224,.85) 0 48px,transparent 49px),
+ radial-gradient(circle at 72% 340px,rgba(255,190,214,.8) 0 54px,transparent 55px),
+ radial-gradient(circle at 50% 120px,rgba(255,255,255,.5) 0 30px,transparent 31px),
+ linear-gradient(90deg,transparent calc(50% - 11px),#8a5a33 calc(50% - 11px),#a06a3c 50%,#8a5a33 calc(50% + 11px),transparent calc(50% + 11px)),
+ linear-gradient(180deg,#f3d9f2 0,#f3d9f2 20%,#ffd6e8 20%,#ffd6e8 35%,#ffe3d3 35%,#ffe3d3 50%,#fff0bd 50%,#fff0bd 75%,#ffe9f2 75%,#ffe9f2 100%);
+background-size:100% 396px,100% 396px,100% 396px,100% 396px,100% 396px,100% 100%,100% 100%;
+background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,no-repeat,no-repeat}
+#treenodes{position:absolute;inset:0}
+.tnode.current .tlv{background:#d94f70;color:#fff}
+.tnode.current::after{content:"";position:absolute;top:-7px;left:50%;width:78px;height:78px;transform:translateX(-50%);border:3px solid #d94f70;border-radius:50%;opacity:.75;animation:curpulse 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes curpulse{0%,100%{transform:translateX(-50%) scale(.94);opacity:.45}50%{transform:translateX(-50%) scale(1.06);opacity:.9}}
+@media(prefers-reduced-motion:reduce){.tnode.current::after{animation:none}}
+.segbanner{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:3;background:rgba(51,48,42,.9);color:#ffdf6b;font-weight:900;font-size:14px;border-radius:99px;padding:7px 16px;white-space:nowrap;text-align:center;box-shadow:0 6px 18px rgba(90,65,0,.3);pointer-events:none}
+.segbanner small{display:block;color:#fff7d6;font-size:11px;font-weight:700;margin-top:1px}
+.tiles.wide{grid-template-columns:1fr 1fr}
+.tiles.wide .tile{min-height:76px;font-size:14.5px;line-height:1.45;padding:9px}
+.tile .ttag{display:block;font-size:10.5px;font-weight:900;letter-spacing:.06em;opacity:.55;margin-bottom:3px}
+.sumcard .sko.long{font-size:21px;line-height:1.5}
+/* TOPIK仿真题 */
+.qtype{margin-top:14px;font-size:12px;font-weight:900;letter-spacing:.05em;color:#d94f70}
+.qinst{margin-top:4px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.qstem{margin-top:10px;font-size:21px;font-weight:900;line-height:1.65;word-break:break-word}
+.qplay{margin-top:12px}
+.qopts{display:grid;gap:10px;margin-top:16px}
+.qopts button{display:flex;align-items:center;gap:11px;text-align:left;padding:15px 16px;border-radius:18px;font-size:16.5px;line-height:1.45;background:rgba(255,255,255,.85)}
+.qopts .qnum{flex:none;width:27px;height:27px;border-radius:50%;background:#ffdbe9;color:#b23355;display:grid;place-items:center;font-size:14px;font-weight:900}
+.qopts button.right{background:#dff3df;outline:2.5px solid #43965a}
+.qopts button.wrong{background:#ffd9d9;outline:2.5px solid #d94f4f}
+.qopts button.dim{opacity:.5}
+.qopts .qmark{margin-left:auto;font-weight:900}
+.qexplain{margin-top:16px;background:rgba(255,255,255,.8);border-radius:18px;padding:14px 16px;line-height:1.7;font-size:14.5px}
+.qexplain p{margin:5px 0 0;color:#5c4d3a}
+.qnext{width:100%;margin-top:14px;padding:15px;border-radius:16px;font-size:16px}
+.qreview{display:grid;gap:11px;margin-top:14px}
+.qrev{background:rgba(255,255,255,.82);border-radius:20px;padding:15px 16px;box-shadow:0 8px 22px rgba(150,80,100,.1)}
+.qrevtype{font-size:12px;font-weight:900;color:#d94f70;letter-spacing:.04em}
+.qrevstem{margin-top:5px;font-size:17px;font-weight:900;line-height:1.6}
+.qrevans{margin-top:7px;font-weight:900;color:#2e7d46}
+.qrevexp{margin-top:5px;font-size:13.5px;line-height:1.7;color:#5c4d3a}
 </style>
 </head>
 <body>
@@ -476,7 +525,7 @@ var GUARDIANS={
  grammar:{m:"songyongdoli",name:"宋龙石",role:"吐舌撒娇 · 语法页守卫",line:"语法别怕，慢慢来，我陪你一条一条过。",act:"tongue",p1:"♥",p2:"♡"},
  scenes:{m:"urakbam",name:"乌拉鹿",role:"健身拍照 · 句子页守卫",line:"摆好姿势开口说，句子就是要说出来才帅。",act:"photo",p1:"✦",p2:"★"},
  intro:{m:"tonyangdeok",name:"兔喵鸭",role:"吉他手 · 40音页守卫",line:"先把40音弹顺，后面的词都跟得上。",act:"guitar",p1:"♪",p2:"♫"},
- match:{m:"ddolbyeong",name:"豆小兵",role:"唱歌担当 · 消消乐守卫",line:"唱着往上爬，配对一关就解锁一关。",act:"sing",p1:"♪",p2:"♬"},
+ match:{m:"ddolbyeong",name:"豆小兵",role:"唱歌担当 · 消消乐守卫",line:"一千关慢慢爬，配对一关就解锁一关。",act:"sing",p1:"♪",p2:"♬"},
  review:{m:"meongryong",name:"狗龙",role:"天使宝宝 · 复习页守卫",line:"到期的小卡片我都帮你收好了，慢慢复习。",act:"angel",p1:"✦",p2:"♡"}
 };
 function guardianHTML(key){
@@ -754,81 +803,658 @@ function dollHTML(i){
   if(style===2)return '<span class="doll"><img class="head" src="'+IMG["head-"+m]+'" alt=""></span>';
   return '<span class="doll"><img src="'+IMG[m]+'" alt="">'+OUTFITS[i%12]+'</span>';
 }
-var LEVELS=60;
-function treeSVG(){
-  var H=LEVELS*158,cols=["#ffc2d6","#ffb0c8","#ffd0de","#ffc9d9","#ffb7a5","#ffd6e4"],s='<svg viewBox="0 0 400 '+H+'" preserveAspectRatio="none" aria-hidden="true">';
-  s+='<ellipse cx="200" cy="'+(H-26)+'" rx="195" ry="42" fill="#ffb7cf"/>';
-  var d='M200 '+H,y=H,k=0;
-  while(y>0){var ny=Math.max(0,y-316);d+='C '+(k%2?168:232)+' '+(y-110)+', '+(k%2?232:168)+' '+(y-210)+', 200 '+ny;y=ny;k++;}
-  s+='<path d="'+d+'" stroke="#8a5a33" stroke-width="30" fill="none" stroke-linecap="round"/>';
-  s+='<g stroke="#8a5a33" stroke-width="13" fill="none" stroke-linecap="round">';
-  for(var b=0;b<LEVELS;b+=2){var by=H-150-b*158,dir=(b/2)%2?1:-1;s+='<path d="M200 '+by+' Q '+(200+dir*70)+' '+(by-46)+' '+(200+dir*128)+' '+(by-96)+'"/>';}
-  s+='</g><g opacity=".94">';
-  for(var i=0;i<LEVELS;i++){var cy=H-120-i*158;s+='<circle cx="'+(i%2?292:108)+'" cy="'+cy+'" r="88" fill="'+cols[i%6]+'"/><circle cx="200" cy="'+(cy-72)+'" r="94" fill="'+cols[(i+3)%6]+'"/>';}
-  s+='</g><g fill="#fff" opacity=".85">';
-  for(var j=0;j<LEVELS;j++){s+='<circle cx="'+(60+(j*97)%290)+'" cy="'+(H-90-j*158)+'" r="'+(5+j%3)+'"/>';}
-  return s+'</g></svg>';
+var LEVELS=1000,TREE_ROW=132;
+/*MATCH-PURE-START*/
+var SEGMENTS=[
+ {from:1,to:250,name:"单词配对",desc:"韩语词 ↔ 中文意思"},
+ {from:251,to:500,name:"语法配对",desc:"语法形 ↔ 意思，后段例句找语法"},
+ {from:501,to:650,name:"句子配对",desc:"韩语句子 ↔ 中文场景"},
+ {from:651,to:800,name:"敬语 ↔ 半语",desc:"同一句的敬语版配半语版"},
+ {from:801,to:1000,name:"TOPIK仿真题",desc:"TOPIK II高阶语法·词汇四选一"}
+];
+function segOf(lv){for(var i=0;i<SEGMENTS.length;i++)if(lv<=SEGMENTS[i].to)return SEGMENTS[i];return SEGMENTS[SEGMENTS.length-1];}
+function segP(lv){var s=segOf(lv);return (lv-s.from)/Math.max(1,s.to-s.from);}
+function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shuffled(arr,rand){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rand()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pickItems(pool,pairs,rand,scoreFn,makeFn){
+  var scored=pool.map(function(c){return {c:c,s:(scoreFn?scoreFn(c):0)+rand()};});
+  scored.sort(function(x,y){return x.s-y.s;});
+  var out=[],seenA={},seenB={};
+  for(var i=0;i<scored.length&&out.length<pairs;i++){
+    var it=makeFn(scored[i].c);
+    if(!it||!it.a||!it.b||it.a===it.b)continue;
+    if(seenA[it.a]||seenB[it.b])continue;
+    seenA[it.a]=1;seenB[it.b]=1;out.push(it);
+  }
+  return out;
 }
-function treePos(lv){var xs=[50,24,74,36,68,22,56,78,30,64];return [xs[(lv-1)%10],(LEVELS-lv+0.55)/LEVELS*100];}
+function buildPairItems(level){
+  var seg=segOf(level),p=segP(level),rand=mulberry(level*7919+13),band,pairs,pool,items,meta,wide=false;
+  if(level<=250){
+    band=Math.min(6,1+Math.floor(p*6));pairs=5+Math.round(p*7);
+    var maxLen=p<0.2?3:(p<0.45?4:(p<0.7?5:99));
+    pool=CARDS.filter(function(c){return c.stage==="words"&&c.meaning&&volOf(c.source)<=band&&c.prompt.length<=maxLen;});
+    items=pickItems(pool,pairs,rand,function(c){return volOf(c.source)===band?-0.38:0;},function(c){
+      return {id:c.id,a:c.prompt,b:c.meaning,aTag:"",bTag:"",audio:c.audio,audioText:c.audioText,card:c,
+        note:(c.polite||"")+(c.politeZh&&c.politeZh!==c.meaning?"（"+c.politeZh+"）":"")};
+    });
+    meta="第"+band+"册词 · "+items.length+"对";
+  }else if(level<=500){
+    band=Math.min(6,1+Math.floor(p*6));pairs=5+Math.round(p*5);wide=p>=0.4;
+    pool=CARDS.filter(function(c){return c.stage==="grammar"&&c.meaning&&volOf(c.source)<=band;});
+    items=pickItems(pool,pairs,rand,function(c){return volOf(c.source)===band?-0.38:0;},function(c){
+      var form=String(c.title||c.prompt).split(" — ")[0];
+      if(p<0.4)return {id:c.id,a:form,b:c.meaning,aTag:"语法",bTag:"意思",audio:c.audio,audioText:c.audioText,card:c,note:c.polite||""};
+      if(p<0.75)return {id:c.id,a:c.polite,b:c.meaning,aTag:"例句",bTag:"语法意思",audio:c.politeAudio||c.audio,audioText:c.polite,card:c,note:form+" — "+c.meaning};
+      return {id:c.id,a:c.polite,b:form,aTag:"例句",bTag:"语法",audio:c.politeAudio||c.audio,audioText:c.polite,card:c,note:c.meaning};
+    });
+    meta="第"+band+"册语法 · "+(p<0.4?"语法形配意思":p<0.75?"例句配意思":"例句找语法")+" · "+items.length+"对";
+  }else if(level<=650){
+    band=Math.min(6,1+Math.floor(p*6));pairs=5+Math.round(p*3);wide=true;
+    pool=CARDS.filter(function(c){return c.stage==="scenes"&&c.polite&&c.prompt;});
+    items=pickItems(pool,pairs,rand,function(c){
+      var lenNorm=Math.min(1,(c.polite.length-5)/14);
+      return Math.abs(lenNorm-p)*0.75+(volOf(c.source)>band?0.45:0)-(volOf(c.source)===band?0.2:0);
+    },function(c){
+      return {id:c.id,a:c.polite,b:c.prompt,aTag:"韩语句子",bTag:"中文场景",audio:c.politeAudio||c.audio,audioText:c.polite,card:c,
+        note:"半语版："+(c.casual||"")};
+    });
+    meta="句子越来越长 · "+items.length+"对";
+  }else{
+    pairs=5+Math.round(p*3);wide=true;
+    pool=CARDS.filter(function(c){
+      if(!c.polite||!c.casual||c.polite===c.casual)return false;
+      if(p<0.33)return c.stage==="words";
+      if(p<0.66)return c.stage==="words"||c.stage==="grammar";
+      return c.stage==="grammar"||c.stage==="scenes"||(c.stage==="words"&&c.polite.length>=11);
+    });
+    items=pickItems(pool,pairs,rand,function(c){
+      var lenNorm=Math.min(1,(c.polite.length-5)/14);
+      return Math.abs(lenNorm-p)*0.7+rand()*0.3;
+    },function(c){
+      return {id:c.id,a:c.polite,b:c.casual,aTag:"敬语",bTag:"半语",audio:c.politeAudio||c.audio,audioText:c.polite,
+        bAudio:c.casualAudio,bAudioText:c.casual,card:c,
+        note:(c.politeZh||c.meaning||"")+"（敬语对长辈·客人，半语对亲近朋友）"};
+    });
+    meta=(p<0.33?"单词例句":p<0.66?"语法例句":"长句")+" · "+items.length+"对";
+  }
+  return {kind:"pair",level:level,seg:seg,meta:meta,wide:wide,items:items};
+}
+/* TOPIK风格仿真题库（原创题，非真题照搬）：[难度层, 题型, 题干, 选项, 答案下标, 解析] */
+var TOPIK_BANK=[
+[1,"어휘","비가 오니까 우산을 ( ) 가세요.",["챙기고","버리고","끄고","닫고"],0,"챙기다 是「带上、备好」。下雨要带伞出门。"],
+[1,"어휘","약속에 늦을 것 같아서 택시를 ( ).",["먹었어요","탔어요","입었어요","읽었어요"],1,"타다 是「乘坐」。택시를 타다 坐出租车。"],
+[1,"어휘","감기에 걸려서 약을 먹고 일찍 ( ).",["달렸어요","노래했어요","쉬었어요","수영했어요"],2,"쉬다 是「休息」。感冒了吃药早点休息。"],
+[1,"어휘","이 식당은 음식이 맛있고 가격도 ( ).",["커요","길어요","조용해요","싸요"],3,"싸다 是「便宜」。价格便宜用 싸다。"],
+[1,"어휘","내일 시험이 있어서 오늘 밤에는 ( ) 해야 해요.",["공부","운동","요리","청소"],0,"공부해야 해요 必须学习。明天有考试，今晚得学习。"],
+[1,"어휘","머리가 아파서 병원에 가서 ( ) 받았어요.",["선물","진료","전화","사진"],1,"진료를 받다 是「就诊、接受诊疗」。"],
+[1,"어휘","지갑을 잃어버려서 경찰서에 ( ) 했어요.",["예약","주문","신고","소개"],2,"신고하다 是「报案、申报」。钱包丢了去警察局报案。"],
+[1,"어휘","날씨가 추워서 따뜻한 옷을 ( ).",["신었어요","썼어요","꼈어요","입었어요"],3,"입다 穿衣服，신다 穿鞋，쓰다 戴帽子，끼다 戴手套·戒指。"],
+[1,"어휘","그는 매일 아침 6시에 일어나서 운동을 ( ).",["해요","먹어요","봐요","들어요"],0,"운동을 하다 是「做运动」。"],
+[1,"어휘","회의가 길어져서 점심을 늦게 ( ).",["마셨어요","먹었어요","읽었어요","입었어요"],1,"점심을 먹다 吃午饭。"],
+[1,"문법","한국어를 공부한 지 2년이 ( ).",["있어요","없어요","됐어요","해요"],2,"-(으)ㄴ 지 … 되다 表示「做某事已经多久了」。"],
+[1,"문법","어제 비가 왔으면 집에 ( ).",["있어요","있을 거예요","있으세요","있었을 거예요"],3,"-(았/었)으면 … -(았/었)을 거예요 是与过去事实相反的假设。"],
+[1,"문법","건강을 위해 밥을 먹기 전에 손을 씻는 것이 ( ).",["좋아요","좋았어요","좋을 거예요","좋으세요"],0,"-는 것이 좋다 表示「最好做……」的建议。"],
+[1,"문법","저는 한국 음식을 좋아하지만 매운 음식은 잘 ( ).",["안 먹었어요","못 먹어요","먹고 싶어요","먹을 거예요"],1,"못 먹다 是「不能吃、吃不了」，强调能力或体质。"],
+[1,"문법","내일 일찍 일어나야 하니까 오늘은 일찍 ( ).",["자면 안 돼요","자도 돼요","자야 해요","자지 마세요"],2,"-아야/어야 해요 表示「必须」。明天要早起，所以今晚必须早睡。"],
+[1,"문법","이 책은 어려워서 혼자 ( ).",["읽을 수 있어요","읽고 싶어요","읽어야 해요","읽을 수 없어요"],3,"-(으)ㄹ 수 없다 表示「不能」。书太难，一个人读不了。"],
+[1,"문법","한국에 가고 싶어서 한국어를 열심히 ( ).",["공부하고 있어요","공부하면 안 돼요","공부하지 마세요","공부할 수 없어요"],0,"-고 싶어서 表示原因：因为想去韩国，所以在努力学韩语。"],
+[1,"문법","그는 피곤해서 집에 오자마자 ( ).",["자요","잤어요","잘 거예요","자세요"],1,"-자마자 是「一……就……」，叙述过去的事用过去时。"],
+[1,"문법","어제 음악을 들으면서 숙제를 ( ).",["해요","할 거예요","했어요","하세요"],2,"-(으)면서 表示同时做两件事；어제 决定用过去时。"],
+[1,"문법","비가 와서 길이 미끄러우니까 조심해서 ( ).",["걸었어요","걷고 있어요","걸을 거예요","걸으세요"],3,"-(으)세요 是敬语命令·劝告：路滑，请小心走。"],
+[1,"문법","수영을 배운 적이 없어서 수영을 할 줄 ( ).",["몰라요","알아요","있어요","없어요"],0,"-(으)ㄹ 줄 모르다 是「不会做某事」。"],
+[1,"문법","주말에는 집에서 쉬거나 친구를 ( ).",["만났어요","만나요","만날 거예요","만나세요"],1,"-거나 连接两个习惯性选择，叙述日常用现在时。"],
+[1,"문법","아직 한국 음식을 먹어 본 적이 ( ).",["있어요","없어요","해요","돼요"],1,"-아/어 본 적이 없다 是「从来没有……过」。먹어 본 적이 없어요 没吃过。"],
+[1,"문법","시험을 잘 보려면 매일 조금씩 ( ).",["공부해야 해요","공부하면 안 돼요","공부하지 마세요","공부할 수 없어요"],0,"-(으)려면 … -아야 해요：要想考好，必须每天学一点。"],
+[1,"문법","그는 한국 사람인 것 ( ) 한국어를 잘해요.",["처럼","보다","만큼","대로"],0,"-인 것처럼 表示「像……一样」。像韩国人一样说得好。"],
+[1,"어휘","졸업한 후에 회사에 취직해서 지금 열심히 ( ).",["일하고 있어요","일한 적이 없어요","일하지 마세요","일할 수 없어요"],0,"취직하다 是「就业」，지금 决定用进行时 일하고 있어요。"],
+[1,"어휘","이 가방은 가볍고 커서 여행할 때 ( ).",["편해요","맛있어요","조용해요","빠르게"],0,"편하다 是「方便、舒服」。轻又大的包旅行时很方便。"],
+[1,"어휘","그는 약속을 잘 지켜서 친구들이 그를 ( ).",["믿어요","잊어요","피해서","미워해요"],0,"믿다 是「相信、信赖」。守约的人值得朋友信任。"],
+[1,"문법","비가 오는데도 그는 우산 없이 ( ).",["걸어갔어요","걸어갈 거예요","걸어가세요","걸어갑시다"],0,"-는데도 是「尽管……还是……」，叙述过去用过去时。"],
+[1,"문법","한국어를 배우는 사람이라면 누구나 이 노래를 ( ).",["알 거예요","알았어요","아세요","압시다"],0,"-(으)ㄹ 거예요 表示推测：学韩语的人应该都知道这首歌。"],
+[1,"어휘","사진을 찍을 때 웃으면서 카메라를 ( ).",["보세요","먹으세요","입으세요","읽으세요"],0,"카메라를 보다 看镜头。拍照时笑着看镜头。"],
+[1,"문법","저는 매운 음식을 좋아해서 김치를 매일 ( ).",["먹어요","먹었어요","먹을 거예요","드세요"],0,"매일 表示习惯，用现在时 먹어요。"],
+[1,"어휘","그는 키가 크고 얼굴도 잘생겨서 인기가 ( ).",["많아요","적어요","없어요","짧아요"],0,"인기가 많다 是「很受欢迎」。"],
+[1,"문법","내일 비가 올 것 같으니까 우산을 ( ).",["챙기세요","챙겼어요","챙기고 있어요","챙기지 마세요"],0,"-(으)ㄹ 것 같다 推测 + -(으)세요 劝告：好像要下雨，请带伞。"],
+[1,"어휘","이 영화는 재미있어서 두 번이나 ( ).",["봤어요","먹었어요","들었어요","읽었어요"],0,"영화를 보다 看电影。"],
+[1,"문법","한국에 온 지 얼마 안 돼서 아직 한국말이 ( ).",["서툴러요","잘해요","쉬워요","맛있어요"],0,"서툴다 是「不熟练」。刚来不久，韩语还不熟练。"],
+[2,"문법","갑자기 비가 ( ) 야외 행사가 취소되었다.",["오는 바람에","오는 덕분에","오는 대신에","오는 한"],0,"-는 바람에 表示意外原因带来的不好结果：因为突然下雨，活动取消了。"],
+[2,"문법","한국어를 공부하면 ( ) 재미있어진다.",["할수록","하는 바람에","하는 대신에","할지라도"],0,"-(으)면 -(으)ㄹ수록 是「越……越……」。"],
+[2,"문법","그는 돈이 많기는커녕 빚까지 ( ).",["있다","없다","많다","적다"],0,"-기는커녕 是「别说……反而……」：别说有钱了，还欠着债。"],
+[2,"문법","너무 피곤한 나머지 회의 중에 ( ).",["졸고 말았다","졸지 않았다","졸면 안 된다","졸아도 된다"],0,"-(으)ㄴ 나머지 表示程度过头导致的结果；-고 말다 是最终还是发生了。"],
+[2,"문법","약속을 한 이상 반드시 ( ).",["지켜야 한다","지키지 않아도 된다","지키면 안 된다","지킨 적이 없다"],0,"-(으)ㄴ 이상 是「既然……就……」：既然约定了，就必须遵守。"],
+[2,"문법","아무리 설명해 봤자 그는 ( ).",["이해하지 못할 것이다","이해할 것이다","이해해야 한다","이해한 적이 있다"],0,"-아/어 봤자 表示「即使做也白费」。再怎么解释他也理解不了。"],
+[2,"문법","그렇게 착한 사람이 거짓말을 할 ( ).",["리가 없다","수밖에 없다","만하다","뻔했다"],0,"-(으)ㄹ 리가 없다 是「不可能……」。那么善良的人不可能说谎。"],
+[2,"문법","결국 그는 참지 못하고 울고 ( ).",["말았다","말겠다","말지 않는다","말아도 된다"],0,"-고 말다 表示最终还是发生了不希望的事。"],
+[2,"문법","그는 거의 다 나은 ( )이다.",["셈","법","리","뻔"],0,"-(으)ㄴ 셈이다 是「算是……」。他算是差不多痊愈了。"],
+[2,"문법","아무리 바쁠지라도 식사는 ( ).",["챙겨 먹어야 한다","걸러도 된다","먹지 마라","먹은 적이 없다"],0,"-(으)ㄹ지라도 是「即使……也……」：再忙也要吃饭。"],
+[2,"문법","돈이 없는 마당에 비싼 차를 사는 것은 ( ).",["무리다","당연하다","쉽다","필요하다"],0,"-는 마당에 表示处境：没钱的情况下买贵车是勉强的。무리다 是「勉强、不现实」。"],
+[2,"문법","신발을 신은 채로 방에 ( ).",["들어갔다","벗었다","신었다","놓았다"],0,"-(으)ㄴ 채로 是「保持……状态」：穿着鞋进了房间。"],
+[2,"문법","이 도시는 편리한 한편 물가가 ( ).",["비싸다","싸다","편리하다","조용하다"],0,"-는 한편 表示一方面……另一方面……，前后要有对照。"],
+[2,"문법","형은 조용한 데 반해 동생은 ( ).",["활발하다","조용하다","차분하다","말이 없다"],0,"-는 데 반해 是「与……相反」，后句要与前句对照。"],
+[2,"문법","날씨가 추우므로 따뜻하게 ( ).",["입으십시오","입었습니다","입고 있습니다","입을 것입니다"],0,"-(으)므로 是正式书面原因；-십시오 是正式命令。"],
+[2,"문법","사람은 누구나 실수하기 ( ).",["마련이다","때문이다","위해서이다","덕분이다"],0,"-기 마련이다 是「难免会……、总是会……」。人难免犯错。"],
+[2,"문법","한국어를 모국어처럼 잘하는 것을 보니 오래 산 것이 ( ).",["틀림없다","뻔하다","마련이다","셈이다"],0,"-(으)ㄴ 것이 틀림없다 是「肯定是……」。"],
+[2,"문법","하마터면 사고가 날 ( ).",["뻔했다","마련이다","셈이다","따름이다"],0,"-(으)ㄹ 뻔하다 是「差点就……」，常与 하마터면 搭配。"],
+[2,"문법","그는 아는 체하면서 실제로는 잘 ( ).",["모른다","안다","배운다","가르친다"],0,"-는 체하다 是「装作……」：装作懂，其实不懂。"],
+[2,"문법","비가 올 듯 말 듯 하늘이 ( ).",["흐리다","맑다","밝다","깨끗하다"],0,"-(으)ㄹ 듯 말 듯 是「好像要……又好像不……」：天阴着，像要下雨。"],
+[2,"문법","그는 밤새 공부하느라고 잠을 ( ).",["못 잤다","잘 잤다","많이 잤다","일찍 잤다"],0,"-느라고 表示因为做前一件事而耽误后一件事。"],
+[2,"어휘","서두르다가 실수를 ( ).",["저질렀다","지켰다","이루었다","거두었다"],0,"실수를 저지르다 是固定搭配「犯错误」。"],
+[2,"어휘","이번 시험에서 좋은 성적을 ( ).",["거두었다","저질렀다","미루었다","줄였다"],0,"성적을 거두다 是「取得成绩」。"],
+[2,"어휘","사장이 출장 중이라 회의를 내일로 ( ).",["미루었다","앞당겼다","시작했다","마쳤다"],0,"미루다 是「推迟」。老板出差，会议推迟到明天。"],
+[2,"어휘","문제를 해결하기 위해 대책을 ( ).",["마련했다","잃어버렸다","미루었다","줄였다"],0,"대책을 마련하다 是「制定对策」。"],
+[2,"어휘","상황을 정확히 ( ) 후에 결정해야 한다.",["파악한","마련한","거둔","저지른"],0,"상황을 파악하다 是「掌握、弄清情况」。"],
+[2,"어휘","그는 약속을 어기기 일쑤라서 믿기가 ( ).",["어렵다","쉽다","좋다","편하다"],0,"-기 일쑤다 是「经常……」：他经常爽约，难以信任。"],
+[2,"어휘","도저히 이해할 수 없어서 다시 ( ).",["물어보았다","대답했다","설명했다","가르쳤다"],0,"도저히 … 수 없다 是「怎么也无法……」：实在理解不了，所以又问了一遍。"],
+[2,"어휘","약을 먹었는데 오히려 더 ( ).",["아팠다","나았다","좋아졌다","건강해졌다"],0,"오히려 是「反而」：吃了药反而更疼了。"],
+[2,"어휘","차라리 집에서 쉬는 것이 ( ).",["낫다","못하다","어렵다","쉽다"],0,"차라리 …는 것이 낫다 是「还不如……」。"],
+[2,"어휘","막상 시험을 보니 문제가 생각보다 ( ) 다 풀 수 있었다.",["쉬워서","어려워서","많아서","길어서"],0,"막상 是「真正到了那时才发现」：实际一看，题比想象的简单。"],
+[2,"어휘","정작 중요한 것은 돈이 아니라 ( ).",["건강이다","돈이다","물건이다","장소이다"],0,"정작 是「真正、其实」：真正重要的不是钱，而是健康。"],
+[2,"어휘","웬만하면 약속을 ( ).",["지키려고 한다","어기려고 한다","잊으려고 한다","취소하려고 한다"],0,"웬만하면 是「只要差不多、尽量」：尽量遵守约定。"],
+[2,"어휘","하필이면 시험 날에 아파서 시험을 ( ).",["보지 못했다","잘 보았다","일찍 보았다","쉽게 보았다"],0,"하필이면 是「偏偏」：偏偏考试那天生病，没能参加考试。"],
+[2,"관용표현","그는 아는 사람이 많아서 발이 ( ).",["넓다","좁다","크다","빠르다"],0,"발이 넓다 是惯用语「人脉广、认识的人多」。"],
+[2,"관용표현","그녀는 비밀을 잘 지켜서 입이 ( ).",["무겁다","가볍다","크다","빠르다"],0,"입이 무겁다 是「嘴严、守口如瓶」。"],
+[2,"관용표현","그는 남의 말에 쉽게 흔들려서 귀가 ( ).",["얇다","두껍다","크다","밝다"],0,"귀가 얇다 是「耳根软、容易听信别人」。"],
+[2,"관용표현","그녀는 씀씀이가 커서 손이 ( ).",["크다","작다","빠르다","무겁다"],0,"손이 크다 是「出手大方、花钱大手大脚」。"],
+[2,"관용표현","이 옷이 마음에 ( ) 바로 샀다.",["들어서","들지 않아서","들면","들수록"],0,"마음에 들다 是「喜欢、中意」：因为喜欢就马上买了。"],
+[2,"관용표현","그는 그녀를 한눈에 보고 ( ).",["반했다","잊었다","미워했다","피했다"],0,"한눈에 반하다 是「一见钟情」。"],
+[2,"관용표현","일이 많아서 발목을 ( ) 여행을 취소했다.",["잡혀","잡고","잡으면","잡을수록"],0,"발목을 잡히다 是「被事情缠住、脱不开身」。"],
+[2,"관용표현","머리를 식히려고 공원을 ( ).",["산책했다","공부했다","일했다","회의했다"],0,"머리를 식히다 是「让头脑冷静、散散心」。"],
+[2,"관용표현","발표를 앞두고 가슴이 ( ).",["두근거렸다","편안했다","조용했다","가벼웠다"],0,"가슴이 두근거리다 是「心砰砰跳」，多因紧张或激动。"],
+[2,"관용표현","그는 눈이 높아서 웬만한 물건은 마음에 ( ).",["들어 하지 않는다","들어 한다","들고 싶어 한다","들기 쉽다"],0,"눈이 높다 是「眼光高、标准高」：一般的东西他看不上。"],
+[2,"어휘","본 연구의 목적은 원인을 ( ) 데 있다.",["밝히는","숨기는","잊는","피하는"],0,"원인을 밝히다 是「查明原因」，是论文常用正式表达。"],
+[2,"어휘","환경 오염을 줄이기 위해 일회용품 사용을 ( ) 한다.",["자제해야","늘려야","권장해야","허용해야"],0,"자제하다 是「克制、减少」：应减少使用一次性用品。"],
+[2,"어휘","내년부터 이 제도를 본격적으로 ( ) 예정이다.",["시행할","중단할","폐지할","미룰"],0,"제도를 시행하다 是「实施制度」；본격적으로 是「正式地、全面地」。"],
+[2,"어휘","그는 자신의 잘못을 인정하고 ( ).",["사과했다","부인했다","숨겼다","피했다"],0,"잘못을 인정하고 사과하다：承认错误并道歉。"],
+[2,"어휘","회의에서 다양한 의견이 ( ).",["제시되었다","숨겨졌다","금지되었다","삭제되었다"],0,"의견이 제시되다 是「意见被提出」，正式书面语。"],
+[2,"어휘","이 문제는 사회 전체가 함께 ( ) 해야 한다.",["해결","외면","방치","무시"],0,"문제를 해결하다 是「解决问题」；외면·방치·무시 都是不管的意思。"],
+[2,"어휘","건강을 위해서는 규칙적인 생활 습관을 ( ) 것이 중요하다.",["기르는","버리는","잊는","피하는"],0,"습관을 기르다 是「养成习惯」。"],
+[2,"어휘","그는 끝까지 노력해서 결국 꿈을 ( ).",["이루었다","포기했다","잊었다","미루었다"],0,"꿈을 이루다 是「实现梦想」。"],
+[3,"문법","수차례의 실패를 겪은 ( ) 마침내 원하는 결과를 얻어 냈다.",["끝에","바람에","대신에","김에"],0,"-(으)ㄴ 끝에 是「经过……之后终于……」：经历多次失败后终于得到想要的结果。"],
+[3,"문법","그는 실력이 뛰어날 뿐만 아니라 성실하기까지 해서 동료들의 ( )을 한 몸에 받고 있다.",["신뢰","부담","갈등","한계"],0,"신뢰를 받다 是「受到信赖」；-을 뿐만 아니라 …까지 表示递进。"],
+[3,"문법","정부는 물가 안정을 위해 금리 인상 여부를 신중히 검토하고 ( ) 밝혔다.",["있다고","있자고","있으라고","있느냐고"],0,"간접 인용 -다고 밝히다：表示正在慎重研究是否加息。"],
+[3,"문법","아무리 바쁜 ( ) 건강을 소홀히 해서는 안 된다.",["와중에도","바람에도","대신에도","김에도"],0,"-는 와중에도 是「即使在忙乱之中也……」。"],
+[3,"문법","그의 주장은 근거가 부족한 ( ) 설득력을 잃고 말았다.",["탓에","덕분에","김에","대신에"],0,"-는 탓에 表示负面原因：因依据不足而失去说服力。"],
+[3,"문법","이번 조치는 단기적인 효과에 그치지 않고 장기적인 변화로 이어질 ( ) 보인다.",["것으로","것을","것이","것도"],0,"-(으)ㄹ 것으로 보이다 是正式书面推测「预计将……」。"],
+[3,"문법","환경 보호는 개인의 노력만으로는 한계가 있는 ( ) 사회 전체의 참여가 요구된다.",["만큼","대로","채로","둥"],0,"-는 만큼 表示程度·理由：正因个人努力有限，所以需要全社会参与。"],
+[3,"문법","그는 회의에 참석하는 ( ) 자료까지 꼼꼼히 준비해 왔다.",["것은 물론","것은커녕","것치고는","것치고도"],0,"-는 것은 물론 是「不仅……而且……」：不仅参会，还细致准备了资料。"],
+[3,"문법","소문이 사실인지 확인도 하지 않은 채 퍼뜨리는 것은 무책임한 행동에 ( ).",["지나지 않는다","불과하지 않는다","틀림없지 않는다","마련이지 않는다"],0,"-에 지나지 않다 是「不过是……」：不过是不负责任的行为。"],
+[3,"문법","새로운 제도가 시행됨에 ( ) 시민들의 불편이 크게 줄어들 것으로 기대된다.",["따라","대해","비해","의해"],0,"-ㅁ에 따라 是「随着……」：随着新制度实施，市民不便有望大幅减少。"],
+[3,"문법","그는 어떤 어려움이 닥치더라도 포기하지 않겠다는 각오로 사업에 ( ).",["임했다","임할 뻔했다","임하기 십상이다","임한 셈이다"],0,"각오로 임하다 是「抱着决心投入」；-더라도 表示让步。"],
+[3,"문법","두 나라의 관계는 경제 협력을 ( ) 문화 교류로까지 확대되고 있다.",["넘어","통해","대해","비해"],0,"-을 넘어 是「超越……进而……」：从经济合作扩大到文化交流。"],
+[3,"문법","그녀는 맡은 일을 대충 넘기는 법이 없이 늘 철저히 ( ).",["처리한다","처리할 뻔한다","처리하기 일쑤다","처리한 셈이다"],0,"-는 법이 없다 是「从不……」：她从不敷衍，总是彻底处理。"],
+[3,"문법","이번 연구 결과는 기존 학설을 뒤집는 것으로 학계의 주목을 ( ).",["받고 있다","받을 리가 없다","받기 마련이다","받은 셈이다"],0,"주목을 받다 是「受到关注」；-는 것으로 表示性质。"],
+[3,"문법","그는 돈이 많아서라기보다는 남을 돕고 싶어서 기부를 ( ) 것이다.",["한","할","하는","하던"],0,"-아서라기보다는 … -은 것이다 强调真正原因：与其说因为有钱，不如说因为想帮助别人。"],
+[3,"문법","계획을 세우는 것도 중요하지만 이를 실천에 옮기는 것이 무엇보다 ( ).",["중요하다","중요할 뻔하다","중요하기 십상이다","중요한 셈이다"],0,"무엇보다 是「比什么都……」；실천에 옮기다 是「付诸实践」。"],
+[3,"어휘","정부는 청년 실업 문제를 해결하기 위해 다양한 정책을 ( ) 있다.",["추진하고","외면하고","방치하고","무시하고"],0,"정책을 추진하다 是「推进政策」。"],
+[3,"어휘","두 부서 사이의 갈등을 ( ) 위해 중재자가 나섰다.",["해소하기","심화하기","유발하기","조장하기"],0,"갈등을 해소하다 是「化解矛盾」；중재자 是调解人。"],
+[3,"어휘","그는 오랜 시간에 걸쳐 고객들의 신뢰를 ( ) 왔다.",["구축해","붕괴해","상실해","저버려"],0,"신뢰를 구축하다 是「建立信赖」。"],
+[3,"어휘","이번 위기를 ( ) 위해서는 모두의 협력이 절실하다.",["극복하기","초래하기","악화시키기","방치하기"],0,"위기를 극복하다 是「克服危机」；절실하다 是「迫切」。"],
+[3,"어휘","인공지능이 산업 전반에 미치는 ( )은 갈수록 커지고 있다.",["영향","부담","갈등","한계"],0,"영향을 미치다 是「产生影响」，正式书面常用搭配。"],
+[3,"어휘","그는 회의에서 새로운 안건을 ( ) 참석자들의 관심을 끌었다.",["제기해","철회해","보류해","기피해"],0,"안건을 제기하다 是「提出议案」。"],
+[3,"어휘","시민들의 의견을 폭넓게 ( ) 정책에 반영할 계획이다.",["수렴해","배제해","억압해","왜곡해"],0,"의견을 수렴하다 是「征集·汇集意见」。"],
+[3,"어휘","이 분야에서는 경험이 풍부한 전문가의 역할이 큰 비중을 ( ).",["차지한다","덜어 준다","잃어버린다","미루어 둔다"],0,"비중을 차지하다 是「占很大比重」。"],
+[3,"어휘","최근 물가가 오르는 ( )를 보이고 있어 서민들의 부담이 커지고 있다.",["추세","전망","과제","여건"],0,"추세를 보이다 是「呈现趋势」。"],
+[3,"어휘","전문가들은 올해 경제 ( )이 지난해보다 밝을 것으로 내다보고 있다.",["전망","추세","부담","갈등"],0,"전망이 밝다 是「前景光明」；내다보다 是「展望、预测」。"],
+[3,"어휘","기업이 성장하기 위해서는 탄탄한 기반을 ( ) 것이 우선이다.",["다지는","허무는","흔드는","버리는"],0,"기반을 다지다 是「打牢基础」。"],
+[3,"어휘","그는 기회를 ( ) 사업 확장에 성공했다.",["포착해","놓쳐","외면해","미루어"],0,"기회를 포착하다 是「抓住机会」。"],
+[3,"어휘","새로운 기술의 등장으로 기존 방식의 한계가 ( ) 드러나고 있다.",["점차","좀처럼","도무지","여간"],0,"점차 是「逐渐」；한계가 드러나다 是「局限显露出来」。"],
+[3,"어휘","이 제도는 취약 계층의 부담을 ( ) 데 목적이 있다.",["덜어 주는","늘려 주는","떠넘기는","외면하는"],0,"부담을 덜어 주다 是「减轻负担」；취약 계층 是弱势群体。"],
+[3,"연결어","인구가 감소하고 있다. ( ) 노동력 부족 문제가 심각해지고 있다.",["이에 따라","그럼에도 불구하고","다시 말해","한편으로는"],0,"이에 따라 表示结果：人口减少，因此劳动力不足问题加剧。"],
+[3,"연결어","그는 수차례 실패했다. ( ) 끝내 포기하지 않고 도전했다.",["그럼에도 불구하고","이에 따라","요컨대","특히"],0,"그럼에도 불구하고 是「尽管如此」：多次失败却始终没有放弃。"],
+[3,"연결어","이 도시는 교통이 편리하다. ( ) 물가가 비싸다는 단점이 있다.",["반면에","따라서","나아가","요컨대"],0,"반면에 表示对照：交通方便，另一方面物价高。"],
+[3,"연결어","운동은 건강에 좋다. ( ) 스트레스 해소에도 도움이 된다.",["나아가","반면에","요컨대","그럼에도 불구하고"],0,"나아가 表示递进：不仅对健康好，进而有助于缓解压力。"],
+[3,"연결어","그는 성실하고 책임감이 강하다. ( ) 믿고 일을 맡길 수 있는 사람이다.",["요컨대","반면에","한편","그럼에도 불구하고"],0,"요컨대 是「总之、简言之」，用于归纳结论。"],
+[3,"연결어","외국어를 배우려면 꾸준한 연습이 필요하다. ( ) 매일 조금씩이라도 말해 보는 것이 중요하다.",["특히","반면에","요컨대","그럼에도 불구하고"],0,"특히 是「尤其」：尤其重要的是每天哪怕说一点。"],
+[3,"관용표현","마감일이 코앞이라 직원들은 눈코 뜰 새 없이 ( ).",["바빴다","한가했다","조용했다","편안했다"],0,"눈코 뜰 새 없이 바쁘다 是「忙得不可开交」。"],
+[3,"관용표현","그는 어려운 이웃을 돕는 일이라면 발 벗고 ( ).",["나선다","물러난다","숨는다","피한다"],0,"발 벗고 나서다 是「积极主动站出来帮忙」。"],
+[3,"관용표현","전문가들은 입을 모아 조기 대책이 필요하다고 ( ).",["지적했다","부인했다","숨겼다","미루었다"],0,"입을 모으다 是「异口同声」：专家们一致指出需要尽早对策。"],
+[3,"관용표현","시험이 끝나자 비로소 마음을 ( ) 쉴 수 있었다.",["놓고","졸이며","다잡고","쓰며"],0,"마음을 놓다 是「放心」：考试结束才放下心来休息。"],
+[3,"관용표현","일이 산더미처럼 쌓여 어깨가 ( ) 느껴졌다.",["무겁게","가볍게","넓게","좁게"],0,"어깨가 무겁다 是「担子重、压力大」。"],
+[3,"관용표현","마감일이 다가오는데 준비가 전혀 안 돼 발등에 불이 ( ).",["떨어졌다","꺼졌다","붙었다","번졌다"],0,"발등에 불이 떨어지다 是「火烧眉毛、迫在眉睫」。"],
+[3,"관용표현","그는 남의 말에 귀를 ( ) 줄 아는 사람이라 신뢰를 얻고 있다.",["기울일","막을","닫을","돌릴"],0,"귀를 기울이다 是「倾听」。"],
+[3,"관용표현","이미 물 건너간 일을 두고 후회해 봤자 ( ).",["소용없다","보람 있다","효과가 크다","의미가 깊다"],0,"물 건너가다 是「已成定局、无法挽回」；-아 봤자 소용없다 是「即使……也白费」。"],
+[3,"문법","그의 발언은 오해를 불러일으킬 ( ) 있어 신중해야 한다.",["소지가","법이","셈이","리"],0,"-을 소지가 있다 是「有可能引发……」，正式表达。"],
+[3,"문법","이 문제는 단순히 개인의 잘못으로 돌릴 ( ) 아니다.",["일이","법이","셈이","따름이"],0,"-으로 돌리다 是「归咎于」：不能简单归咎于个人过错。"],
+[3,"문법","그는 약속 시간에 늦는 ( ) 전화 한 통 없이 나타나지 않았다.",["것은 물론","것치고는","것으로 보아","것에 비해"],0,"-는 것은 물론 是「不仅……而且……」：不仅迟到，连电话都没有就没出现。"],
+[3,"문법","아무리 좋은 계획이라도 실행이 따르지 않으면 그림의 떡에 ( ).",["불과하다","틀림없다","마련이다","지나지 않겠다"],0,"그림의 떡 是「画饼」；-에 불과하다 是「不过是……」。"],
+[3,"문법","그는 바쁜 일정에도 불구하고 봉사 활동에 꾸준히 참여해 ( ).",["왔다","갔다","놓았다","두었다"],0,"-아/어 오다 表示持续至今：一直坚持参加志愿活动。"],
+[3,"문법","이 소설은 출간되자마자 독자들의 큰 호응을 ( ) 베스트셀러가 되었다.",["얻어","잃어","피하여","미루어"],0,"호응을 얻다 是「获得反响」；-자마자 是「一……就……」。"],
+[3,"문법","정부는 실업률을 낮추기 위해 일자리 창출에 ( ) 나서겠다고 밝혔다.",["적극","소극","간혹","좀처럼"],0,"적극 나서다 是「积极出面、积极行动」。"],
+[3,"문법","그의 설명은 복잡한 개념을 쉽게 풀어낸 ( ) 초보자도 이해할 수 있었다.",["덕분에","탓에","대신에","김에"],0,"-(으)ㄴ 덕분에 表示正面原因：多亏他把复杂概念讲得通俗。"],
+[3,"문법","회의에서는 예산 삭감을 둘러싸고 찬반 의견이 팽팽히 ( ).",["맞섰다","일치했다","사라졌다","줄어들었다"],0,"의견이 맞서다 是「意见对立」；-을 둘러싸고 是「围绕……」。"],
+[3,"문법","그는 오랜 유학 생활을 마치고 고국으로 돌아와 후학 양성에 ( ).",["힘썼다","소홀했다","등을 돌렸다","손을 놓았다"],0,"후학 양성에 힘쓰다 是「致力于培养后辈」。"],
+[3,"어휘","이번 협상은 양측의 입장 차이를 좁히는 데 ( )을 두었다.",["초점","부담","갈등","한계"],0,"초점을 두다 是「把焦点放在……」。"],
+[3,"어휘","그는 위기 상황에서도 침착함을 ( ) 문제를 해결했다.",["잃지 않고","잃고","버리고","외면하고"],0,"침착함을 잃지 않다 是「不失沉着」。"],
+[3,"어휘","새로운 법안은 소기업의 세금 부담을 완화하는 내용을 ( ) 있다.",["담고","빼고","숨기고","미루고"],0,"내용을 담고 있다 是「包含……内容」，正式书面表达。"],
+[3,"어휘","이 지역은 관광 자원이 풍부해 개발 ( )이 크다.",["잠재력","부담","갈등","한계"],0,"개발 잠재력이 크다 是「开发潜力大」。"],
+[3,"어휘","그는 동료들의 의견을 경청하며 합리적인 결정을 ( ) 노력했다.",["내리려고","미루려고","피하려고","번복하려고"],0,"결정을 내리다 是「作出决定」；경청하다 是「倾听」。"],
+[3,"어휘","환경 단체는 무분별한 개발이 생태계를 파괴할 수 있다고 ( ).",["경고했다","보장했다","축하했다","허용했다"],0,"경고하다 是「警告」；무분별한 是「盲目的、不加区分的」。"],
+[3,"연결어","기술이 발전하면서 생활이 편리해졌다. ( ) 개인정보 유출의 위험도 커졌다.",["그러나","따라서","요컨대","특히"],0,"그러나 表示转折：生活方便了，但个人信息泄露风险也变大了。"],
+[3,"연결어","그는 매일 운동하고 식습관도 개선했다. ( ) 건강이 눈에 띄게 좋아졌다.",["그 결과","반면에","요컨대","그럼에도 불구하고"],0,"그 결과 表示结果：因此健康明显好转。"],
+[3,"연결어","이 책은 내용이 알차다. ( ) 그림이 많아 아이들이 좋아한다.",["게다가","반면에","요컨대","그러나"],0,"게다가 表示递进添加：内容充实，而且图多孩子喜欢。"],
+[3,"관용표현","그는 입이 닳도록 같은 말을 ( ) 아들은 듣지 않았다.",["반복했지만","숨겼지만","잊었지만","미루었지만"],0,"입이 닳도록 是「说得嘴都磨破了、反复叮嘱」。"],
+[3,"관용표현","두 사람은 오랜만에 만나 시간 가는 줄 모르고 이야기를 ( ).",["나누었다","끊었다","피했다","숨겼다"],0,"시간 가는 줄 모르다 是「不知不觉时间流逝」。"],
+[3,"관용표현","그는 어려운 처지에 놓인 친구를 모른 척하지 않고 손을 ( ).",["내밀었다","거두었다","놓았다","뺐다"],0,"손을 내밀다 是「伸出援手」；모른 척하다 是「装作不知道」。"],
+[3,"문법","이 일은 혼자 감당하기에는 벅찬 ( ) 팀원들의 도움이 필요하다.",["만큼","대로","채로","둥"],0,"-는 만큼 表示程度理由：正因一人难以承担，所以需要团队帮助。벅차다 是「吃力」。"],
+[3,"문법","그는 실수를 인정하기는커녕 오히려 남의 탓으로 ( ).",["돌렸다","인정했다","사과했다","반성했다"],0,"-기는커녕 是「别说……反而……」；남의 탓으로 돌리다 是「推给别人」。"],
+[3,"문법","날씨가 풀리는 ( ) 나들이객이 크게 늘어날 것으로 보인다.",["대로","채로","둥","김에"],0,"-는 대로 是「一……就……」：天气一转暖，郊游游客预计大增。"],
+[3,"문법","그는 건강이 악화되는 ( )에도 불구하고 연구를 계속했다.",["와중","바람","대신","김"],0,"-는 와중에도 是「即使在……之中也……」：健康恶化中仍继续研究。"],
+[3,"어휘","이 정책은 시행 초기부터 실효성을 둘러싼 논란에 ( ) 있다.",["휘말려","벗어나","안정되어","마무리되어"],0,"논란에 휘말리다 是「陷入争议」；실효성 是「实效性」。"],
+[3,"어휘","그는 자신의 주장을 뒷받침할 근거를 ( ) 제시했다.",["충분히","좀처럼","도무지","여간"],0,"근거를 제시하다 是「提出依据」；뒷받침하다 是「支撑」。"]
+];
+function pickBySlot(pool,slot){
+  var sorted=pool.slice().sort(function(a,b){
+    function h(x){var v=0,str=String(x.id||x.c&&x.c.id||"");for(var i=0;i<str.length;i++)v=(v*31+str.charCodeAt(i))%1000003;return v;}
+    return h(a)-h(b);
+  });
+  return sorted[Math.abs(slot||0)%sorted.length];
+}
+function topikVocabBlank(rand,band,used,slot){
+  var pool=CARDS.filter(function(c){
+    var v=volOf(c.source);
+    return c.stage==="words"&&c.prompt.length>=2&&c.polite&&c.polite.length>=8&&(c.polite.match(/\s/g)||[]).length>=1&&c.polite.indexOf(c.prompt)>=0
+      &&v>=band-1&&v<=band;
+  });
+  if(!pool.length)return null;
+  var c=null;
+  for(var attempt=0;attempt<pool.length;attempt++){
+    var cand=pickBySlot(pool,slot+attempt);
+    if(!used["vb:"+cand.id]){c=cand;break;}
+  }
+  if(!c)return null;
+  function vocabDis(sameGroup){
+    var seen={},out=[];
+    shuffled(CARDS.filter(function(x){
+      return x.stage==="words"&&x.id!==c.id&&x.meaning&&x.meaning!==c.meaning
+        &&(sameGroup?x.group===c.group:x.group!==c.group)
+        &&Math.abs(volOf(x.source)-volOf(c.source))<=1;
+    }),rand).forEach(function(x){
+      if(seen[x.meaning])return;
+      var a=String(c.meaning).replace(/[\s·、，。]/g,""),b=String(x.meaning).replace(/[\s·、，。]/g,"");
+      if(a.length>=2&&b.indexOf(a)>=0)return;
+      if(b.length>=2&&a.indexOf(b)>=0)return;
+      seen[x.meaning]=1;out.push(x);
+    });
+    return out;
+  }
+  var dis=vocabDis(true).slice(0,3);
+  if(dis.length<3)dis=dis.concat(vocabDis(false)).slice(0,3);
+  if(dis.length<3)return null;
+  used["vb:"+c.id]=1;
+  if(slot%2===1){
+    var wordOpts=shuffled([c.prompt].concat(dis.map(function(x){return x.prompt;})),rand);
+    return {type:"어휘 빈칸",inst:"다음 뜻에 맞는 말을 골라 ( )에 넣으십시오.",
+      stem:c.meaning+" — "+c.polite.replace(c.prompt,"（　　）"),opts:wordOpts,ans:wordOpts.indexOf(c.prompt),
+      explain:c.prompt+" = "+c.meaning+"。整句："+c.polite,audio:c.audio,audioText:c.polite};
+  }
+  var opts=shuffled([c.meaning].concat(dis.map(function(x){return x.meaning;})),rand);
+  return {type:"어휘 뜻",inst:"다음 문장에서 ( ) 안 말의 뜻으로 가장 알맞은 것을 고르십시오.",
+    stem:c.polite.replace(c.prompt,"("+c.prompt+")"),opts:opts,ans:opts.indexOf(c.meaning),
+    explain:c.prompt+" = "+c.meaning+"。整句："+c.polite,audio:c.audio,audioText:c.polite};
+}
+function topikGrammarOpt(rand,band,used,slot){
+  var pool=CARDS.filter(function(c){
+    if(c.stage!=="grammar"||volOf(c.source)>band||volOf(c.source)<Math.max(4,band-1)||!c.opts||c.opts.length!==4)return false;
+    var seen={},i,j;
+    for(i=0;i<4;i++){if(seen[c.opts[i]])return false;seen[c.opts[i]]=1;}
+    for(i=0;i<4;i++)for(j=0;j<4;j++){
+      if(i===j)continue;
+      var a=c.opts[i].replace(/[…·\s]/g,""),b=c.opts[j].replace(/[…·\s]/g,"");
+      if(a.length>=2&&b.indexOf(a)>=0)return false;
+    }
+    return true;
+  });
+  if(!pool.length)return null;
+  var c=null;
+  for(var attempt=0;attempt<pool.length;attempt++){
+    var cand=pickBySlot(pool,slot+attempt);
+    if(!used["gr:"+cand.id]){c=cand;break;}
+  }
+  if(!c)return null;
+  used["gr:"+c.id]=1;
+  if(slot%3===0&&c.prompt.indexOf("___")<0){
+    var coreB=grammarCore(String(c.title||"").split(" — ")[0]);
+    var exDis=[],seenEx={};seenEx[c.polite]=1;
+    shuffled(pool,rand).forEach(function(x){
+      if(exDis.length>=3||x.id===c.id||seenEx[x.polite]||!x.polite)return;
+      if(coreB.length>=2&&x.polite.indexOf(coreB)>=0)return;
+      if(Math.abs(x.polite.length-c.polite.length)>8)return;
+      seenEx[x.polite]=1;exDis.push(x.polite);
+    });
+    if(exDis.length===3){
+      var exOpts=shuffled([c.polite].concat(exDis),rand);
+      return {type:"문법 예문",inst:"다음 문법이 쓰인 문장으로 가장 알맞은 것을 고르십시오.",
+        stem:c.prompt+" ("+c.meaning+")",opts:exOpts,ans:exOpts.indexOf(c.polite),
+        explain:c.title+"。例句："+c.polite,audio:c.politeAudio||c.audio,audioText:c.polite};
+    }
+  }
+  if(slot%3===2&&c.prompt.indexOf("___")<0){
+    var coreC=grammarCore(String(c.title||"").split(" — ")[0]);
+    if(coreC.length>=2&&c.polite.indexOf(coreC)>=0){
+      var blankDis=[],seenBlank={};seenBlank[coreC]=1;
+      shuffled(pool,rand).forEach(function(x){
+        if(blankDis.length>=3||x.id===c.id)return;
+        var xc=grammarCore(String(x.title||"").split(" — ")[0]);
+        if(xc.length<2||seenBlank[xc]||Math.abs(xc.length-coreC.length)>5)return;
+        if(c.polite.indexOf(xc)>=0)return;
+        seenBlank[xc]=1;blankDis.push(xc);
+      });
+      if(blankDis.length===3){
+        var blankOpts=shuffled([coreC].concat(blankDis),rand);
+        return {type:"문법 빈칸",inst:"( )에 들어갈 가장 알맞은 것을 고르십시오.",
+          stem:c.polite.replace(coreC,"（　　）"),opts:blankOpts,ans:blankOpts.indexOf(coreC),
+          explain:c.title+"。整句："+c.polite,audio:c.politeAudio||c.audio,audioText:c.polite};
+      }
+    }
+  }
+  if(band>=5&&c.prompt.indexOf("___")<0){
+    var seenForm={},formDis=[];
+    seenForm[c.prompt]=1;
+    shuffled(pool,rand).forEach(function(x){
+      if(formDis.length>=3||seenForm[x.prompt]||x.meaning===c.meaning)return;
+      var core=grammarCore(String(x.title||"").split(" — ")[0]);
+      if(core.length>=2&&c.polite.indexOf(core)>=0)return;
+      seenForm[x.prompt]=1;formDis.push(x.prompt);
+    });
+    if(formDis.length===3){
+      var formOpts=shuffled([c.prompt].concat(formDis),rand);
+      return {type:"문법 형태",inst:"다음 문장에 쓰인 문법으로 가장 알맞은 것을 고르십시오.",
+        stem:c.polite,opts:formOpts,ans:formOpts.indexOf(c.prompt),
+        explain:c.title+"。例句："+c.polite,audio:c.politeAudio||c.audio,audioText:c.polite};
+    }
+  }
+  if(c.prompt.indexOf("___")>=0){
+    return {type:"문법 빈칸",inst:"( )에 들어갈 가장 알맞은 것을 고르십시오.",
+      stem:c.prompt.replace("___","（　　）"),opts:c.opts.slice(),ans:c.ans,
+      explain:c.title+"。整句："+c.polite+(c.politeZh?"（"+c.politeZh+"）":""),audio:c.audio,audioText:c.polite};
+  }
+  return {type:"문법 의미",inst:"다음 문장에서 쓰인 문법의 의미로 가장 알맞은 것을 고르십시오.",
+    stem:c.polite,opts:c.opts.slice(),ans:c.ans,
+    explain:c.title+"。例句："+c.polite,audio:c.politeAudio||c.audio,audioText:c.polite};
+}
+function topikSimilar(rand,band,used,slot){
+  var pool=CARDS.filter(function(c){
+    var stageOk=c.stage==="grammar"||c.stage==="scenes";
+    return stageOk&&c.polite&&c.casual&&c.polite!==c.casual
+      &&c.polite.length>=12
+      &&volOf(c.source)<=band&&volOf(c.source)>=band-1;
+  });
+  if(!pool.length)return null;
+  var c=null;
+  for(var attempt=0;attempt<pool.length;attempt++){
+    var cand=pickBySlot(pool,slot+attempt);
+    if(!used["sm:"+cand.id]){c=cand;break;}
+  }
+  if(!c)return null;
+  var dis=shuffled(CARDS.filter(function(x){
+    return x.stage===c.stage&&x.id!==c.id&&x.casual&&x.casual!==c.casual&&x.casual!==c.polite
+      &&Math.abs(x.casual.length-c.casual.length)<=2&&Math.abs(volOf(x.source)-volOf(c.source))<=1;
+  }),rand);
+  var opts=[c.casual],seen={};seen[c.casual]=1;
+  for(var i=0;i<dis.length&&opts.length<4;i++){
+    if(seen[dis[i].casual])continue;seen[dis[i].casual]=1;opts.push(dis[i].casual);
+  }
+  if(opts.length<4)return null;
+  used["sm:"+c.id]=1;
+  if(slot%2===1){
+    var pDis=shuffled(CARDS.filter(function(x){
+      return x.stage===c.stage&&x.id!==c.id&&x.polite&&x.polite!==c.polite&&x.polite!==c.casual
+        &&Math.abs(x.polite.length-c.polite.length)<=2&&Math.abs(volOf(x.source)-volOf(c.source))<=1;
+    }),rand);
+    var pOpts=[c.polite],pSeen={};pSeen[c.polite]=1;
+    for(var pi=0;pi<pDis.length&&pOpts.length<4;pi++){
+      if(pSeen[pDis[pi].polite])continue;pSeen[pDis[pi].polite]=1;pOpts.push(pDis[pi].polite);
+    }
+    if(pOpts.length===4){
+      pOpts=shuffled(pOpts,rand);
+      return {type:"비슷한 의미",inst:"다음 문장과 의미가 비슷한 것을 고르십시오.",
+        stem:c.casual,opts:pOpts,ans:pOpts.indexOf(c.polite),
+        explain:"半语版和敬语版意思相同："+c.casual+" = "+c.polite+(c.politeZh?"（"+c.politeZh+"）":""),
+        audio:c.casualAudio||c.audio,audioText:c.casual};
+    }
+  }
+  opts=shuffled(opts,rand);
+  return {type:"비슷한 의미",inst:"다음 문장과 의미가 비슷한 것을 고르십시오.",
+    stem:c.polite,opts:opts,ans:opts.indexOf(c.casual),
+    explain:"敬语版和半语版意思相同："+c.polite+" = "+c.casual+(c.politeZh?"（"+c.politeZh+"）":""),
+    audio:c.politeAudio||c.audio,audioText:c.polite};
+}
+function grammarCore(form){
+  var f=String(form||"").trim();
+  f=f.replace(/^-\([^)]*\)/,"").replace(/^-/,"").replace("(서)","").replace("(으)","");
+  var parts=f.split("/").map(function(x){return x.trim();}).filter(function(x){return x;});
+  if(!parts.length)return "";
+  parts.sort(function(a,b){return b.length-a.length;});
+  return parts[0];
+}
+function topikGrammarBlank(rand,band,used,slot){
+  function cand(c){
+    if(c.stage!=="grammar"||!c.polite)return null;
+    var v=volOf(c.source);
+    if(v>band||v<band-2)return null;
+    var core=grammarCore(String(c.title||"").split(" — ")[0]);
+    if(core.length<2||c.polite.length<11||(c.polite.match(/\s/g)||[]).length<1||c.polite.indexOf(core)<0)return null;
+    return {c:c,core:core};
+  }
+  var pool=[];
+  CARDS.forEach(function(c){var x=cand(c);if(x)pool.push(x);});
+  if(!pool.length)return null;
+  var pick=null;
+  for(var attempt=0;attempt<pool.length;attempt++){
+    var cand2=pickBySlot(pool,slot+attempt);
+    if(!used["gb:"+cand2.c.id]){pick=cand2;break;}
+  }
+  if(!pick)return null;
+  var dis=shuffled(pool.filter(function(x){
+    if(x.c.id===pick.c.id||x.core===pick.core)return false;
+    var a=String(pick.c.meaning||"").replace(/[…·\s（）]/g,"");
+    var b=String(x.c.meaning||"").replace(/[…·\s（）]/g,"");
+    if(a.length>=2&&b.indexOf(a.slice(0,2))>=0)return false;
+    if(b.length>=2&&a.indexOf(b.slice(0,2))>=0)return false;
+    return Math.abs(x.core.length-pick.core.length)<=4;
+  }),rand).slice(0,3);
+  if(dis.length<3)return null;
+  var opts=shuffled([pick.core].concat(dis.map(function(x){return x.core;})),rand);
+  used["gb:"+pick.c.id]=1;
+  return {type:"문법 빈칸",inst:"( )에 들어갈 가장 알맞은 것을 고르십시오.",
+    stem:pick.c.polite.replace(pick.core,"（　　）"),opts:opts,ans:opts.indexOf(pick.core),
+    explain:pick.c.title+"。整句："+pick.c.polite,
+    audio:pick.c.politeAudio||pick.c.audio,audioText:pick.c.polite};
+}
+function topikHand(rand,tier,used,slot){
+  var pool=TOPIK_BANK.filter(function(q){return q[0]===tier;});
+  if(!pool.length)pool=TOPIK_BANK.slice();
+  pool=pool.slice().sort(function(a,b){
+    return ((TOPIK_BANK.indexOf(a)*37)%89)-((TOPIK_BANK.indexOf(b)*37)%89);
+  });
+  var q=null;
+  for(var attempt=0;attempt<pool.length;attempt++){
+    var cand=pool[Math.abs((slot||0)+attempt)%pool.length];
+    if(!used["hb:"+TOPIK_BANK.indexOf(cand)]){q=cand;break;}
+  }
+  if(!q)return null;
+  used["hb:"+TOPIK_BANK.indexOf(q)]=1;
+  var order=shuffled([0,1,2,3],rand);
+  var opts=order.map(function(i){return q[3][i];});
+  return {type:q[1],inst:"( )에 들어갈 가장 알맞은 것을 고르십시오.",
+    stem:q[2].replace("( )","（　　）"),opts:opts,ans:order.indexOf(q[4]),explain:q[5],audio:"",audioText:""};
+}
+function buildTopikQuestions(level){
+  var rand=mulberry(level*104729+7);
+  var band=level<=850?4:(level<=925?5:6);
+  var count=level<=850?8:(level<=925?8:9);
+  var kinds=level<=850
+    ?["hand","grammar","vocab","gblank","hand","grammar","vocab","similar"]
+    :(level<=925
+      ?["hand","grammar","hand","vocab","gblank","hand","grammar","vocab"]
+      :["hand","grammar","vocab","hand","grammar","vocab","gblank","hand","similar"]);
+  if(level%3!==0)kinds=kinds.map(function(k){return k==="gblank"?(level%2?"grammar":"vocab"):k;});
+  kinds=shuffled(kinds,rand);
+  var used={},qs=[],guard=0,handCount=0,kindCount={};
+  var stride={vocab:3,grammar:3,similar:7,gblank:7,hand:11};
+  var offset={vocab:11,grammar:100003,similar:200003,gblank:300007,hand:400009};
+  function handTier(){
+    if(level<=850)return 2;
+    if(level<=925)return handCount%2?2:3;
+    return 3;
+  }
+  while(qs.length<count&&guard++<120){
+    var kind=kinds[qs.length%kinds.length],q=null;
+    var n=(kindCount[kind]=(kindCount[kind]||0)+1)-1;
+    var slot=(level-801)*stride[kind]+n+offset[kind];
+    if(kind==="vocab")q=topikVocabBlank(rand,band,used,slot);
+    else if(kind==="grammar")q=topikGrammarOpt(rand,band,used,slot);
+    else if(kind==="similar")q=topikSimilar(rand,band,used,slot);
+    else if(kind==="gblank")q=topikGrammarBlank(rand,band,used,slot);
+    else{var ht=handTier();
+      q=topikHand(rand,ht,used,(level-801)*11+handCount*3+ht*100003);handCount++;}
+    if(!q){
+      var ht2=handTier();
+      q=topikHand(rand,ht2,used,(level-801)*11+handCount*3+ht2*100003+guard*7);
+      if(q)handCount++;
+      else q=topikGrammarOpt(rand,band,used,slot+guard*13)
+        ||topikVocabBlank(rand,band,used,slot+guard*17);
+    }
+    if(q&&!qs.some(function(x){
+      return x.stem===q.stem||(x.type===q.type&&x.explain===q.explain);
+    }))qs.push(q);
+  }
+  return qs;
+}
+/*MATCH-PURE-END*/
+function treeY(lv){return (LEVELS-lv+0.5)*TREE_ROW;}
+function treeNodeHTML(lv,unlocked){
+  var locked=lv>unlocked,stars=(store.game.stars||{})[lv]||0;
+  var xs=[50,24,74,36,68,22,56,78,30,64];
+  var mile=lv%100===0||SEGMENTS.some(function(s){return s.from===lv;});
+  return '<button class="tnode'+(locked?" locked":"")+(mile?" mile":"")+(lv===unlocked?" current":"")
+    +'" style="left:'+xs[(lv-1)%10]+'%;top:'+treeY(lv)+'px" data-level="'+lv+'" '+(locked?"disabled":"")
+    +' aria-label="第'+lv+'关'+(locked?"，未解锁":lv===unlocked?"，当前关":"")+'">'
+    +dollHTML(lv-1)+'<span class="tlv">'+(lv%100===0?"♛ ":"")+'第'+lv+'关</span>'
+    +(stars?'<span class="tstars">'+"★".repeat(stars)+'</span>':locked?'<span class="tlock">未解锁</span>':lv===unlocked?'<span class="tlock">当前关</span>':"")
+    +'</button>';
+}
+function treeWindowHTML(centerLv,unlocked){
+  var lo=Math.max(1,centerLv-16),hi=Math.min(LEVELS,centerLv+16),html="";
+  for(var lv=lo;lv<=hi;lv++){
+    var seg=null;
+    for(var i=0;i<SEGMENTS.length;i++)if(SEGMENTS[i].from===lv)seg=SEGMENTS[i];
+    if(seg)html+='<div class="segbanner" style="top:'+(treeY(lv)-TREE_ROW*0.72)+'px">'+seg.from+"–"+seg.to+" · "+seg.name+"<small>"+seg.desc+"</small></div>";
+    html+=treeNodeHTML(lv,unlocked);
+  }
+  return html;
+}
+var treeRange=null,treeTick=false;
+function renderTreeWindow(){
+  var wrap=document.getElementById("treewrap"),box=document.getElementById("treenodes");
+  if(!wrap||!box)return;
+  var unlocked=Math.max(1,Math.min(LEVELS,store.game.unlocked||1));
+  var top=wrap.scrollTop,bottom=top+wrap.clientHeight;
+  var hi=Math.min(LEVELS,Math.ceil(LEVELS-top/TREE_ROW+0.5)+14);
+  var lo=Math.max(1,Math.floor(LEVELS-bottom/TREE_ROW+0.5)-14);
+  var key=lo+"-"+hi+"-"+unlocked;
+  if(key===treeRange)return;
+  treeRange=key;
+  var html="";
+  for(var lv=lo;lv<=hi;lv++){
+    var seg=null;
+    for(var i=0;i<SEGMENTS.length;i++)if(SEGMENTS[i].from===lv)seg=SEGMENTS[i];
+    if(seg)html+='<div class="segbanner" style="top:'+(treeY(lv)-TREE_ROW*0.72)+'px">'+seg.from+"–"+seg.to+" · "+seg.name+"<small>"+seg.desc+"</small></div>";
+    html+=treeNodeHTML(lv,unlocked);
+  }
+  box.innerHTML=html;
+}
+function locateLevel(lv,smooth){
+  var wrap=document.getElementById("treewrap");if(!wrap)return;
+  lv=Math.max(1,Math.min(LEVELS,lv));
+  var top=Math.max(0,treeY(lv)-wrap.clientHeight/2);
+  if(smooth&&wrap.scrollTo&&Math.abs(wrap.scrollTop-top)<2400)wrap.scrollTo({top:top,behavior:"smooth"});
+  else wrap.scrollTop=top;
+  renderTreeWindow();
+}
+function bindTree(){
+  var wrap=document.getElementById("treewrap");if(!wrap||wrap.getAttribute("data-bound"))return;
+  wrap.setAttribute("data-bound","1");
+  wrap.addEventListener("scroll",function(){
+    if(treeTick)return;treeTick=true;
+    requestAnimationFrame(function(){treeTick=false;renderTreeWindow();});
+  },{passive:true});
+}
 function matchHTML(){
   var unlocked=Math.max(1,Math.min(LEVELS,store.game.unlocked||1)),starSum=0;
-  Object.keys(store.game.stars||{}).forEach(function(k){starSum+=store.game.stars[k]||0;});
-  var html=guardianHTML("match")+'<div class="matchtop"><h2>消消乐</h2><p class="note">椅孙们都爬上大树啦，点一只开始配对。过一关解锁下一关，一共'+LEVELS+'关，越往上词越难、配对越多。已解锁 '+unlocked+'/'+LEVELS+' 关 · 共 '+starSum+'★</p></div>'
-  +'<div class="treewrap" id="treewrap" style="height:'+(LEVELS*158)+'px">'+treeSVG();
-  for(var lv=1;lv<=LEVELS;lv++){
-    var locked=lv>unlocked;
-    var stars=store.game.stars[lv]||0;
-    var pos=treePos(lv);
-    html+='<button class="tnode'+(locked?" locked":"")+(lv%10===0?" mile":"")+'" style="left:'+pos[0]+'%;top:'+pos[1]+'%" data-level="'+lv+'" '+(locked?"disabled":"")+' aria-label="第'+lv+'关'+(locked?"，未解锁":"")+'">'
-    +dollHTML(lv-1)+'<span class="tlv">'+(lv%10===0?"♛ ":"")+'第'+lv+'关</span>'
-    +(stars?'<span class="tstars">'+"★".repeat(stars)+'</span>':locked?'<span class="tlock">未解锁</span>':"")
-    +'</button>';
-  }
-  html+='</div><p class="treehint" id="treehint">上下滑动大树，从树根的第1关往上爬，爬到树顶就是第'+LEVELS+'关</p><div id="matchboard"></div>';
+  Object.keys(store.game.stars||{}).forEach(function(k){if(Number(k)<=LEVELS)starSum+=store.game.stars[k]||0;});
+  treeRange=null;
+  var html=guardianHTML("match")+'<div class="matchtop"><h2>消消乐</h2><p class="note">一共'+LEVELS+'关，越往上越难：单词 → 语法 → 句子 → 敬语半语 → TOPIK仿真题。已解锁 '+unlocked+'/'+LEVELS+' 关 · 共 '+starSum+'★</p></div>'
+  +'<div class="jumpchips" id="jumpchips">'
+  +SEGMENTS.map(function(s){
+      return '<button data-jump-level="'+s.from+'" class="'+(unlocked>=s.from&&unlocked<=s.to?"on":"")+'">'+s.from+" "+s.name.replace("配对","").replace("仿真题","")+'</button>';
+    }).join("")
+  +'<button class="primary" data-jump-level="'+unlocked+'">回到当前关 '+unlocked+'</button></div>'
+  +'<div class="treewrap" id="treewrap"><div class="treespacer" style="height:'+(LEVELS*TREE_ROW)+'px">'
+  +'<div id="treenodes">'+treeWindowHTML(unlocked,unlocked)+'</div></div></div>'
+  +'<p class="treehint" id="treehint">在树上上下滑动，从树根第1关爬到树顶第'+LEVELS+'关</p><div id="matchboard"></div>';
   return html;
 }
 function startMatch(level){
-  var pairs=Math.min(5+Math.floor((level-1)/5),12);
-  var band=Math.min(6,1+Math.floor((level-1)/10));
-  var maxLen=level<=10?3:(level<=25?4:(level<=40?5:7));
-  var pool=CARDS.filter(function(c){return c.stage==="words"&&c.meaning&&volOf(c.source)<=band&&c.prompt.length<=maxLen;});
-  var fresh=pool.filter(function(c){return volOf(c.source)===band;});
-  var older=pool.filter(function(c){return volOf(c.source)<band;});
-  fresh.sort(function(){return Math.random()-.5;});older.sort(function(){return Math.random()-.5;});
-  var ordered=fresh.slice(0,Math.ceil(pairs*0.65)).concat(older,fresh.slice(Math.ceil(pairs*0.65)));
-  var picked=[],seen={};
-  for(var i=0;i<ordered.length&&picked.length<pairs;i++){
-    if(seen[ordered[i].meaning])continue;seen[ordered[i].meaning]=1;picked.push(ordered[i]);
+  level=Math.max(1,Math.min(LEVELS,level));
+  if(level>800){
+    var qs=buildTopikQuestions(level);
+    match={level:level,kind:"quiz",seg:segOf(level),meta:(level<=850?"TOPIK II 3–4급":level<=925?"TOPIK II 4–5급":"TOPIK II 5–6급仿真")+" · "+qs.length+"题",
+      questions:qs,qi:0,picked:null,mistakes:0,done:0,total:qs.length};
+  }else{
+    var built=buildPairItems(level);
+    var tiles=[];
+    built.items.forEach(function(it){
+      tiles.push({id:it.id,text:it.a,side:0,tag:it.aTag,audio:it.audio,audioText:it.audioText});
+      tiles.push({id:it.id,text:it.b,side:1,tag:it.bTag,audio:it.bAudio||"",audioText:it.bAudioText||""});
+    });
+    tiles=shuffled(tiles,mulberry(level*31+5));
+    match={level:level,kind:"pair",seg:built.seg,meta:built.meta,wide:built.wide,items:built.items,
+      tiles:tiles,sel:null,done:0,mistakes:0,total:built.items.length,bad:null};
   }
-  var tiles=[];
-  picked.forEach(function(c){tiles.push({id:c.id,text:c.prompt,ko:true,audio:c.audio,audioText:c.audioText});tiles.push({id:c.id,text:c.meaning,ko:false});});
-  tiles.sort(function(){return Math.random()-.5;});
-  match={level:level,tiles:tiles,sel:null,done:0,mistakes:0,total:picked.length,cards:picked,bad:null};
-  var tw=document.getElementById("treewrap"),th=document.getElementById("treehint");
-  if(tw)tw.style.display="none";if(th)th.style.display="none";
+  ["treewrap","treehint","jumpchips"].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.style.display="none";
+  });
   drawMatch();window.scrollTo(0,0);
+}
+function finishMatch(){
+  var stars=match.mistakes===0?3:(match.mistakes<=(match.kind==="quiz"?1:Math.ceil(match.total/3))?2:1);
+  if(!store.game.stars)store.game.stars={};
+  if(!store.game.stars[match.level]||store.game.stars[match.level]<stars)store.game.stars[match.level]=stars;
+  if(match.level>=store.game.unlocked&&match.level<LEVELS)store.game.unlocked=match.level+1;
+  save();
+  return stars;
 }
 function drawMatch(){
   var el=document.getElementById("matchboard");if(!el||!match)return;
   if(match.done>=match.total){
-    var stars=match.mistakes===0?3:(match.mistakes<=Math.ceil(match.total/3)?2:1);
-    if(!store.game.stars[match.level]||store.game.stars[match.level]<stars)store.game.stars[match.level]=stars;
-    if(match.level>=store.game.unlocked&&match.level<LEVELS)store.game.unlocked=match.level+1;
-    save();
+    var stars=finishMatch();
     var html='<div class="sumhead"><div class="big">过关！'+"★".repeat(stars)+'</div>'
-    +'<p class="note">错了 '+match.mistakes+' 次。左右滑动下面的卡，把这一关的词再看一遍记牢——点韩语单词能听发音。</p></div>'
-    +'<div class="sumscroll" id="sumscroll">';
-    match.cards.forEach(function(c,i){
-      var ex=c.polite||c.exKo||"";
-      html+='<article class="sumcard">'+dollHTML((match.level-1)*2+i)
-      +'<div class="sko">'+esc(c.prompt)+'</div><div class="szh">'+esc(c.meaning)+'</div>'
-      +(c.sub?'<div class="ssub">'+esc(c.sub)+'</div>':"")
-      +(ex?'<div class="sex"><span class="lab">例句 · 点单词听发音</span>'+koTokens(ex)+(c.politeZh&&c.politeZh!==c.meaning?'<br><span style="color:#7a6a35;font-size:13.5px">'+esc(c.politeZh)+'</span>':"")+'</div>':"")
-      +'<button class="bigplay" data-play="'+esc(c.audio||"")+'" data-text="'+esc(c.audioText)+'">🔊 听读音</button>'
-      +'</article>';
-    });
-    html+='</div><div class="sumdots" id="sumdots">'+match.cards.map(function(_,i){return '<i class="'+(i===0?"on":"")+'"></i>';}).join("")+'</div>'
-    +'<div class="sumbtns"><button data-match-home="1">回椅孙大树</button>'
+    +'<p class="note">第'+match.level+'关 · '+match.seg.name+' · 错了 '+match.mistakes+' 次'
+    +(match.level<LEVELS?"，已解锁第"+(match.level+1)+"关":"，树顶到啦")+'。</p></div>';
+    if(match.kind==="quiz"){
+      html+='<div class="qreview">'+match.questions.map(function(q,i){
+        return '<article class="qrev"><div class="qrevtype">'+(i+1)+'. '+esc(q.type)+'</div>'
+        +'<div class="qrevstem">'+esc(q.stem)+'</div>'
+        +'<div class="qrevans">正确答案：'+esc(q.opts[q.ans])+'</div>'
+        +'<div class="qrevexp">'+esc(q.explain)+'</div></article>';
+      }).join("")+'</div>';
+    }else{
+      html+='<p class="note" style="text-align:center">左右滑动下面的卡，把这一关再看一遍记牢——点韩语能听发音。</p>'
+      +'<div class="sumscroll" id="sumscroll">';
+      match.items.forEach(function(it,i){
+        var longCls=it.a.length>12?" long":"";
+        html+='<article class="sumcard">'+dollHTML((match.level-1)*2+i)
+        +'<div class="sko'+longCls+'">'+esc(it.a)+'</div><div class="szh">'+esc(it.b)+'</div>'
+        +((it.aTag||it.bTag)?'<div class="ssub">'+esc(it.aTag)+(it.aTag&&it.bTag?" ↔ ":"")+esc(it.bTag)+'</div>':"")
+        +(it.note?'<div class="sex"><span class="lab">记一记 · 点单词听发音</span>'+koTokens(it.note)+'</div>':"")
+        +'<button class="bigplay" data-play="'+esc(it.audio||"")+'" data-text="'+esc(it.audioText||it.a)+'">🔊 听读音</button>'
+        +'</article>';
+      });
+      html+='</div><div class="sumdots" id="sumdots">'+match.items.map(function(_,i){return '<i class="'+(i===0?"on":"")+'"></i>';}).join("")+'</div>';
+    }
+    html+='<div class="sumbtns"><button data-match-home="1">回椅孙大树</button>'
     +(match.level<LEVELS?'<button class="primary" data-level="'+(match.level+1)+'">下一关 ›</button>':'<button class="primary" data-level="'+LEVELS+'">再爬一次树顶</button>')
     +'</div>';
     el.innerHTML=html;
@@ -836,20 +1462,48 @@ function drawMatch(){
     if(sc&&dots)sc.addEventListener("scroll",function(){
       var card=sc.querySelector(".sumcard");if(!card)return;
       var idx=Math.round(sc.scrollLeft/(card.offsetWidth+14));
-      idx=Math.max(0,Math.min(match.cards.length-1,idx));
+      idx=Math.max(0,Math.min(match.items.length-1,idx));
       Array.prototype.forEach.call(dots.children,function(d,i){d.className=i===idx?"on":"";});
     },{passive:true});
     window.scrollTo(0,0);
     return;
   }
-  el.innerHTML='<section class="boardpanel glass"><div class="boardhead"><span class="bt">第'+match.level+'关</span>'
-  +'<span class="bmeta">延世'+Math.min(6,1+Math.floor((match.level-1)/10))+'册词 · '+match.total+'对 · 已配 '+match.done+'/'+match.total+' · 错 '+match.mistakes+' 次</span>'
+  var head='<section class="boardpanel glass"><div class="boardhead"><span class="bt">第'+match.level+'关</span>'
+  +'<span class="bmeta">'+match.seg.name+' · '+match.meta+' · '
+  +(match.kind==="quiz"?"第 "+(match.qi+1)+"/"+match.total+" 题":"已配 "+match.done+"/"+match.total)
+  +' · 错 '+match.mistakes+' 次</span>'
   +'<button data-match-home="1">回大树</button></div>'
-  +'<div class="vine"><i style="width:'+Math.round(match.done/match.total*100)+'%"></i></div>'
-  +'<div class="tiles'+(match.total>=10?" many":"")+'">'
+  +'<div class="vine"><i style="width:'+Math.round(match.done/match.total*100)+'%"></i></div>';
+  if(match.kind==="quiz"){
+    var q=match.questions[match.qi],answered=match.picked!==null;
+    el.innerHTML=head
+    +'<div class="qtype">'+esc(q.type)+' · TOPIK风格仿真题</div>'
+    +'<div class="qinst">'+esc(q.inst)+'</div>'
+    +'<div class="qstem">'+esc(q.stem)+'</div>'
+    +'<button class="bigplay qplay" data-play="'+esc(q.audio||"")+'" data-text="'+esc(q.audioText||q.stem.replace(/（　　）/g,""))+'">🔊 听题干</button>'
+    +'<div class="qopts" role="group" aria-label="选项">'
+    +q.opts.map(function(o,i){
+        var cls="";
+        if(answered){if(i===q.ans)cls="right";else if(i===match.picked)cls="wrong";else cls="dim";}
+        return '<button class="'+cls+'" data-quiz-opt="'+i+'" '+(answered?"disabled":"")+'>'
+        +'<span class="qnum">'+(i+1)+'</span><span>'+esc(o)+'</span>'
+        +(answered&&i===q.ans?'<span class="qmark">✓</span>':answered&&i===match.picked?'<span class="qmark">✗</span>':"")
+        +'</button>';
+      }).join("")
+    +'</div>'
+    +(answered
+      ?'<div class="qexplain"><b>'+(match.picked===q.ans?"맞아요! 答对了":"아쉬워요，正确答案是 "+(q.ans+1)+"번")+'</b><p>'+esc(q.explain)+'</p></div>'
+       +'<button class="primary qnext" data-quiz-next="1">'+(match.qi+1>=match.total?"看结果 ›":"下一题 ›")+'</button>'
+      :"")
+    +'</section>';
+    return;
+  }
+  el.innerHTML=head
+  +'<div class="tiles'+(match.total>=10?" many":"")+(match.wide?" wide":"")+'">'
   +match.tiles.map(function(t,i){
-    var cls="tile s"+(i%6)+(t.ko?" ko":" zh")+(t.done?" done":"")+(match.sel===i?" sel":"")+((match.bad&&(match.bad[0]===i||match.bad[1]===i))?" bad":"");
-    return '<button class="'+cls+'" data-tile="'+i+'">'+esc(t.text)+'</button>';
+    var cls="tile s"+(i%6)+(t.side===0?" ko":" zh")+(t.done?" done":"")+(match.sel===i?" sel":"")+((match.bad&&(match.bad[0]===i||match.bad[1]===i))?" bad":"");
+    return '<button class="'+cls+'" data-tile="'+i+'">'
+      +(t.tag?'<small class="ttag">'+esc(t.tag)+'</small>':"")+esc(t.text)+'</button>';
   }).join("")+'</div></section>';
 }
 /* ---------- 学习会话 ---------- */
@@ -1028,7 +1682,7 @@ function render(){
   var q=document.getElementById("deckq");
   if(q){q.oninput=function(){query=q.value.trim();var pos=q.selectionStart;render();var nq=document.getElementById("deckq");if(nq){nq.focus();try{nq.setSelectionRange(pos,pos);}catch(e){}}};}
   bindDeckSwipe();bindTilt();
-  if(view==="match"&&!match){var cur=document.querySelector('[data-level="'+Math.max(1,Math.min(LEVELS,store.game.unlocked||1))+'"]');if(cur)requestAnimationFrame(function(){cur.scrollIntoView({block:"center"});});}
+  if(view==="match"&&!match){bindTree();requestAnimationFrame(function(){locateLevel(Math.max(1,Math.min(LEVELS,store.game.unlocked||1)),false);});}
   var rb=document.getElementById("resetbtn");
   if(rb)rb.onclick=function(){if(rb.textContent.indexOf("确定")<0){rb.textContent="确定清空？再点一次";return;}store={cards:{},game:{unlocked:1,stars:{}},cached:store.cached,pos:{}};deck=null;save();render();};
   var bb=document.getElementById("backbtn");
@@ -1108,17 +1762,28 @@ document.getElementById("app").addEventListener("click",function(e){
     }
     return;
   }
+  var jump=t.closest("[data-jump-level]");
+  if(jump){locateLevel(Number(jump.getAttribute("data-jump-level")),true);return;}
+  var qopt=t.closest("[data-quiz-opt]");
+  if(qopt&&match&&match.kind==="quiz"&&match.picked===null){
+    match.picked=Number(qopt.getAttribute("data-quiz-opt"));
+    if(match.picked!==match.questions[match.qi].ans)match.mistakes++;
+    drawMatch();return;
+  }
+  if(t.closest("[data-quiz-next]")&&match&&match.kind==="quiz"){
+    match.qi++;match.done=match.qi;match.picked=null;drawMatch();window.scrollTo(0,0);return;
+  }
   var lv=t.closest("[data-level]");
-  if(lv){startMatch(Number(lv.getAttribute("data-level")));return;}
+  if(lv&&!lv.disabled){startMatch(Number(lv.getAttribute("data-level")));return;}
   var tile=t.closest("[data-tile]");
   if(tile&&match){
     var i=Number(tile.getAttribute("data-tile")),cur=match.tiles[i];
     if(cur.done)return;
-    if(cur.ko&&cur.audio)playFile(cur.audio,cur.audioText,null);
+    if(cur.audio)playFile(cur.audio,cur.audioText,null);
     if(match.sel===null){match.sel=i;drawMatch();return;}
     if(match.sel===i){match.sel=null;drawMatch();return;}
     var prev=match.tiles[match.sel],prevIdx=match.sel;
-    if(prev.id===cur.id&&prev.ko!==cur.ko){prev.done=true;cur.done=true;match.done++;match.sel=null;match.bad=null;}
+    if(prev.id===cur.id&&prev.side!==cur.side){prev.done=true;cur.done=true;match.done++;match.sel=null;match.bad=null;}
     else{match.mistakes++;match.sel=null;match.bad=[prevIdx,i];
       var mref=match;setTimeout(function(){if(match===mref&&mref.bad){mref.bad=null;drawMatch();}},480);}
     drawMatch();return;

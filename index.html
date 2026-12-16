@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" id="themecolor" content="#dff1fb">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="오늘도 한국어">
 <meta name="application-name" content="오늘도 한국어">
@@ -316,6 +317,27 @@ button.primary,.nextb,.bigplay{background:linear-gradient(135deg,var(--accent2),
 .tnode .doll img.head{border-radius:50%;aspect-ratio:1;object-fit:cover;border:2.5px solid #fff;box-shadow:0 6px 12px rgba(0,0,0,.18)}
 .tlv{font-size:12px;padding:4px 11px}
 @media(prefers-reduced-motion:reduce){.mascots .hm img,.mascots .hm i,.g-angel,.g-shadow,.g-prop,.tnode .doll{animation:none!important}}
+/* ===== 每页边缘与背景统一该页颜色，不露蓝边 ===== */
+html{background:#dff1fb;transition:background-color .45s ease}
+html:has(body[data-view="words"]){background:#ffe1ec}
+html:has(body[data-view="grammar"]){background:#fff3b8}
+html:has(body[data-view="scenes"]){background:#ffe6d2}
+html:has(body[data-view="intro"]){background:#e5e0f8}
+html:has(body[data-view="match"]){background:#ffdbe9}
+html:has(body[data-view="review"]){background:#dcf2dc}
+body{min-height:100dvh}
+/* 刷卡页光晕改用该页颜色（原来右上角是蓝色光晕，边缘露蓝） */
+.blob.b1{background:color-mix(in srgb,var(--accent2) 52%,transparent)}
+.blob.b2{background:color-mix(in srgb,var(--accent) 34%,transparent)}
+.blob.b3{background:color-mix(in srgb,var(--accent2) 42%,transparent)}
+/* 玻璃卡暖黄光晕改用该页颜色 */
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.78),var(--soft) 52%,color-mix(in srgb,var(--accent2) 34%,white))}
+.glass::after{background:radial-gradient(38% 32% at 16% 8%,rgba(255,255,255,.85),transparent 70%),radial-gradient(42% 36% at 88% 96%,color-mix(in srgb,var(--accent2) 45%,transparent),transparent 72%),radial-gradient(30% 26% at 92% 12%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%)}
+/* 页内残留的蓝色小块统一该页颜色 */
+.pill.snu{background:var(--soft);color:var(--accent)}
+.compare{background:var(--soft)}.compare b{color:var(--accent)}
+.tile.s2{background:#ffd9e8}
+.opts button.right,.deckopts button.right{background:color-mix(in srgb,var(--accent2) 55%,white);border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -970,8 +992,11 @@ function sessionHTML(){
     '<button data-close-pop="1">关掉，看选项</button><button class="primary" id="nextbtn">下一张 ›</button>');
   return html;
 }
+var VIEW_BG={home:"#dff1fb",words:"#ffe1ec",grammar:"#fff3b8",scenes:"#ffe6d2",intro:"#e5e0f8",match:"#ffdbe9",review:"#dcf2dc"};
 function render(){
   document.body.setAttribute("data-view",view);
+  var bgc=VIEW_BG[view]||VIEW_BG.home;document.documentElement.style.background=bgc;
+  var tc=document.getElementById("themecolor");if(tc)tc.setAttribute("content",bgc);
   renderTabs();
   var app=document.getElementById("app");
   if(session)app.innerHTML=sessionHTML();

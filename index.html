@@ -338,6 +338,11 @@ body{min-height:100dvh}
 .compare{background:var(--soft)}.compare b{color:var(--accent)}
 .tile.s2{background:#ffd9e8}
 .opts button.right,.deckopts button.right{background:color-mix(in srgb,var(--accent2) 55%,white);border-color:var(--accent)}
+/* 消消乐60关长树 */
+.treewrap{min-height:0}
+.tnode.mile .tlv{background:#e0527e;color:#fff}
+.tiles.many .tile{min-height:62px;font-size:15px;padding:6px}
+.tiles.many .tile.zh{font-size:13.5px}
 </style>
 </head>
 <body>
@@ -749,38 +754,51 @@ function dollHTML(i){
   if(style===2)return '<span class="doll"><img class="head" src="'+IMG["head-"+m]+'" alt=""></span>';
   return '<span class="doll"><img src="'+IMG[m]+'" alt="">'+OUTFITS[i%12]+'</span>';
 }
-var TREE_POS=[[50,94.5],[23,86.8],[75,79.1],[36,71.4],[69,63.7],[21,56],[52,48.3],[79,40.6],[29,32.9],[65,25.2],[25,17.5],[54,9.2]];
-var TREE_SVG='<svg viewBox="0 0 400 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
-+'<ellipse cx="200" cy="1072" rx="195" ry="40" fill="#ffb7cf"/>'
-+'<path d="M186 1100c6-150 2-260-8-380-7-84-24-150-52-208l16-12c26 34 42 74 50 120 6-70 4-140-6-210l20-5c11 72 13 146 6 218 12-52 34-98 66-132l14 14c-38 38-60 88-68 150-8 66-4 250 2 445z" fill="#8a5a33"/>'
-+'<path d="M196 820c-52-10-96-38-128-78M204 760c48-12 92-42 124-84M198 620c-44-20-78-54-98-98M206 560c40-28 70-66 88-112M200 420c-36-24-62-58-76-100M208 370c34-30 58-70 70-116" stroke="#8a5a33" stroke-width="14" fill="none" stroke-linecap="round"/>'
-+'<g opacity=".94"><circle cx="200" cy="150" r="126" fill="#ffc2d6"/><circle cx="92" cy="250" r="88" fill="#ffb0c8"/><circle cx="312" cy="244" r="92" fill="#ffd0de"/>'
-+'<circle cx="138" cy="380" r="82" fill="#ffc9d9"/><circle cx="278" cy="392" r="84" fill="#ffb7a5"/><circle cx="200" cy="500" r="96" fill="#ffd6e4"/>'
-+'<circle cx="96" cy="590" r="78" fill="#ffb0c8"/><circle cx="308" cy="600" r="80" fill="#ffc2d6"/><circle cx="170" cy="700" r="84" fill="#ffd0de"/>'
-+'<circle cx="282" cy="790" r="76" fill="#ffc9d9"/><circle cx="112" cy="800" r="72" fill="#ffd6e4"/><circle cx="200" cy="900" r="88" fill="#ffb7cf"/></g>'
-+'<g fill="#fff" opacity=".85"><circle cx="130" cy="140" r="7"/><circle cx="268" cy="110" r="6"/><circle cx="330" cy="330" r="7"/><circle cx="80" cy="470" r="6"/><circle cx="250" cy="560" r="7"/><circle cx="120" cy="680" r="6"/><circle cx="320" cy="720" r="7"/><circle cx="180" cy="850" r="6"/><circle cx="90" cy="920" r="7"/></g></svg>';
+var LEVELS=60;
+function treeSVG(){
+  var H=LEVELS*158,cols=["#ffc2d6","#ffb0c8","#ffd0de","#ffc9d9","#ffb7a5","#ffd6e4"],s='<svg viewBox="0 0 400 '+H+'" preserveAspectRatio="none" aria-hidden="true">';
+  s+='<ellipse cx="200" cy="'+(H-26)+'" rx="195" ry="42" fill="#ffb7cf"/>';
+  var d='M200 '+H,y=H,k=0;
+  while(y>0){var ny=Math.max(0,y-316);d+='C '+(k%2?168:232)+' '+(y-110)+', '+(k%2?232:168)+' '+(y-210)+', 200 '+ny;y=ny;k++;}
+  s+='<path d="'+d+'" stroke="#8a5a33" stroke-width="30" fill="none" stroke-linecap="round"/>';
+  s+='<g stroke="#8a5a33" stroke-width="13" fill="none" stroke-linecap="round">';
+  for(var b=0;b<LEVELS;b+=2){var by=H-150-b*158,dir=(b/2)%2?1:-1;s+='<path d="M200 '+by+' Q '+(200+dir*70)+' '+(by-46)+' '+(200+dir*128)+' '+(by-96)+'"/>';}
+  s+='</g><g opacity=".94">';
+  for(var i=0;i<LEVELS;i++){var cy=H-120-i*158;s+='<circle cx="'+(i%2?292:108)+'" cy="'+cy+'" r="88" fill="'+cols[i%6]+'"/><circle cx="200" cy="'+(cy-72)+'" r="94" fill="'+cols[(i+3)%6]+'"/>';}
+  s+='</g><g fill="#fff" opacity=".85">';
+  for(var j=0;j<LEVELS;j++){s+='<circle cx="'+(60+(j*97)%290)+'" cy="'+(H-90-j*158)+'" r="'+(5+j%3)+'"/>';}
+  return s+'</g></svg>';
+}
+function treePos(lv){var xs=[50,24,74,36,68,22,56,78,30,64];return [xs[(lv-1)%10],(LEVELS-lv+0.55)/LEVELS*100];}
 function matchHTML(){
-  var html=guardianHTML("match")+'<div class="matchtop"><h2>消消乐</h2><p class="note">椅孙们都爬上大树啦，点一只开始配对。过一关解锁下一关，词越来越难。</p></div>'
-  +'<div class="treewrap" id="treewrap">'+TREE_SVG;
-  for(var lv=1;lv<=12;lv++){
-    var locked=lv>store.game.unlocked;
+  var unlocked=Math.max(1,Math.min(LEVELS,store.game.unlocked||1)),starSum=0;
+  Object.keys(store.game.stars||{}).forEach(function(k){starSum+=store.game.stars[k]||0;});
+  var html=guardianHTML("match")+'<div class="matchtop"><h2>消消乐</h2><p class="note">椅孙们都爬上大树啦，点一只开始配对。过一关解锁下一关，一共'+LEVELS+'关，越往上词越难、配对越多。已解锁 '+unlocked+'/'+LEVELS+' 关 · 共 '+starSum+'★</p></div>'
+  +'<div class="treewrap" id="treewrap" style="height:'+(LEVELS*158)+'px">'+treeSVG();
+  for(var lv=1;lv<=LEVELS;lv++){
+    var locked=lv>unlocked;
     var stars=store.game.stars[lv]||0;
-    html+='<button class="tnode'+(locked?" locked":"")+'" style="left:'+TREE_POS[lv-1][0]+'%;top:'+TREE_POS[lv-1][1]+'%" data-level="'+lv+'" '+(locked?"disabled":"")+' aria-label="第'+lv+'关'+(locked?"，未解锁":"")+'">'
-    +dollHTML(lv-1)+'<span class="tlv">第'+lv+'关</span>'
+    var pos=treePos(lv);
+    html+='<button class="tnode'+(locked?" locked":"")+(lv%10===0?" mile":"")+'" style="left:'+pos[0]+'%;top:'+pos[1]+'%" data-level="'+lv+'" '+(locked?"disabled":"")+' aria-label="第'+lv+'关'+(locked?"，未解锁":"")+'">'
+    +dollHTML(lv-1)+'<span class="tlv">'+(lv%10===0?"♛ ":"")+'第'+lv+'关</span>'
     +(stars?'<span class="tstars">'+"★".repeat(stars)+'</span>':locked?'<span class="tlock">未解锁</span>':"")
     +'</button>';
   }
-  html+='</div><p class="treehint" id="treehint">从树根的第1关往上爬，爬到树顶就是第12关</p><div id="matchboard"></div>';
+  html+='</div><p class="treehint" id="treehint">上下滑动大树，从树根的第1关往上爬，爬到树顶就是第'+LEVELS+'关</p><div id="matchboard"></div>';
   return html;
 }
 function startMatch(level){
-  var pairs=Math.min(4+level,10);
-  var maxVol=Math.min(6,Math.ceil(level/2));
-  var pool=CARDS.filter(function(c){return c.stage==="words"&&c.meaning&&volOf(c.source)<=maxVol&&c.prompt.length<=6;});
-  pool.sort(function(){return Math.random()-.5;});
+  var pairs=Math.min(5+Math.floor((level-1)/5),12);
+  var band=Math.min(6,1+Math.floor((level-1)/10));
+  var maxLen=level<=10?3:(level<=25?4:(level<=40?5:7));
+  var pool=CARDS.filter(function(c){return c.stage==="words"&&c.meaning&&volOf(c.source)<=band&&c.prompt.length<=maxLen;});
+  var fresh=pool.filter(function(c){return volOf(c.source)===band;});
+  var older=pool.filter(function(c){return volOf(c.source)<band;});
+  fresh.sort(function(){return Math.random()-.5;});older.sort(function(){return Math.random()-.5;});
+  var ordered=fresh.slice(0,Math.ceil(pairs*0.65)).concat(older,fresh.slice(Math.ceil(pairs*0.65)));
   var picked=[],seen={};
-  for(var i=0;i<pool.length&&picked.length<pairs;i++){
-    if(seen[pool[i].meaning])continue;seen[pool[i].meaning]=1;picked.push(pool[i]);
+  for(var i=0;i<ordered.length&&picked.length<pairs;i++){
+    if(seen[ordered[i].meaning])continue;seen[ordered[i].meaning]=1;picked.push(ordered[i]);
   }
   var tiles=[];
   picked.forEach(function(c){tiles.push({id:c.id,text:c.prompt,ko:true,audio:c.audio,audioText:c.audioText});tiles.push({id:c.id,text:c.meaning,ko:false});});
@@ -793,9 +811,9 @@ function startMatch(level){
 function drawMatch(){
   var el=document.getElementById("matchboard");if(!el||!match)return;
   if(match.done>=match.total){
-    var stars=match.mistakes===0?3:(match.mistakes<=3?2:1);
+    var stars=match.mistakes===0?3:(match.mistakes<=Math.ceil(match.total/3)?2:1);
     if(!store.game.stars[match.level]||store.game.stars[match.level]<stars)store.game.stars[match.level]=stars;
-    if(match.level>=store.game.unlocked&&match.level<12)store.game.unlocked=match.level+1;
+    if(match.level>=store.game.unlocked&&match.level<LEVELS)store.game.unlocked=match.level+1;
     save();
     var html='<div class="sumhead"><div class="big">过关！'+"★".repeat(stars)+'</div>'
     +'<p class="note">错了 '+match.mistakes+' 次。左右滑动下面的卡，把这一关的词再看一遍记牢——点韩语单词能听发音。</p></div>'
@@ -811,7 +829,7 @@ function drawMatch(){
     });
     html+='</div><div class="sumdots" id="sumdots">'+match.cards.map(function(_,i){return '<i class="'+(i===0?"on":"")+'"></i>';}).join("")+'</div>'
     +'<div class="sumbtns"><button data-match-home="1">回椅孙大树</button>'
-    +(match.level<12?'<button class="primary" data-level="'+(match.level+1)+'">下一关 ›</button>':'<button class="primary" data-level="12">再爬一次树顶</button>')
+    +(match.level<LEVELS?'<button class="primary" data-level="'+(match.level+1)+'">下一关 ›</button>':'<button class="primary" data-level="'+LEVELS+'">再爬一次树顶</button>')
     +'</div>';
     el.innerHTML=html;
     var sc=document.getElementById("sumscroll"),dots=document.getElementById("sumdots");
@@ -825,10 +843,10 @@ function drawMatch(){
     return;
   }
   el.innerHTML='<section class="boardpanel glass"><div class="boardhead"><span class="bt">第'+match.level+'关</span>'
-  +'<span class="bmeta">韩语和中文意思配对 · 已配 '+match.done+'/'+match.total+' · 错 '+match.mistakes+' 次</span>'
+  +'<span class="bmeta">延世'+Math.min(6,1+Math.floor((match.level-1)/10))+'册词 · '+match.total+'对 · 已配 '+match.done+'/'+match.total+' · 错 '+match.mistakes+' 次</span>'
   +'<button data-match-home="1">回大树</button></div>'
   +'<div class="vine"><i style="width:'+Math.round(match.done/match.total*100)+'%"></i></div>'
-  +'<div class="tiles">'
+  +'<div class="tiles'+(match.total>=10?" many":"")+'">'
   +match.tiles.map(function(t,i){
     var cls="tile s"+(i%6)+(t.ko?" ko":" zh")+(t.done?" done":"")+(match.sel===i?" sel":"")+((match.bad&&(match.bad[0]===i||match.bad[1]===i))?" bad":"");
     return '<button class="'+cls+'" data-tile="'+i+'">'+esc(t.text)+'</button>';
@@ -1010,6 +1028,7 @@ function render(){
   var q=document.getElementById("deckq");
   if(q){q.oninput=function(){query=q.value.trim();var pos=q.selectionStart;render();var nq=document.getElementById("deckq");if(nq){nq.focus();try{nq.setSelectionRange(pos,pos);}catch(e){}}};}
   bindDeckSwipe();bindTilt();
+  if(view==="match"&&!match){var cur=document.querySelector('[data-level="'+Math.max(1,Math.min(LEVELS,store.game.unlocked||1))+'"]');if(cur)requestAnimationFrame(function(){cur.scrollIntoView({block:"center"});});}
   var rb=document.getElementById("resetbtn");
   if(rb)rb.onclick=function(){if(rb.textContent.indexOf("确定")<0){rb.textContent="确定清空？再点一次";return;}store={cards:{},game:{unlocked:1,stars:{}},cached:store.cached,pos:{}};deck=null;save();render();};
   var bb=document.getElementById("backbtn");

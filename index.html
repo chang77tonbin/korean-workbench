@@ -771,6 +771,51 @@ body{padding-bottom:140px}
 .fteachbtns button.fullread{background:#33302a;color:#ffdf6b;border-color:#33302a}
 .fteachbtns button.fullseek{background:#e0527e;color:#fff;border-color:#e0527e}
 .lyricbtns button.dark{color:#ffdf6b;font-weight:700}
+
+/* ===== 配色预览落地（Chang 已确认）：暖黄渐变主页 + 各页按守卫玩偶调色，模块/按钮不动 ===== */
+body{--bg:#fff0b3;--card:#fffdf0;--soft:#fff7d6;--accent:#d9940d;--accent2:#ffcf3f;--on-accent:#33302a;--muted:#8a6d3b;--line:#eed488;
+--bggrad:linear-gradient(165deg,#ffdce6 0%,#fff0b3 40%,#ffe89a 100%);
+background-color:var(--bg);
+background-image:radial-gradient(circle,rgba(255,255,255,.85) 3.2px,transparent 4px),radial-gradient(circle,rgba(255,255,255,.5) 2px,transparent 2.8px),var(--bggrad);
+background-size:30px 30px,30px 30px,100% 100%;background-position:0 0,15px 15px,0 0;background-attachment:fixed}
+body[data-view="words"]{--bggrad:linear-gradient(165deg,#ffc9dc 0%,#ffe1ec 46%,#fff1dc 100%)}
+body[data-view="grammar"]{--bggrad:linear-gradient(165deg,#fff3b8 0%,#ffedb0 52%,#ffe3c2 100%)}
+body[data-view="scenes"]{--bggrad:linear-gradient(165deg,#ffe6d2 0%,#ffdfc9 52%,#ffd9e3 100%)}
+body[data-view="intro"]{--bggrad:linear-gradient(165deg,#e5e0f8 0%,#e9e2fb 52%,#ffdfe9 100%)}
+body[data-view="match"]{--bggrad:linear-gradient(165deg,#ddd6f5 0%,#ffdbe9 52%,#ffc4d8 100%)}
+body[data-view="riize"]{--bg:#ffe3da;--card:#fffaf4;--soft:#ffeef0;--accent:#e0527e;--accent2:#ff9e7a;--on-accent:#fff;--muted:#96617a;--line:#f3c1ae;
+--bggrad:linear-gradient(165deg,#ffe0d1 0%,#ffd9e3 55%,#fff0b3 100%)}
+body[data-view="review"]{--bggrad:linear-gradient(165deg,#dcf2dc 0%,#e6f5da 52%,#fff3c4 100%)}
+html{background:#fff0b3}
+html:has(body[data-view="riize"]){background:#ffe3da}
+/* 主页章节卡：按预览图每块一块粉彩，守卫颜色对应 */
+.modcard{border:1px solid rgba(255,255,255,.92)}
+.modcard .mdesc{color:#7c6a4f}
+.modcard:nth-child(1){background:#e7e2f9}.modcard:nth-child(1) .mnum{background:#7a6fc0}.modcard:nth-child(1) .mgo{color:#7a6fc0}
+.modcard:nth-child(2){background:#ffdfe9}.modcard:nth-child(2) .mnum{background:#e0527e}.modcard:nth-child(2) .mgo{color:#e0527e}
+.modcard:nth-child(3){background:#fff0b8}.modcard:nth-child(3) .mnum{background:#b9820a}.modcard:nth-child(3) .mgo{color:#b9820a}
+.modcard:nth-child(4){background:#ffe4cf}.modcard:nth-child(4) .mnum{background:#c46a24}.modcard:nth-child(4) .mgo{color:#c46a24}
+.modcard:nth-child(5){background:#ffd9e6}.modcard:nth-child(5) .mnum{background:#d94f70}.modcard:nth-child(5) .mgo{color:#d94f70}
+.modcard:nth-child(6){background:#ffe0d1}.modcard:nth-child(6) .mnum{background:#d1542f}.modcard:nth-child(6) .mgo{color:#d1542f}
+.modcard:nth-child(7){background:#dcf2dc}.modcard:nth-child(7) .mnum{background:#43965a}.modcard:nth-child(7) .mgo{color:#43965a}
+.checkin{box-shadow:0 4px 14px rgba(160,110,40,.14)}
+.checkin .cdays i{background:rgba(160,120,40,.14);color:#8a6d3b}
+.mascots .hm img{filter:drop-shadow(0 6px 6px rgba(160,110,40,.28))}
+.mascots .hm i{background:rgba(160,110,40,.20)}
+.savebox{box-shadow:0 10px 28px rgba(160,110,40,.14)}
+.savebox h3{color:#6b5a1e}.savenote{color:#7a6a35}
+.savebtns button,.savefile{color:#6b5a1e;box-shadow:0 2px 0 rgba(160,110,40,.18)}
+.savebtns button.dark{background:#33302a;color:#fff7d6}
+/* 单词页听发音：预览图里的黄色大按钮 */
+body[data-view="words"] .bigplay{background:linear-gradient(135deg,#ffe066,#ffcf3f)!important;color:#33302a}
+/* 背景音：奶油色音乐条（预览图），隐藏后只留小圆入口；不再有视频面板 */
+#bgmpanel{display:none!important}
+#bgmbar{left:12px;right:auto;width:min(560px,calc(100vw - 24px));max-width:calc(100vw - 24px);background:rgba(255,253,240,.95);color:#33302a;border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 26px rgba(160,110,40,.25);backdrop-filter:blur(8px)}
+#bgmbar .bgmtitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bgmbar #bgmhide{background:#ffdfe9;color:#a12c55}
+#bgmmini{position:fixed;left:12px;bottom:calc(60px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:61;width:42px;height:42px;border-radius:50%;border:1px solid rgba(160,110,40,.18);background:rgba(255,253,240,.95);box-shadow:0 6px 18px rgba(160,110,40,.28);font-size:19px;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+#bgmmini:active{transform:scale(.92)}
+@media(max-width:430px){#bgmbar{gap:5px;padding:5px 6px 5px 10px}#bgmbar .bgmtitle{font-size:12px}#bgmbar input[type=range]{width:44px}#bgmbar button{padding:6px 10px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -3176,14 +3221,21 @@ var SOUND_VIDEO_START={"ㅏ":180,"ㅑ":270,"ㅓ":270,"ㅕ":300,"ㅗ":480,"ㅛ":6
 "ㄱ":540,"ㄴ":1710,"ㄷ":2160,"ㄹ":2610,"ㅁ":10,"ㅂ":360,"ㅅ":720,"ㅇ":360,"ㅈ":1710,"ㅊ":10,"ㅋ":870,"ㅌ":1080,"ㅍ":1350,"ㅎ":1530,
 "ㄲ":90,"ㄸ":630,"ㅃ":1080,"ㅆ":1350,"ㅉ":1710};
 function fmtTime(sec){sec=Math.max(0,Math.round(sec||0));return Math.floor(sec/60)+":"+(sec%60<10?"0":"")+(sec%60);}
+/* 例句片段：只放逐句核对过、台词与例句一致且带韩语字幕的综艺/韩剧片段。
+   没核到的卡不放视频，绝不用歌词视频冒充例句。核到一句往这里加一句。 */
+var EX_CLIPS={
+  "y3-w7-3-6":{bvid:"BV1bV411h7Co",start:21,line:"죄송합니다.",zh:"对不起。",src:"韩剧《未生》片段"},
+  "tb-word-9-5":{bvid:"BV1qr4y1F7WX",start:27,line:"니들 둘이? 놓으십시오, 말씀하세요. 어디 안 가요?",zh:"你们两个？放手，说吧。不去哪儿吗？",src:"韩剧《秘密森林》片段"}
+};
 function cardVideo(c){
   if(c.stage==="sounds"&&SOUND_VIDEO_PAGES[c.prompt]){
     var pg=c.prompt==="ㅇ"?10:SOUND_VIDEO_PAGES[c.prompt];
     var st=SOUND_VIDEO_START[c.prompt]||0;
     return {bvid:"BV1NW411h7U3",page:pg,start:st,label:"养乐多老师 · "+SOUND_VIDEO_EP[pg]+" · 讲 "+c.prompt+"（约 "+fmtTime(st)+" 开始）"};
   }
+  var ex=EX_CLIPS[c.id];
+  if(ex&&ex.bvid)return {bvid:ex.bvid,start:ex.start||0,label:ex.src+" · 台词与例句一致"};
   if(c.video&&c.video.bvid)return {bvid:c.video.bvid,page:c.video.page||1,start:c.video.start||0,label:c.video.title||"讲解视频"};
-  if(c.kpop&&c.kpop.bvid)return {bvid:c.kpop.bvid,start:c.kpop.start||0,label:"听这一句"};
   return null;
 }
 function videoHTML(c,auto){
@@ -3192,14 +3244,14 @@ function videoHTML(c,auto){
   if(auto)return '<div class="video"><iframe src="https://player.bilibili.com/player.html?bvid='+v.bvid+'&page='+(v.page||1)+'&high_quality=1&autoplay=1&danmaku=0&t='+v.start+'" allowfullscreen scrolling="no" frameborder="0" title="'+esc(v.label)+'"></iframe></div>';
   return '<div class="video"><button data-video="'+v.bvid+'" data-page="'+(v.page||1)+'" data-start="'+v.start+'">▶ '+esc(v.label)+'（卡里直接播）</button><div class="video-slot"></div></div>';
 }
-function kpopHTML(c,auto,noVideo){
-  if(!c.kpop)return "";
-  var k=c.kpop;
-  return '<div class="kpop"><div class="meta">歌词例句 · '+esc(k.artist)+'《'+esc(k.song)+'》 · 点单词听发音</div>'
-  +'<div class="line">'+koTokens(k.line,k.surface)+'</div><div>'+esc(k.zh)+'</div>'
-  +'<button class="primary slowsay" data-slow-say="'+esc(k.line)+'">🐢 慢速播放完整句子</button>'
-  +(k.bvid&&noVideo?'<div class="meta">视频在上面播放中。</div>':k.bvid?(auto?videoHTML(c,true):'<button class="primary" data-video="'+k.bvid+'" data-start="'+k.start+'">▶ 听这一句（视频在卡里播）</button><div class="video-slot"></div>')
-          :'<div class="meta">这一句暂时没有可内嵌的视频，只看歌词记。</div>')
+function exClipHTML(c,auto,noVideo){
+  var ex=EX_CLIPS[c.id];
+  if(!ex)return "";
+  return '<div class="kpop"><div class="meta">'+esc(ex.src)+' · 台词与例句一致 · 带韩语字幕 · 点单词听发音</div>'
+  +'<div class="line">'+koTokens(ex.line)+'</div><div>'+esc(ex.zh)+'</div>'
+  +'<button class="primary slowsay" data-slow-say="'+esc(ex.line)+'">🐢 慢速播放完整句子</button>'
+  +(noVideo?'<div class="meta">视频在上面播放中，从 '+fmtTime(ex.start||0)+' 开始就是这一句。</div>'
+           :(auto?videoHTML(c,true):'<button class="primary" data-video="'+ex.bvid+'" data-start="'+(ex.start||0)+'">▶ 看这一句（片段在卡里播）</button><div class="video-slot"></div>'))
   +'</div>';
 }
 function detailHTML(c,auto,noVideo){
@@ -3213,7 +3265,7 @@ function detailHTML(c,auto,noVideo){
     html+='</div>';
   }
   if(c.compare)html+='<div class="compare"><b>讲法比对</b><br>'+esc(c.compare)+'</div>';
-  html+=kpopHTML(c,auto,noVideo);
+  html+=exClipHTML(c,auto,noVideo);
   if(c.video&&!noVideo)html+=videoHTML(c,auto);
   html+='</div>';
   return html;
@@ -3634,81 +3686,88 @@ document.getElementById("app").addEventListener("click",function(e){
     drawMatch();celebrate(pairOk,"match",true,pairOk?"✓ 配对成功":"✗ 配错了",levelGuardian(match.level).img);sayTile();return;
   }
 });
-/* ===== 背景音：RIIZE 每一天的结尾 The End of the Day（可见播放器，点播放真出声） ===== */
-var BGM_BVID="BV1bx3365Eht",BGM_LEN=222;
-var bgmOn=false,bgmDucked=false,bgmLoopTimer=null,bgmResumeTimer=null,bgmPos=0,bgmStartAt=0,bgmVol=60,bgmHidden=false;
-function bgmNowPos(){if(!bgmOn||bgmDucked)return bgmPos;return Math.min(BGM_LEN,bgmPos+(Date.now()-bgmStartAt)/1000);}
-function bgmSrc(pos){return "https://player.bilibili.com/player.html?bvid="+BGM_BVID+"&page=1&high_quality=0&autoplay=1&danmaku=0&volume="+bgmVol+"&t="+Math.floor(pos||0);}
-function bgmPanel(){return document.getElementById("bgmpanel");}
-function bgmPlay(pos){
-  var panel=bgmPanel(),f=document.getElementById("bgmframe");
-  if(panel&&!bgmHidden)panel.classList.add("open");
-  bgmPos=(typeof pos==="number"?pos:bgmPos)||0;bgmStartAt=Date.now();bgmDucked=false;
-  if(f){f.src=bgmSrc(bgmPos);}
-  clearTimeout(bgmLoopTimer);
-  bgmLoopTimer=setTimeout(function(){if(bgmOn&&!bgmDucked){bgmPos=0;bgmPlay(0);}},Math.max(5,(BGM_LEN-bgmPos))*1000);
-  bgmBtnSync("▶ 播放中 · 没声音就点播放器中间的 ▶，再把音量拉大");
-}
-function bgmStop(msg){
-  bgmPos=bgmNowPos();
-  var f=document.getElementById("bgmframe");if(f)f.src="about:blank";
-  clearTimeout(bgmLoopTimer);bgmBtnSync(msg||"已暂停 · 点播放从刚才的地方继续");
-}
-function bgmBtnSync(stat){
-  var b=document.getElementById("bgmtoggle");if(b)b.textContent=bgmOn?(bgmDucked?"▶ 继续":"⏸ 暂停"):"▶ 播放音乐";
-  var st=document.getElementById("bgmstat");if(st&&stat)st.textContent=stat;
+/* ===== 背景音：RIIZE 每一天的结尾 The End of the Day（本地真音频，点播放直接出声，没有视频播放器） ===== */
+var bgmOn=false,bgmDucked=false,bgmResumeTimer=null,bgmVideoDuck=false,bgmVol=60;
+var bgmAudio=null,bgmLoading=null;
+function bgmEl(){if(!bgmAudio){bgmAudio=document.createElement("audio");bgmAudio.id="bgmaudio";bgmAudio.loop=true;bgmAudio.volume=bgmVol/100;bgmAudio.preload="auto";bgmAudio.setAttribute("playsinline","");document.body.appendChild(bgmAudio);}return bgmAudio;}
+function bgmBtnSync(){var b=document.getElementById("bgmtoggle");if(b)b.textContent=bgmOn?(bgmDucked?"▶ 继续":"⏸ 暂停"):"▶ 播放音乐";
   var v=document.getElementById("bgmvolnum");if(v)v.textContent=bgmVol+"%";
-}
-window.bgmDuck=function(){
-  if(!bgmOn||bgmDucked)return;
-  bgmDucked=true;bgmStop("已自动暂停（你在听发音/看视频）· 听完自动继续");
-};
-window.bgmResumeSoon=function(ms){
-  if(!bgmOn||!bgmDucked)return;
-  clearTimeout(bgmResumeTimer);
-  bgmResumeTimer=setTimeout(function(){if(bgmOn&&bgmDucked)bgmPlay(bgmPos);},ms||1200);
-};
-function bgmDuckVideo(sec){if(window.bgmDuck)bgmDuck();window.bgmResumeSoon(((sec||95)+4)*1000);}
+  var mini=document.getElementById("bgmmini");if(mini)mini.textContent=(bgmOn&&!bgmDucked)?"🎶":"🎵";}
+/* 背景音文件是二进制推不上 GitHub，改成 bgm-endofday.js（base64）点播放时按需加载，
+   线上在仓库根目录、预览在 assets/，和 aud 分片同一套路径规则 */
+function bgmLoad(){if(window.BGM_ENDOFDAY_B64)return Promise.resolve();if(bgmLoading)return bgmLoading;
+  bgmLoading=new Promise(function(resolve,reject){
+    var first=(typeof AUD_BASE!=="undefined"?AUD_BASE:"");
+    var bases=[first,first?"":"assets/"];
+    var tryN=function(i){if(i>=bases.length){bgmLoading=null;reject(new Error("bgm load failed"));return;}
+      var sc=document.createElement("script");sc.src=bases[i]+"bgm-endofday.js";sc.async=true;
+      sc.onload=function(){if(window.BGM_ENDOFDAY_B64)resolve();else tryN(i+1);};
+      sc.onerror=function(){tryN(i+1);};
+      document.head.appendChild(sc);};
+    tryN(0);});
+  return bgmLoading;}
+function bgmPlay(){var a=bgmEl();bgmDucked=false;bgmVideoDuck=false;
+  var start=function(){if(!a.src&&window.BGM_ENDOFDAY_B64)a.src="data:audio/mp4;base64,"+window.BGM_ENDOFDAY_B64;
+    a.volume=bgmVol/100;
+    var pr=a.play();if(pr&&pr.catch)pr.catch(function(){bgmOn=false;bgmBtnSync();});bgmBtnSync();};
+  if(a.src||window.BGM_ENDOFDAY_B64)start();
+  else{var b=document.getElementById("bgmtoggle");if(b)b.textContent="⏳ 加载音乐…";
+    bgmLoad().then(function(){if(bgmOn)start();else bgmBtnSync();})
+      .catch(function(){bgmOn=false;bgmBtnSync();});}}
+function bgmStop(){if(bgmAudio)bgmAudio.pause();bgmBtnSync();}
+window.bgmDuck=function(){if(!bgmOn||bgmDucked)return;bgmDucked=true;clearTimeout(bgmResumeTimer);if(bgmAudio)bgmAudio.pause();bgmBtnSync();};
+window.bgmResumeSoon=function(ms){if(!bgmOn||!bgmDucked)return;clearTimeout(bgmResumeTimer);bgmResumeTimer=setTimeout(function(){if(bgmOn&&bgmDucked&&!bgmVideoDuck)bgmPlay();},ms||1200);};
 (function(){
-  var panel=document.createElement("div");panel.id="bgmpanel";
-  panel.innerHTML='<iframe id="bgmframe" title="背景音 每一天的结尾" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" frameborder="0" referrerpolicy="no-referrer-when-downgrade"></iframe>'
-    +'<div class="bgmstat"><span id="bgmstat">点播放后这里出声</span><span><a href="https://www.bilibili.com/video/'+BGM_BVID+'" target="_blank" rel="noopener">在B站打开 ›</a> <button id="bgmhide" type="button" style="background:#ffcf3f;border:0;border-radius:999px;padding:3px 10px;font-weight:700;cursor:pointer">收起</button></span></div>';
-  document.body.appendChild(panel);
   var bar=document.createElement("div");bar.id="bgmbar";
   bar.innerHTML='<span class="bgmtitle">♪ 每一天的结尾 · RIIZE</span>'
     +'<label class="bgmvol">🔊<input id="bgmvol" type="range" min="0" max="100" step="5" value="60" aria-label="背景音音量"><span id="bgmvolnum">60%</span></label>'
-    +'<button id="bgmtoggle" type="button">▶ 播放音乐</button><button id="bgmshow" type="button" aria-label="展开或收起音乐播放器" style="padding:7px 9px">⌄</button>';
+    +'<button id="bgmtoggle" type="button">▶ 播放音乐</button><button id="bgmhide" type="button" aria-label="隐藏音乐条">隐藏</button>';
   document.body.appendChild(bar);
+  var mini=document.createElement("button");mini.id="bgmmini";mini.type="button";mini.textContent="🎵";
+  mini.setAttribute("aria-label","展开音乐条");document.body.appendChild(mini);
+  /* 隐藏 = 把音乐那句话/整条收起来，只留左下角小入口，音乐不停 */
+  document.getElementById("bgmhide").addEventListener("click",function(){
+    bar.style.display="none";mini.style.display="flex";bgmBtnSync();});
+  mini.addEventListener("click",function(){
+    mini.style.display="none";bar.style.display="flex";});
   document.getElementById("bgmtoggle").addEventListener("click",function(){
-    if(!bgmOn){bgmOn=true;bgmPlay(bgmPos);}
-    else if(bgmDucked){clearTimeout(bgmResumeTimer);bgmPlay(bgmPos);}
-    else{bgmOn=false;bgmDucked=false;bgmStop();}
+    if(!bgmOn){bgmOn=true;bgmPlay();}
+    else if(bgmDucked){clearTimeout(bgmResumeTimer);bgmVideoDuck=false;bgmPlay();}
+    else{bgmOn=false;bgmDucked=false;bgmVideoDuck=false;bgmStop();}
     bgmBtnSync();
   });
-  var volTimer=null;
   document.getElementById("bgmvol").addEventListener("input",function(e){
-    bgmVol=+e.target.value;bgmBtnSync();
-    clearTimeout(volTimer);
-    volTimer=setTimeout(function(){if(bgmOn&&!bgmDucked)bgmPlay(bgmNowPos());},450);
+    bgmVol=+e.target.value;if(bgmAudio)bgmAudio.volume=bgmVol/100;bgmBtnSync();
   });
-  function bgmSetHidden(h){
-    bgmHidden=h;var panel=bgmPanel();if(panel)panel.classList.toggle("open",!h&&(bgmOn||panel.querySelector("iframe").src!=="about:blank"));
-    var sb=document.getElementById("bgmshow");if(sb)sb.textContent=h?"⌃":"⌄";
-    if(h)bgmBtnSync(bgmOn?"播放器已收起，音乐继续 · 点 ⌃ 重新打开":"播放器已收起 · 点 ⌃ 重新打开");
-  }
-  document.getElementById("bgmhide").addEventListener("click",function(){bgmSetHidden(true);});
-  document.getElementById("bgmshow").addEventListener("click",function(){bgmSetHidden(!bgmHidden);if(!bgmHidden&&bgmOn&&!bgmDucked)bgmBtnSync("▶ 播放中 · 没声音就点播放器中间的 ▶，再把音量拉大");});
   try{player.addEventListener("ended",function(){window.bgmResumeSoon(900);});}catch(e){}
+  function visibleVideo(){
+    var fs=document.querySelectorAll("iframe");
+    for(var i=0;i<fs.length;i++){var f=fs[i];
+      var r=f.getBoundingClientRect();
+      if(r.width>40&&r.height>40&&f.offsetParent!==null)return f;}
+    return null;
+  }
   window.addEventListener("blur",function(){
     var a=document.activeElement;
-    if(a&&a.tagName==="IFRAME"&&a.id!=="bgmframe")bgmDuckVideo(100);
+    if(a&&a.tagName==="IFRAME"){bgmVideoDuck=true;window.bgmDuck();}
   });
   document.addEventListener("pointerdown",function(e){
     var seg=e.target.closest&&e.target.closest("[data-seg-play]");
-    if(seg)bgmDuckVideo(Number(seg.getAttribute("data-seg-play"))||90);
-    var seek=e.target.closest&&e.target.closest("[data-line-seek],[data-song-seek],[data-full-seek]");
-    if(seek)bgmDuckVideo(100);
+    if(seg){bgmVideoDuck=true;window.bgmDuck();
+      setTimeout(function(){bgmVideoDuck=false;window.bgmResumeSoon(600);},((Number(seg.getAttribute("data-dur"))||60)+4)*1000);}
+    var vid=e.target.closest&&e.target.closest("[data-video],[data-line-seek],[data-song-seek],[data-full-seek]");
+    if(vid){bgmVideoDuck=true;window.bgmDuck();}
   },true);
+  /* 自动播放的卡内视频一出现就暂停背景音；视频被关掉/切走后自动恢复 */
+  var mo=new MutationObserver(function(){
+    var f=visibleVideo();
+    if(f&&/autoplay=1/.test(f.src||"")&&bgmOn&&!bgmDucked){bgmVideoDuck=true;window.bgmDuck();}
+    else if(!f&&bgmVideoDuck){bgmVideoDuck=false;window.bgmResumeSoon(700);}
+  });
+  mo.observe(document.body,{childList:true,subtree:true});
+  setInterval(function(){
+    if(bgmVideoDuck&&!visibleVideo()){bgmVideoDuck=false;window.bgmResumeSoon(700);}
+  },1500);
 })();
 /* ===== 消消乐点击动效 ===== */
 document.addEventListener("pointerdown",function(e){

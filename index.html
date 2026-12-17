@@ -767,6 +767,10 @@ body{padding-bottom:140px}
 .soundbtns{display:flex;gap:3px;justify-content:center;margin-top:4px}
 .soundbtns button{font-size:10.5px;padding:3px 5px;min-height:24px;border-radius:999px;box-shadow:none;background:var(--soft)}
 .yonseibox summary{cursor:pointer;font-weight:600;padding:8px 2px}
+.fteachbtns button{color:#33302a;font-weight:700}
+.fteachbtns button.fullread{background:#33302a;color:#ffdf6b;border-color:#33302a}
+.fteachbtns button.fullseek{background:#e0527e;color:#fff;border-color:#e0527e}
+.lyricbtns button.dark{color:#ffdf6b;font-weight:700}
 </style>
 </head>
 <body>
@@ -3750,7 +3754,7 @@ function loadFullLyrics(title){
     paintFullLines(title);
   });
 }
-function fullTeachHTML(line,songTitle){
+function fullTeachHTML(line,songTitle,t,bvid){
   var notes=grammarNotes(line);
   var html='<div class="fteach"><p class="pron">标准读音：<b>'+esc(pronounce(line))+'</b></p><div class="wordbreak">'
     +lineTokens(line).map(function(tok){
@@ -3764,7 +3768,8 @@ function fullTeachHTML(line,songTitle){
   html+='<div class="fteachbtns">'
     +'<button class="primary" data-std-say="'+esc(line)+'">🔊 整句</button>'
     +'<button data-slow-say="'+esc(line)+'">🐢 慢速</button>'
-    +'<button data-full-read="'+esc(line)+'" data-full-song="'+esc(songTitle)+'">🎙 跟读打分</button>'
+    +'<button class="fullread" data-full-read="'+esc(line)+'" data-full-song="'+esc(songTitle)+'">🎙 跟读打分</button>'
+    +(bvid?'<button class="fullseek" data-full-seek="'+Math.floor(t||0)+'" data-full-bvid="'+esc(bvid)+'">▶ 原唱这一句 '+fmtTime(t||0)+'</button>':"")
     +'</div></div>';
   return html;
 }
@@ -3783,7 +3788,7 @@ function fullLinesHTML(cur){
       return '<button class="fline'+(on?" on":"")+'" data-full-line="'+idx+'" data-full-song="'+esc(cur.title)+'" data-full-t="'+Math.floor(l.t)+'">'
         +'<span class="ftime">'+fmtTime(l.t)+'</span>'+esc(l.text)
         +(zh?'<span class="flzh">'+esc(zh)+'</span>':"")+'</button>'
-        +(on?fullTeachHTML(l.text,cur.title):"");
+        +(on?fullTeachHTML(l.text,cur.title,l.t,cur.lines.length?cur.lines[0].bvid:""):"");
     }).join("")+'</div>';
 }
 function paintFullLines(title){
@@ -3823,6 +3828,12 @@ document.addEventListener("click",function(e){
       var on=document.querySelector('#fulllines .fline.on');
       if(on)on.scrollIntoView({block:"nearest",behavior:"smooth"});
     }
+    return;
+  }
+  var sk=e.target.closest&&e.target.closest("[data-full-seek]");
+  if(sk){
+    var vf=document.getElementById("songvideo");
+    if(vf){vf.src="https://player.bilibili.com/player.html?bvid="+sk.getAttribute("data-full-bvid")+"&page=1&high_quality=1&autoplay=1&danmaku=0&t="+sk.getAttribute("data-full-seek");vf.scrollIntoView({behavior:"smooth",block:"center"});}
     return;
   }
   var rd=e.target.closest&&e.target.closest("[data-full-read]");

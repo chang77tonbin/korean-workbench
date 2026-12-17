@@ -1415,12 +1415,16 @@ function startReading(song,lineObj,btn){
     if(btn){btn.disabled=false;btn.textContent="🎙 跟读打分";}
   }
 }
-/* 兴趣练习视频：B站嵌入。动画=啵乐乐主题曲/韩语教学/中韩双语集；韩剧=五部剧各自的原片片段；生活场景句轮播对应模块的原片 */
+/* 兴趣练习视频：B站嵌入。动画=啵乐乐动画片正片（中韩双语集/韩语原声集，不用歌曲和教学合集；第二季合集跳过片头曲那一P，直接进正片集）；韩剧=五部剧各自的原片片段；生活场景句轮播对应模块的原片 */
 var INTEREST_VIDEOS={
   anime:[
-    {bvid:"BV16e411Y7ef",label:"啵乐乐主题曲 · 뽀롱뽀롱 뽀로로"},
-    {bvid:"BV127411i7TW",label:"Pororo 韩语教学合集"},
-    {bvid:"BV11D8Z6EE8A",label:"啵乐乐中韩双语字幕 · 第一集《医院游戏》"}
+    {bvid:"BV11D8Z6EE8A",label:"啵乐乐动画片正片 · 中韩双语第一集《医院游戏》"},
+    {bvid:"BV1UsYe6fEar",label:"啵乐乐动画片正片 · 中韩双语第三集《啵乐乐的宝物箱子》"},
+    {bvid:"BV1j2hh6cEZL",label:"啵乐乐动画片正片 · 中韩双语第五集《爆米花风波》"},
+    {bvid:"BV1Dy411b7HE",label:"啵乐乐动画片正片 · 中韩双语《Loopy的拼图》"},
+    {bvid:"BV1cb411v7kF",page:2,label:"啵乐乐动画片正片 · 第二季第1集《有新朋友啦》韩语原声"},
+    {bvid:"BV1cb411v7kF",page:4,label:"啵乐乐动画片正片 · 第二季第3集《艾迪学游泳》韩语原声"},
+    {bvid:"BV1cb411v7kF",page:21,label:"啵乐乐动画片正片 · 第二季第20集《料理女王》韩语原声"}
   ],
   drama:[
     {bvid:"BV19tE9zBEAy",label:"《搞笑一家人》韩语原声 · 第1集"},
@@ -1432,7 +1436,6 @@ var INTEREST_VIDEOS={
 };
 function interestGroupVideo(tab,title,gi){
   if(tab==="anime"){
-    if(title.indexOf("뽀로로")>=0)return INTEREST_VIDEOS.anime[0];
     return INTEREST_VIDEOS.anime[gi%INTEREST_VIDEOS.anime.length];
   }
   if(tab==="drama"){
@@ -1454,7 +1457,7 @@ function interestDeck(tab){
     var gv=interestGroupVideo(tab,g.title,gi);
     g.lines.forEach(function(l){
       deck.push({group:g.title,line:l.line,zh:l.zh,surface:l.surface||"",
-        bvid:l.bvid||(gv?gv.bvid:""),start:l.start||0,
+        bvid:l.bvid||(gv?gv.bvid:""),vpage:l.bvid?1:(gv&&gv.page?gv.page:1),start:l.start||0,
         vlabel:l.bvid?("RIIZE《"+g.title+"》原唱这一句"):(gv?gv.label:"")});
     });
   });
@@ -1463,7 +1466,7 @@ function interestDeck(tab){
 }
 var INTEREST_MODS=[
   ["riize","🎤","RIIZE","真实歌词句 · 原唱视频定位到这一句 · 逐字语法跟读"],
-  ["anime","🐧","动画片","啵乐乐 TOPIK 1 · 主题曲和原片视频 · 慢速逐字跟读"],
+  ["anime","🐧","动画片","啵乐乐 TOPIK 1 · 动画片正片视频 · 慢速逐字跟读"],
   ["drama","📺","韩剧","搞笑一家人到秘密森林 · TOPIK 2-6 · 原片片段配台词"]
 ];
 function riizeHTML(){
@@ -1495,8 +1498,8 @@ function riizeHTML(){
   +'<div><span class="pill">'+esc(it.group)+'</span></div>'
   +'<div class="prompt">'+esc(it.line)+'</div>'
   +'<div class="intzh">'+esc(it.zh)+'</div>'
-  +(it.bvid?'<div class="intvideo"><iframe src="https://player.bilibili.com/player.html?bvid='+it.bvid+'&page=1&high_quality=1&autoplay=0&danmaku=0&t='+it.start+'" allowfullscreen scrolling="no" frameborder="0" title="'+esc(it.vlabel)+'"></iframe></div>'
-    +'<div class="intvlabel"><span>▶ B站原片 · '+esc(it.vlabel)+'</span><a href="https://www.bilibili.com/video/'+it.bvid+'" target="_blank" rel="noopener">在B站打开 ›</a></div>':"")
+  +(it.bvid?'<div class="intvideo"><iframe src="https://player.bilibili.com/player.html?bvid='+it.bvid+'&page='+(it.vpage||1)+'&high_quality=1&autoplay=0&danmaku=0&t='+it.start+'" allowfullscreen scrolling="no" frameborder="0" title="'+esc(it.vlabel)+'"></iframe></div>'
+    +'<div class="intvlabel"><span>▶ B站原片 · '+esc(it.vlabel)+'</span><a href="https://www.bilibili.com/video/'+it.bvid+(it.vpage>1?'?p='+it.vpage:'')+'" target="_blank" rel="noopener">在B站打开 ›</a></div>':"")
   +'<div class="lyrictokens" style="margin-top:14px">'+koTokens(it.line,it.surface)+'</div>'
   +'<p class="pron">标准读音：<b>'+esc(pronounce(it.line))+'</b></p>'
   +'<div class="wordbreak">'

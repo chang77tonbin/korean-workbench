@@ -37,7 +37,7 @@ h1{font-size:26px;text-align:center;margin:6px 0 2px;letter-spacing:.02em}
 .bar{height:8px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-top:8px;display:none}
 .bar i{display:block;height:100%;width:0;background:#ffcf3f;transition:width .2s}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,243,184,.96);backdrop-filter:blur(8px);border-top:1px solid #ecd97e;padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.tabs .row{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.tabs .row{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
 .tabs button{padding:8px 2px;font-size:13px;border-radius:12px;box-shadow:none;background:transparent}
 .tabs button.on{background:#33302a;color:#ffdf6b}
 h2{font-size:19px;margin:20px 0 8px}h3{font-size:15px;margin:16px 0 7px;color:#6b5a1e}
@@ -553,6 +553,41 @@ button,input,textarea,select{font-family:inherit;letter-spacing:.02em}
 .checkin .ctotal{flex:none;text-align:center}
 .checkin .ctotal b{display:block;font-size:24px;line-height:1;color:#2e8b47}
 .checkin .ctotal span{font-size:11.5px;color:var(--muted)}
+
+.songchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.songchips button{border:2px solid rgba(38,50,56,.14);background:rgba(255,255,255,.75);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;color:#263238}
+.songchips button.on{background:#e86a4e;border-color:#e86a4e;color:#fff}
+.lyric{background:rgba(255,255,255,.82);border:2px solid rgba(38,50,56,.08);border-radius:18px;margin:10px 0;overflow:hidden}
+.lyric.open{border-color:#e86a4e}
+.lyrichead{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:14px 16px;cursor:pointer;color:#263238}
+.lyrichead .lmain{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.lyrichead .lko{font-size:18px;font-weight:700;line-height:1.35}
+.lyrichead .lzh{font-size:14px;color:#607d8b}
+.lyrichead .lscore{background:#e8f5e9;color:#2e7d32;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.lyrichead .chev{transition:transform .25s;color:#90a4ae}
+.lyric.open .chev{transform:rotate(180deg)}
+.lyricbody{padding:0 16px 16px}
+.lyrictokens{font-size:21px;font-weight:700;line-height:1.6;margin:4px 0}
+.pron{margin:8px 0;color:#455a64}
+.pron b{color:#d3543a;letter-spacing:.02em}
+.wordbreak{border-top:1px dashed rgba(38,50,56,.15);margin-top:10px}
+.wbrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(38,50,56,.08);flex-wrap:wrap}
+.wbrow .tok{font-size:17px;font-weight:700}
+.wbpron{color:#d3543a;font-size:14px;min-width:86px}
+.wbmean{color:#455a64;font-size:14px;flex:1;min-width:120px}
+.gramnotes{background:#fff8e1;border-radius:14px;padding:10px 14px;margin:12px 0}
+.gramnotes p{margin:5px 0;color:#4e342e;font-size:14.5px;line-height:1.55}
+.lyricbtns{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.lyricbtns .video-slot{flex-basis:100%}
+.scoreresult{display:flex;gap:16px;align-items:center;background:#e8f5e9;border-radius:16px;padding:14px 16px;margin-top:12px}
+.scorebig{font-size:44px;font-weight:800;color:#2e7d32;line-height:1}
+.scorebig span{font-size:16px;margin-left:2px}
+.scoreresult p{margin:3px 0}
+
+.tabs .row{gap:2px}
+.tabs button{min-width:0;font-size:12px;padding:6px 0}
+@media(min-width:640px){.tabs button{font-size:13px}}
+@media(max-width:430px){.tabs button{font-size:11px}}
 </style>
 </head>
 <body>
@@ -572,10 +607,11 @@ var MASCOT_NAMES={rizuko:"栗子扣",songyongdoli:"宋龙石",urakbam:"乌拉鹿
 var SKIN_SETS=["chair","heart","chef","house","snow"];
 var STAGES={words:"单词速背",grammar:"语法速记",scenes:"句子使用场景",sounds:"40音",changes:"音变"};
 var KEY="korean-share-v1";
-var store={cards:{},game:{unlocked:1,stars:{}},cached:false,pos:{},checkin:{days:{}}};
+var store={cards:{},game:{unlocked:1,stars:{}},cached:false,pos:{},checkin:{days:{}},scores:{}};
 try{var raw=localStorage.getItem(KEY);if(raw)store=Object.assign(store,JSON.parse(raw));}catch(e){}
 if(!store.pos)store.pos={};
 if(!store.checkin||!store.checkin.days)store.checkin={days:{}};
+if(!store.scores||typeof store.scores!=="object")store.scores={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 function dayKey(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 function markCheckin(){if(!store.checkin||!store.checkin.days)store.checkin={days:{}};store.checkin.days[dayKey()]=1;}
@@ -687,10 +723,10 @@ document.addEventListener("click",function(e){
 var view="home",stageFilter="all",sourceFilter="all",query="";
 var openFold={intro:true};
 var session=null,match=null;
-var TABS=[["home","章节目录"],["intro","40音·音变"],["words","单词"],["grammar","语法"],["scenes","句子"],["match","消消乐"],["review","复习"]];
+var TABS=[["home","目录"],["intro","40音"],["words","单词"],["grammar","语法"],["scenes","句子"],["match","消消乐"],["riize","RIIZE歌"],["review","复习"]];
 function renderTabs(){
   document.getElementById("tabs").innerHTML=TABS.map(function(t){
-    var dots={home:"#4f9fd0",words:"#e0527e",grammar:"#d9a91e",scenes:"#dd8438",intro:"#7a6fc0",match:"#d94f70",review:"#43965a"};
+    var dots={home:"#4f9fd0",words:"#e0527e",grammar:"#d9a91e",scenes:"#dd8438",intro:"#7a6fc0",match:"#d94f70",riize:"#e86a4e",review:"#43965a"};
     return '<button class="'+(view===t[0]?"on":"")+'" data-tab="'+t[0]+'"><i class="tabdot" style="background:'+dots[t[0]]+'"></i>'+t[1]+'</button>';
   }).join("");
 }
@@ -705,6 +741,7 @@ var GUARDIANS={
  scenes:{skin:"food",m:"urakbam",name:"乌拉鹿",role:"健身拍照 · 句子页守卫",line:"摆好姿势开口说，句子就是要说出来才帅。",act:"photo",p1:"✦",p2:"★"},
  intro:{skin:"chair",m:"tonyangdeok",name:"兔喵鸭",role:"吉他手 · 40音页守卫",line:"先把40音弹顺，后面的词都跟得上。",act:"guitar",p1:"♪",p2:"♫"},
  match:{skin:"snow",m:"ddolbyeong",name:"豆小兵",role:"唱歌担当 · 消消乐守卫",line:"一千关慢慢爬，配对一关就解锁一关。",act:"sing",p1:"♪",p2:"♬"},
+ riize:{skin:"chef",m:"rizuko",name:"栗子扣",role:"主唱担当 · RIIZE歌守卫",line:"跟着原唱一句一句学，读给我听，我给你打分。",act:"sing",p1:"♪",p2:"♬"},
  review:{skin:"house",m:"meongryong",name:"狗龙",role:"天使宝宝 · 复习页守卫",line:"到期的小卡片我都帮你收好了，慢慢复习。",act:"angel",p1:"✦",p2:"♡"}
 };
 function guardianHTML(key){
@@ -851,8 +888,11 @@ function parseSave(text){
   var ck={};
   if(st.checkin&&st.checkin.days&&typeof st.checkin.days==="object")
     Object.keys(st.checkin.days).forEach(function(k){if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(k))ck[k]=1;});
+  var sc={};
+  if(st.scores&&typeof st.scores==="object")Object.keys(st.scores).forEach(function(k){
+    var n=+st.scores[k];if(n>0)sc[k]=Math.min(100,n);});
   return {cards:cards,game:{unlocked:Math.max(1,Math.min(1000,+st.game.unlocked||1)),stars:stars},
-    cached:!!st.cached,pos:(st.pos&&typeof st.pos==="object")?st.pos:{},checkin:{days:ck}};
+    cached:!!st.cached,pos:(st.pos&&typeof st.pos==="object")?st.pos:{},checkin:{days:ck},scores:sc};
 }
 function saveSummary(st){
   var n=Object.keys(st.cards).filter(function(id){return st.cards[id].seen>0;}).length;
@@ -920,6 +960,7 @@ function homeHTML(){
     ["grammar","语法速记","一条一条过，配例句 · "+cnt(["grammar"])],
     ["scenes","句子场景","开口说，敬语半语一起记 · "+cnt(["scenes"])],
     ["match","消消乐","配对爬椅孙大树 · 已解锁 "+unlocked+"/1000 关"],
+    ["riize","RIIZE歌","真实歌词逐字逐句学 · 跟读打分 · "+RIIZE_SONGS.length+" 首 "+RIIZE_SONGS.reduce(function(n,x){return n+x.lines.length;},0)+" 句"],
     ["review","复习","按记忆周期回来 · 今日待复习 "+dueList().length+" 张"]
   ];
   var dueN=dueList().length;
@@ -1126,6 +1167,238 @@ function reviewHTML(){
   }
   html+='<h3>本机进度</h3><p class="note">进度、消消乐星星都存在这台手机的浏览器里。换手机前，先去章节目录页最下面导出存档。</p>'
   +'<button class="danger" id="resetbtn">清空这台手机的进度</button>';
+  return html;
+}
+/* ---------- RIIZE歌：真实歌词句逐字逐句学 ---------- */
+var RIIZE_SONGS=(function(){
+  var map={},order=[],seen={};
+  CARDS.forEach(function(c){
+    var k=c.kpop;
+    if(!k||k.artist!=="RIIZE"||!k.line)return;
+    var key=k.song+"|"+k.line;
+    if(seen[key])return;seen[key]=1;
+    if(!map[k.song]){map[k.song]={title:k.song,bvid:k.bvid,lines:[]};order.push(map[k.song]);}
+    map[k.song].lines.push({line:k.line,zh:k.zh,start:k.start||0,bvid:k.bvid,surface:k.surface||"",word:c.prompt,title:c.title});
+  });
+  order.forEach(function(s){s.lines.sort(function(a,b){return a.start-b.start;});});
+  order.sort(function(a,b){return b.lines.length-a.lines.length;});
+  return order;
+})();
+var songSel=RIIZE_SONGS.length?RIIZE_SONGS[0].title:"",lineSel=0,scoreResult=null,recog=null;
+function songByTitle(t){for(var i=0;i<RIIZE_SONGS.length;i++)if(RIIZE_SONGS[i].title===t)return RIIZE_SONGS[i];return RIIZE_SONGS[0];}
+var WORD_DICT=(function(){
+  var d={};
+  CARDS.forEach(function(c){
+    if(c.stage==="words"&&c.meaning&&!d[c.prompt])d[c.prompt]=c.meaning;
+  });
+  return d;
+})();
+var PARTICLES={"은":"主题助词（은/는）","는":"主题助词（은/는）","이":"主语助词（이/가）","가":"主语助词（이/가）",
+"을":"宾语助词（을/를）","를":"宾语助词（을/를）","에":"在/到（地点·时间）","에서":"在…（动作地点）/从",
+"으로":"向/用（으로/로）","로":"向/用（으로/로）","와":"和（와/과）","과":"和（와/과）","도":"也","만":"只",
+"까지":"直到","부터":"从…开始","보다":"比…更","처럼":"像…一样","에게":"给/对（人）","한테":"给/对（人，口语）",
+"의":"的","들":"们（复数）","뿐":"只有","마다":"每","밖에":"除…之外（接否定）"};
+function tokenMeaning(tok){
+  var clean=tok.replace(/[^가-힣]/g,"");
+  if(!clean)return "";
+  if(WORD_DICT[clean])return WORD_DICT[clean];
+  var suffixes=["에서는","에서도","으로는","에게서","한테서","까지는","부터는","에서는","이라는","라고는",
+    "에서","으로","에게","한테","까지","부터","보다","처럼","마다","밖에","이라는","이라고","에서는",
+    "은","는","이","가","을","를","에","로","와","과","도","만","의","들","뿐","요","죠","지","고","며","면","서","아","어","해","한","할","된","되는","인","일"];
+  for(var i=0;i<suffixes.length;i++){
+    var suf=suffixes[i];
+    if(clean.length>suf.length&&clean.slice(-suf.length)===suf){
+      var stem=clean.slice(0,-suf.length);
+      if(WORD_DICT[stem])return WORD_DICT[stem]+(PARTICLES[suf]?" + "+PARTICLES[suf]:"");
+      if(WORD_DICT[stem+"다"])return WORD_DICT[stem+"다"]+(PARTICLES[suf]?" + "+PARTICLES[suf]:"");
+    }
+  }
+  if(PARTICLES[clean])return PARTICLES[clean];
+  return "";
+}
+/* 标准读音转写：收音代表音 + 连音 + 鼻音化，再罗马字 */
+function pronounce(line){
+  var CHO=["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"];
+  var JUNG=["a","ae","ya","yae","eo","e","yeo","ye","o","yo","u","yu","eu","ui","i","wa","wae","oe","wo","we","wi"];
+  /* 중성顺序: ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ */
+  JUNG=["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"];
+  var JONG=["","k","k","k","n","n","n","t","l","k","m","l","l","l","p","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
+  var REP={1:1,2:1,3:1,4:4,5:4,6:4,7:7,8:8,9:1,10:16,11:8,12:8,13:8,14:17,15:8,16:16,17:17,18:17,19:7,20:7,21:21,22:7,23:7,24:1,25:7,26:17,27:7};
+  var syl=[];
+  String(line).split("").forEach(function(ch){
+    var code=ch.charCodeAt(0);
+    if(code>=0xAC00&&code<=0xD7A3){
+      var n=code-0xAC00;
+      syl.push({cho:Math.floor(n/588),jung:Math.floor((n%588)/28),jong:n%28,raw:ch});
+    }else syl.push({raw:ch});
+  });
+  for(var i=0;i<syl.length;i++){
+    var cur=syl[i],nxt=syl[i+1];
+    if(cur.cho===undefined||!cur.jong)continue;
+    if(nxt&&nxt.cho===11){ /* 连音：收音移到下一音节，ㅎ脱落，ㅇ收音保留 */
+      if(cur.jong===27){cur.jong=0;}
+      else if(cur.jong!==21){var LIA=[0,1,0,2,2,2,3,5,0,6,5,5,5,17,5,6,7,7,9,10,11,12,14,15,16,17];nxt.cho=LIA[cur.jong-1];cur.jong=0;}
+    }else if(nxt&&(nxt.cho===2||nxt.cho===6)){ /* 鼻音化 */
+      var rep=REP[cur.jong];
+      if(rep===1)cur.jong=21;else if(rep===7)cur.jong=4;else if(rep===17)cur.jong=16;
+    }
+  }
+  var out="",prevHangul=false;
+  syl.forEach(function(sy){
+    if(sy.cho===undefined){out+=sy.raw;prevHangul=false;return;}
+    if(prevHangul)out+="-";
+    var jong=sy.jong?JONG[REP[sy.jong]||sy.jong]:"";
+    out+=CHO[sy.cho]+JUNG[sy.jung]+jong;
+    prevHangul=true;
+  });
+  return out.replace(/\s+-\s+/g," ").replace(/- /g," ").replace(/ -/g," ");
+}
+var GRAMMAR_PATTERNS=[
+ [/이기엔|이기에는/,"-이기엔：说是…却（比预想更…），如 친구이기엔「说是朋友却…」"],
+ [/보다/,"-보다：比…（比较），后面接比较的对象"],
+ [/싶어|싶다/,"-고 싶어：想做…（第一人称愿望）"],
+ [/지 마|지마/,"-지 마：不要做…（반말 금지）"],
+ [/좋겠어|좋겠다/,"-았/었으면 좋겠어：希望…就好了"],
+ [/처럼/,"-처럼：像…一样"],
+ [/까지/,"-까지：直到…为止"],
+ [/지 않고/,"-지 않고：不…而…"],
+ [/아줘|어줘|해줘/,"-아/어 줘：请帮我做…"],
+ [/줄 텐데|ㄹ 텐데|을 텐데/,"-(으)ㄹ 텐데：本来会/应该会…（带惋惜或推测）"],
+ [/잖아|잖아요/,"-잖아：不是…嘛（提醒对方已知的事）"],
+ [/거야|거예요/,"-(으)ㄴ/는 거야：就是…（强调说明）"],
+ [/같아|같다/,"-은/는 것 같아：好像…"],
+ [/던/,"-던：曾经…的（回想过去状态）"],
+ [/아도|어도|해도/,"-아/어도：即使…也…"],
+ [/지만/,"-지만：虽然…但是…"],
+ [/면서|면서도/,"-(으)면서：一边…一边…"],
+ [/향해/,"-을/를 향해：朝着…"],
+ [/대신/,"-대신：代替…"],
+ [/말곤|말고는/,"-말곤：除了…之外"],
+ [/뿐인|뿐이/,"-뿐인：唯一的…"],
+ [/는 게|는 것/,"-는 게/것：…这件事（动词名词化）"],
+ [/는 이유|는 이유/,"-는 이유：…的理由"],
+ [/기엔/,"-기엔：要说是…的话"],
+ [/러|으러/,"-(으)러：去做…（目的）"],
+ [/려고/,"-(으)려고：打算/为了…"],
+ [/니까|으니까/,"-(으)니까：因为…所以…"],
+ [/는데|은데/,"-는데/은데：…呢（背景/转折铺垫）"],
+ [/겠어|겠다/,"-겠-：推测/意志，如 좋겠어"],
+ [/았어|었어|했어/,"-았/었어：过去式（반말）"],
+ [/아|어$/,"-아/어：반말现在式结尾，歌词里最常见"]
+];
+function grammarNotes(line){
+  var notes=[];
+  GRAMMAR_PATTERNS.forEach(function(p){if(p[0].test(line)&&notes.indexOf(p[1])<0)notes.push(p[1]);});
+  return notes.slice(0,4);
+}
+function lineTokens(line){
+  return String(line).split(/\s+/).filter(Boolean);
+}
+function normText(t){return String(t||"").toLowerCase().replace(/[^가-힣a-z0-9]/g,"");}
+function editDist(a,b){
+  var m=a.length,n=b.length,dp=[];
+  for(var i=0;i<=m;i++){dp.push([i]);for(var j=1;j<=n;j++)dp[i].push(i===0?j:0);}
+  for(var i2=1;i2<=m;i2++)for(var j2=1;j2<=n;j2++){
+    dp[i2][j2]=Math.min(dp[i2-1][j2]+1,dp[i2][j2-1]+1,dp[i2-1][j2-1]+(a[i2-1]===b[j2-1]?0:1));
+  }
+  return dp[m][n];
+}
+function scoreReading(target,heard){
+  var a=normText(target),b=normText(heard);
+  if(!a||!b)return 0;
+  var charSim=1-editDist(a,b)/Math.max(a.length,b.length);
+  var tt=lineTokens(target).map(normText).filter(Boolean);
+  var ht=lineTokens(heard).map(normText).filter(Boolean);
+  var hit=0;
+  tt.forEach(function(t){if(ht.indexOf(t)>=0||b.indexOf(t)>=0)hit++;});
+  var tokenSim=tt.length?hit/tt.length:0;
+  return Math.max(0,Math.min(100,Math.round(100*(0.6*charSim+0.4*tokenSim))));
+}
+function startReading(song,lineObj,btn){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var box=document.getElementById("scorebox");
+  if(!SR){
+    if(box)box.innerHTML='<p class="note">这个浏览器听不了跟读（没有语音识别）。用手机自带浏览器打开这一页再试，或者先点「标准发音」听熟了再跟唱。</p>';
+    return;
+  }
+  try{if(recog)recog.abort();}catch(e){}
+  recog=new SR();
+  recog.lang="ko-KR";recog.interimResults=false;recog.maxAlternatives=1;
+  if(btn){btn.disabled=true;btn.textContent="🎙 听你读…读完这一句";}
+  if(box)box.innerHTML='<p class="note">正在听，照着这一句读出来…</p>';
+  recog.onresult=function(ev){
+    var heard=ev.results[0][0].transcript;
+    var score=scoreReading(lineObj.line,heard);
+    scoreResult={song:song.title,line:lineObj.line,heard:heard,score:score};
+    markCheckin();
+    if(!store.scores)store.scores={};
+    var key=song.title+"|"+lineObj.line;
+    if(!store.scores[key]||store.scores[key]<score)store.scores[key]=score;
+    save();render();
+    if(score>=80)celebrate(true,"riize",false,"★ 跟读 "+score+" 分!");
+  };
+  recog.onerror=function(ev){
+    if(btn){btn.disabled=false;btn.textContent="🎙 跟读打分";}
+    if(box)box.innerHTML='<p class="note">没听清（'+esc(ev.error||"出错了")+'）。检查麦克风权限，靠近一点再读一次。</p>';
+  };
+  recog.onend=function(){
+    if(btn&&btn.isConnected){btn.disabled=false;btn.textContent="🎙 跟读打分";}
+  };
+  try{recog.start();}catch(e){
+    if(box)box.innerHTML='<p class="note">录音没启动，再点一次试试。</p>';
+    if(btn){btn.disabled=false;btn.textContent="🎙 跟读打分";}
+  }
+}
+function riizeHTML(){
+  var song=songByTitle(songSel);
+  if(lineSel>=song.lines.length)lineSel=0;
+  var totalLines=RIIZE_SONGS.reduce(function(n,s){return n+s.lines.length;},0);
+  var html=guardianHTML("riize")
+  +'<h2>RIIZE歌</h2><p class="note">真实歌词句，逐字逐句学：点每个词听读音，看标准读音和语法，听原唱这一句，再跟读打分。共 '+RIIZE_SONGS.length+' 首 · '+totalLines+' 句。</p>'
+  +'<div class="songchips">'
+  +RIIZE_SONGS.map(function(s){
+      return '<button data-song="'+esc(s.title)+'" class="'+(s.title===song.title?"on":"")+'">'+esc(s.title)+' · '+s.lines.length+'句</button>';
+    }).join("")
+  +'</div>';
+  song.lines.forEach(function(l,i){
+    var open=i===lineSel;
+    var best=store.scores&&store.scores[song.title+"|"+l.line];
+    html+='<section class="lyric'+(open?" open":"")+'">'
+    +'<button class="lyrichead" data-line="'+i+'"><span class="lmain"><span class="lko">'+esc(l.line)+'</span>'
+    +'<span class="lzh">'+esc(l.zh)+'</span></span>'
+    +(best?'<span class="lscore">最高 '+best+'分</span>':"")
+    +'<span class="chev">▾</span></button>';
+    if(open){
+      html+='<div class="lyricbody">'
+      +'<div class="lyrictokens">'+koTokens(l.line,l.surface)+'</div>'
+      +'<p class="pron">标准读音：<b>'+esc(pronounce(l.line))+'</b></p>'
+      +'<div class="wordbreak">'
+      +lineTokens(l.line).map(function(tok){
+          var clean=tok.replace(/[^가-힣a-zA-Z0-9'-]/g,"");
+          var meaning=tokenMeaning(tok);
+          return '<div class="wbrow"><button class="tok" data-speak="'+esc(clean)+'" aria-label="听 '+esc(clean)+'">'+esc(tok)+'</button>'
+          +'<span class="wbpron">'+esc(pronounce(tok))+'</span>'
+          +'<span class="wbmean">'+esc(meaning||"点词听读音，整句意思看上面")+'</span></div>';
+        }).join("")
+      +'</div>';
+      var notes=grammarNotes(l.line);
+      if(notes.length)html+='<div class="gramnotes"><b>这一句的语法</b>'+notes.map(function(n){return '<p>'+esc(n)+'</p>';}).join("")+'</div>';
+      html+='<div class="lyricbtns">'
+      +'<button class="primary" data-std-say="'+esc(l.line)+'">🔊 标准发音整句</button>'
+      +'<button data-slow-say="'+esc(l.line)+'">🐢 慢速逐字</button>'
+      +(l.bvid?'<button data-video="'+l.bvid+'" data-page="1" data-start="'+l.start+'">▶ 听原唱这一句</button><div class="video-slot"></div>':"")
+      +'<button class="dark" data-read-score="'+i+'">🎙 跟读打分</button>'
+      +'</div><div id="scorebox">';
+      if(scoreResult&&scoreResult.song===song.title&&scoreResult.line===l.line){
+        var sc=scoreResult.score;
+        html+='<div class="scoreresult"><div class="scorebig">'+sc+'<span>分</span></div>'
+        +'<div><p>你读的：'+esc(scoreResult.heard)+'</p>'
+        +'<p class="note">'+(sc>=90?"读得非常准，几乎和标准发音一样了。":sc>=80?"读得很准，再顺一遍连音就完美了。":sc>=60?"大方向对了，点每个词听一遍，再跟读一次。":"先点「慢速逐字」听熟，一个词一个词跟，再读整句。")+'</p></div></div>';
+      }
+      html+='</div></div>';
+    }
+    html+='</section>';
+  });
   return html;
 }
 /* ---------- 消消乐 · 椅孙大树 ---------- */
@@ -2123,7 +2396,7 @@ function sessionHTML(){
     '<button data-close-pop="1">关掉，看选项</button><button class="primary" id="nextbtn">下一张 ›</button>');
   return html;
 }
-var VIEW_BG={home:"#dff1fb",words:"#ffe1ec",grammar:"#fff3b8",scenes:"#ffe6d2",intro:"#e5e0f8",match:"#ffdbe9",review:"#dcf2dc"};
+var VIEW_BG={home:"#dff1fb",words:"#ffe1ec",grammar:"#fff3b8",scenes:"#ffe6d2",intro:"#e5e0f8",match:"#ffdbe9",riize:"#ffe3d9",review:"#dcf2dc"};
 function render(){
   document.body.setAttribute("data-view",view);
   var bgc=VIEW_BG[view]||VIEW_BG.home;document.documentElement.style.background=bgc;
@@ -2135,6 +2408,7 @@ function render(){
   else if(view==="home")app.innerHTML=homeHTML();
   else if(view==="intro")app.innerHTML=introHTML();
   else if(view==="match")app.innerHTML=matchHTML();
+  else if(view==="riize")app.innerHTML=riizeHTML();
   else if(view==="review")app.innerHTML=reviewHTML();
   else app.innerHTML=deckHTML(view);
   var q=document.getElementById("deckq");
@@ -2181,6 +2455,14 @@ document.getElementById("app").addEventListener("click",function(e){
   if(go){view=go.getAttribute("data-goto");session=null;match=null;drill=null;render();window.scrollTo(0,0);return;}
   var slow=t.closest("[data-slow-say]");
   if(slow){speakSlow(slow.getAttribute("data-slow-say"),slow);return;}
+  var stdSay=t.closest("[data-std-say]");
+  if(stdSay){speakFallback(stdSay.getAttribute("data-std-say"),null,.92);return;}
+  var songBtn=t.closest("[data-song]");
+  if(songBtn){songSel=songBtn.getAttribute("data-song");lineSel=0;scoreResult=null;render();return;}
+  var lineBtn=t.closest("[data-line]");
+  if(lineBtn){lineSel=+lineBtn.getAttribute("data-line");render();return;}
+  var readBtn=t.closest("[data-read-score]");
+  if(readBtn){var sg=songByTitle(songSel);startReading(sg,sg.lines[+readBtn.getAttribute("data-read-score")],readBtn);return;}
   var speak=t.closest("[data-speak]");
   if(speak){var st=speak.getAttribute("data-speak");playFile(TOKAUDIO[st]||null,st,speak);return;}
   var wr=t.closest("[data-write]");

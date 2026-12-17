@@ -585,6 +585,27 @@ button,input,textarea,select{font-family:inherit;letter-spacing:.02em}
 .scorebig span{font-size:16px;margin-left:2px}
 .scoreresult p{margin:3px 0}
 
+
+/* 兴趣练习：三个模块入口 + 点进去一张一张学（像单词卡），视频 B站嵌入 */
+.intmods{display:grid;gap:14px;margin-top:14px}
+.intmod{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid rgba(38,50,56,.08);border-radius:24px;padding:20px 18px;cursor:pointer;color:#263238;background:rgba(255,255,255,.85);box-shadow:0 10px 26px rgba(90,120,160,.14)}
+.intmod .imicon{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:#ffe3d9}
+.intmod.anime .imicon{background:#dff1fb}.intmod.drama .imicon{background:#e5e0f8}
+.intmod .immain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.intmod .imname{font-size:21px;font-weight:800}
+.intmod .imdesc{font-size:13.5px;color:#607d8b;line-height:1.5}
+.intmod .imgo{flex:none;font-size:26px;color:#e86a4e;font-weight:800}
+.inttop{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.inttop h2{margin:0;font-size:19px}
+.inttop .cnt{font-size:12.5px;color:#7a6a35;font-weight:600}
+.intback{border-radius:99px;padding:9px 15px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.85);font-weight:700;cursor:pointer;color:#263238}
+.intcard{border-radius:28px;padding:20px 18px 18px;margin-top:12px;text-align:left}
+.intcard .prompt{text-align:left;font-size:26px;line-height:1.45;margin-top:10px}
+.intcard .intzh{font-size:15.5px;color:#455a64;margin-top:6px;line-height:1.55}
+.intvideo{margin-top:14px}
+.intvideo iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000;display:block}
+.intvlabel{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#607d8b;margin-top:7px}
+.intvlabel a{color:#e86a4e;font-weight:700;text-decoration:none}
 .tabs .row{gap:2px}
 .tabs button{min-width:0;font-size:12px;padding:6px 0}
 @media(min-width:640px){.tabs button{font-size:13px}}
@@ -679,27 +700,41 @@ function audioURL(idx){
   if(keys.length>24){URL.revokeObjectURL(urlCache[keys[0]]);delete urlCache[keys[0]];}
   urlCache[idx]=u;return u;
 }
+var playToken=0;
 function playFile(file,text,btn){
+  var myToken=++playToken;
   try{player.playbackRate=1;}catch(e){}
+  try{if("speechSynthesis" in window)speechSynthesis.cancel();}catch(e){}
   if(btn){stopMark();playingBtn=btn;btn.classList.add("playing");}
+  function fallback(){if(myToken===playToken)speakFallback(text,btn);}
+  function tryPlay(){
+    var p;
+    try{p=player.play();}catch(e){fallback();return;}
+    if(p&&p.catch)p.catch(function(){fallback();});
+    /* 消消乐等场景：预录音频若被浏览器拦下/解码失败，不要静默，自动改用韩语朗读兜底 */
+    setTimeout(function(){
+      if(myToken!==playToken)return;
+      if(player.paused&&!player.ended&&text&&/[\uAC00-\uD7A3]/.test(text))fallback();
+    },900);
+  }
   if(text&&typeof NEWAUD!=="undefined"&&NEWAUD[text]){
     try{
       var e=NEWAUD[text],src=URL.createObjectURL(new Blob([b91dec(e[1]).subarray(0,e[0])],{type:"audio/aac"}));
       player.src=src;player.setAttribute("data-src",src);
-      var pp=player.play();if(pp&&pp.catch)pp.catch(function(){speakFallback(text,btn);});
+      tryPlay();
       return;
     }catch(err){}
   }
   var idx=parseInt(file,10);
-  if(idx>=1&&idx<=AUD_N){
+  if(!(idx>=1&&idx<=AUD_N)&&text&&typeof TOKAUDIO!=="undefined"&&TOKAUDIO[text])idx=TOKAUDIO[text];
+  if(idx>=1&&idx<=AUD_N&&typeof AUD91!=="undefined"){
     try{
-      var src=audioURL(idx-1);
-      if(player.getAttribute("data-src")!==src){player.src=src;player.setAttribute("data-src",src);}
+      var src2=audioURL(idx-1);
+      if(player.getAttribute("data-src")!==src2){player.src=src2;player.setAttribute("data-src",src2);}
       else{try{player.currentTime=0;}catch(e){}}
-      var p=player.play();
-      if(p&&p.catch)p.catch(function(){speakFallback(text,btn);});
-    }catch(e){speakFallback(text,btn);}
-  }else speakFallback(text,btn);
+      tryPlay();
+    }catch(e){fallback();}
+  }else fallback();
 }
 function speakFallback(text,btn,rate){
   stopMark();
@@ -712,7 +747,7 @@ function speakFallback(text,btn,rate){
     for(var i=0;i<vs.length;i++){if(/^ko/i.test(vs[i].lang)&&/yuna|sunhi|injoon|heami/i.test(vs[i].name)){pick=vs[i];break;}}
     if(!pick)for(var j=0;j<vs.length;j++){if(/^ko/i.test(vs[j].lang)){pick=vs[j];break;}}
     if(pick)u.voice=pick;
-    speechSynthesis.speak(u);
+    setTimeout(function(){try{speechSynthesis.speak(u);}catch(e){}},60);
   }catch(e){}
 }
 if("speechSynthesis" in window){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};}catch(e){}}
@@ -724,6 +759,8 @@ function speakSlow(text,btn){
 }
 var songUrlCache={};
 function playSongLine(text,btn,rate){
+  playToken++;
+  if(typeof SONGAUD==="undefined")return false;
   var e=SONGAUD[text];if(!e)return false;
   try{if("speechSynthesis" in window)speechSynthesis.cancel();}catch(err){}
   if(btn){stopMark();playingBtn=btn;btn.classList.add("playing");}
@@ -734,8 +771,8 @@ function playSongLine(text,btn,rate){
     else{try{player.currentTime=0;}catch(err2){}}
     player.playbackRate=rate||1;
     try{player.preservesPitch=true;player.webkitPreservesPitch=true;}catch(err3){}
-    var pr=player.play();if(pr&&pr.catch)pr.catch(function(){stopMark();});
-  }catch(err4){stopMark();}
+    var pr=player.play();if(pr&&pr.catch)pr.catch(function(){speakFallback(text,btn,rate);});
+  }catch(err4){speakFallback(text,btn,rate);}
   return true;
 }
 function preloadFiles(files){
@@ -1213,7 +1250,7 @@ var RIIZE_SONGS=(function(){
   return order;
 })();
 var songSel=RIIZE_SONGS.length?RIIZE_SONGS[0].title:"",lineSel=0,scoreResult=null,recog=null;
-var INTEREST_ANIME=[{"title":"뽀로로 啵乐乐 · TOPIK 1","lines":[{"line":"노는 게 제일 좋아, 친구들 모여라","zh":"玩耍最开心，朋友们快集合（主题歌）"},{"line":"언제나 즐거워, 개구쟁이 뽀로로","zh":"总是很快乐，淘气鬼啵乐乐（主题歌）"},{"line":"눈 덮인 숲 속 마을, 꼬마 펭귄 나가신다","zh":"白雪覆盖的森林村庄，小企鹅出发啦（主题歌）"},{"line":"오늘은 또 무슨 일이 생길까","zh":"今天又会发生什么事呢（主题歌）"},{"line":"뽀로로를 불러 봐요","zh":"来叫一叫啵乐乐吧（主题歌）"},{"line":"우리는 사이 좋은 친구랍니다","zh":"我们是关系很好的朋友（片尾歌）"},{"line":"때로는 다투고 토라져도","zh":"有时也会吵架、闹别扭（片尾歌）"},{"line":"언제나 서로 돕고 언제나 이해하는","zh":"总是互相帮助、互相理解（片尾歌）"},{"line":"루피, 넌 하나도 뚱뚱하지 않아","zh":"露比，你一点都不胖（艾迪）"},{"line":"얘들아, 싸우지 마!","zh":"孩子们，别吵架！（波比）"},{"line":"뽀로로, 미안해. 나도 미안해.","zh":"啵乐乐，对不起。我也对不起。（艾迪和啵乐乐和好）"},{"line":"오늘 날씨 진짜 좋다","zh":"今天天气真好（啵乐乐）"}]},{"title":"생활 장면 · 인사와 소개 打招呼·介绍","lines":[{"line":"안녕하세요, 처음 뵙겠습니다","zh":"你好，初次见面（뵙다是보다的谦语）"},{"line":"저는 중국에서 왔어요","zh":"我来自中国"},{"line":"이름이 뭐예요?","zh":"你叫什么名字？"},{"line":"만나서 반갑습니다","zh":"见到你很高兴"},{"line":"잘 부탁드립니다","zh":"请多关照"},{"line":"오랜만이에요, 잘 지냈어요?","zh":"好久不见，过得好吗？"},{"line":"저는 학생이에요","zh":"我是学生（이에요/예요看前面有无收音）"},{"line":"한국어를 공부하고 있어요","zh":"我正在学韩语"},{"line":"내일 또 봐요","zh":"明天再见"},{"line":"안녕히 가세요","zh":"再见（对离开的人说）"}]},{"title":"생활 장면 · 집과 가족 家·家人","lines":[{"line":"우리 집은 학교에서 가까워요","zh":"我家离学校很近"},{"line":"엄마는 지금 부엌에 계세요","zh":"妈妈现在在厨房（계시다是있다的敬语）"},{"line":"동생이랑 같이 살아요","zh":"我和弟弟/妹妹一起住"},{"line":"방이 크고 밝아요","zh":"房间又大又亮"},{"line":"문을 닫아 주세요","zh":"请关门"},{"line":"집에 몇 시에 와요?","zh":"你几点回家？"},{"line":"아빠는 회사에 가셨어요","zh":"爸爸去公司了"},{"line":"강아지가 너무 귀여워요","zh":"小狗太可爱了"},{"line":"저녁 먹고 같이 산책해요","zh":"吃完晚饭一起散步吧"},{"line":"집 청소를 해야 돼요","zh":"得打扫家里了"}]},{"title":"생활 장면 · 학교 学校","lines":[{"line":"오늘 수업이 몇 시에 시작해요?","zh":"今天的课几点开始？"},{"line":"숙제를 다 했어요?","zh":"作业都做完了吗？"},{"line":"선생님, 질문이 있어요","zh":"老师，我有问题"},{"line":"시험이 어려워서 걱정이에요","zh":"考试很难，我很担心（-아서/어서表原因）"},{"line":"도서관에서 책을 빌렸어요","zh":"我在图书馆借了书（场所에서/目的地에别混）"},{"line":"친구랑 같이 공부해요","zh":"我和朋友一起学习"},{"line":"한국어 발음이 어려워요","zh":"韩语发音很难"},{"line":"쉬는 시간에 뭐 해요?","zh":"休息时间你做什么？"},{"line":"내일 시험이라서 일찍 자야 돼요","zh":"明天有考试，得早点睡"},{"line":"모르는 단어가 많아요","zh":"不懂的单词很多"}]},{"title":"생활 장면 · 음식과 식당 食物·餐厅","lines":[{"line":"배고파요, 밥 먹으러 가요","zh":"我饿了，去吃饭吧（-으러表目的）"},{"line":"메뉴 좀 보여 주세요","zh":"请给我看一下菜单"},{"line":"이거 얼마예요?","zh":"这个多少钱？"},{"line":"맵지 않게 해 주세요","zh":"请做得不辣一点"},{"line":"물 좀 주세요","zh":"请给我水"},{"line":"맛있게 잘 먹었습니다","zh":"吃得很香，谢谢款待（吃完说）"},{"line":"커피 한 잔 주세요","zh":"请给我一杯咖啡（量词잔）"},{"line":"계산해 주세요","zh":"请结账"},{"line":"저는 고기를 안 먹어요","zh":"我不吃肉（안+动词表否定）"},{"line":"밥을 다 먹었어요","zh":"饭都吃完了"}]},{"title":"생활 장면 · 날씨와 계절 天气·季节","lines":[{"line":"오늘 날씨가 정말 좋아요","zh":"今天天气真好"},{"line":"비가 와서 우산을 가져왔어요","zh":"下雨了，所以带了伞"},{"line":"겨울에는 눈이 많이 와요","zh":"冬天经常下雪"},{"line":"너무 더워서 에어컨을 켰어요","zh":"太热了，开了空调"},{"line":"바람이 세게 불어요","zh":"风刮得很厉害"},{"line":"내일은 춥대요","zh":"听说听说天冷（-대요转述）"},{"line":"봄에는 꽃이 예쁘게 펴요","zh":"春天花开得很漂亮"},{"line":"날씨가 맑아서 기분이 좋아요","zh":"天气晴朗，心情很好"},{"line":"감기에 걸리지 않게 조심하세요","zh":"小心别感冒"},{"line":"하늘이 파랗고 구름이 많아요","zh":"天很蓝，云很多"}]},{"title":"생활 장면 · 시간과 요일 时间·星期","lines":[{"line":"지금 몇 시예요?","zh":"现在几点？"},{"line":"아침 일곱 시에 일어나요","zh":"我早上七点起床（固有数词数小时）"},{"line":"오늘은 무슨 요일이에요?","zh":"今天星期几？"},{"line":"주말에 뭐 할 거예요?","zh":"周末打算做什么？（-을 거예요将来）"},{"line":"수업이 세 시에 끝나요","zh":"课三点结束"},{"line":"어제 너무 늦게 잤어요","zh":"昨天睡得太晚了"},{"line":"내일 아침에 일찍 일어나야 돼요","zh":"明天早上得早起"},{"line":"한 시간만 기다려 주세요","zh":"请等一个小时（시간数时长）"},{"line":"매일 운동해요","zh":"我每天运动"},{"line":"벌써 열두 시예요","zh":"已经十二点了"}]},{"title":"생활 장면 · 쇼핑과 돈 购物·钱","lines":[{"line":"이 옷 입어 봐도 돼요?","zh":"这件衣服可以试穿吗？（-아/어 봐도 돼요许可）"},{"line":"좀 깎아 주세요","zh":"请便宜一点"},{"line":"카드로 계산할게요","zh":"我用卡结账（-을게요表承诺）"},{"line":"다른 색깔도 있어요?","zh":"还有别的颜色吗？"},{"line":"너무 비싸서 못 사요","zh":"太贵了，买不起（못表不能）"},{"line":"봉투 필요하세요?","zh":"需要袋子吗？"},{"line":"이거 두 개 주세요","zh":"请给我两个这个"},{"line":"할인하고 있어요","zh":"正在打折"},{"line":"돈을 다 썼어요","zh":"钱都花完了"},{"line":"선물을 사고 싶어요","zh":"我想买礼物（-고 싶어요想）"}]},{"title":"생활 장면 · 교통과 길 交通·问路","lines":[{"line":"지하철역이 어디에 있어요?","zh":"地铁站在哪里？"},{"line":"버스를 타고 학교에 가요","zh":"坐公交去学校（타고连接）"},{"line":"여기서 내려 주세요","zh":"请在这里让我下车"},{"line":"택시를 불러 주세요","zh":"请帮我叫出租车"},{"line":"길이 막혀서 늦었어요","zh":"堵车所以迟到了"},{"line":"걸어서 십 분 걸려요","zh":"走路要十分钟（걸리다花时间）"},{"line":"왼쪽으로 가면 돼요","zh":"往左走就行"},{"line":"공항까지 어떻게 가요?","zh":"去机场怎么走？"},{"line":"표를 두 장 샀어요","zh":"买了两张票（量词장）"},{"line":"다음 역에서 갈아타세요","zh":"在下一站换乘"}]},{"title":"생활 장면 · 몸과 병원 身体·医院","lines":[{"line":"머리가 아파서 약을 먹었어요","zh":"头疼，所以吃了药"},{"line":"열이 나고 기침도 해요","zh":"发烧，还咳嗽"},{"line":"병원에 가 봐야겠어요","zh":"得去医院看看了"},{"line":"어디가 아프세요?","zh":"您哪里不舒服？"},{"line":"물을 많이 마시고 쉬세요","zh":"多喝水，好好休息"},{"line":"배가 아파서 밥을 못 먹어요","zh":"肚子疼，吃不下饭"},{"line":"손을 깨끗이 씻으세요","zh":"把手洗干净"},{"line":"운동하면 몸이 좋아져요","zh":"运动的话身体会变好（-아/어지다变化）"},{"line":"잠을 잘 자야 돼요","zh":"要睡好觉"},{"line":"이제 괜찮아졌어요","zh":"现在好多了"}]},{"title":"생활 장면 · 놀이와 친구 玩耍·朋友","lines":[{"line":"같이 놀러 갈래요?","zh":"要一起去玩吗？（-을래요询问意愿）"},{"line":"사진 찍어 줄게요","zh":"我给你拍照（-아/어 줄게요为对方做）"},{"line":"공원에서 자전거를 타요","zh":"在公园骑自行车"},{"line":"노래를 잘 불러요","zh":"歌唱得很好"},{"line":"영화 보러 갈까요?","zh":"去看电影怎么样？（-을까요提议）"},{"line":"친구 생일이라서 케이크를 샀어요","zh":"因为是朋友生日，买了蛋糕"},{"line":"재미있게 놀았어요","zh":"玩得很开心"},{"line":"다음에 또 만나요","zh":"下次再见"},{"line":"약속을 잊지 마세요","zh":"别忘了约定（-지 마세요禁止）"},{"line":"오늘 정말 즐거웠어요","zh":"今天真的很开心"}]}];var INTEREST_DRAMA=[{"title":"거침없이 하이킥 搞笑一家人 · TOPIK 2","lines":[{"line":"호박고구마! 호! 박! 고! 구! 마!","zh":"南瓜红薯！南！瓜！红！薯！（罗文姬名场面）"},{"line":"오오오오케이!","zh":"OK！（朴海美口头禅）"},{"line":"야 임마!","zh":"喂，你这小子！（李顺才）"},{"line":"이놈의 자식들을 그냥!","zh":"你们这些家伙真是！（李顺才）"},{"line":"윤호야, 야 이윤호!","zh":"允浩啊，喂，李允浩！"},{"line":"삼촌, 굿모닝!","zh":"叔叔，早上好！（徐敏静）"},{"line":"어머, 윤호야, 그럼 안 돼!","zh":"哎呀，允浩，那样不行！（朴海美）"},{"line":"민호야, 잘 있어. 그동안 너무 고마웠어.","zh":"敏浩，保重。这段时间太谢谢你了。（宥美告别）"},{"line":"민호야, 행복해!","zh":"敏浩，要幸福啊！（宥美）"},{"line":"네가 네 갈 길을 선택해서 안 가는 거랑, 가고 싶은데 못 가는 거랑은 달라.","zh":"你自己选择不走的路，和想走却走不了，是不一样的。（崔民勇）"},{"line":"떨림 없는 사랑도 나름 아름답다는 걸 우리 나이쯤 되면 알지.","zh":"到了我们这个年纪就懂了，没有心动的爱情也有它的美。"}]},{"title":"슬기로운 의사생활 机智医生生活 · TOPIK 3-4","lines":[{"line":"오늘 잘 부탁드립니다. 오늘도 소중한 생명 꼭 살립시다.","zh":"今天拜托大家了。今天也要把宝贵的生命救回来。（李翼俊）"},{"line":"환자한테 사과하고 와. 그 전엔 이 수술 못 들어와.","zh":"先去向患者道歉。在那之前不许进这台手术。（蔡颂和）"},{"line":"의사는 똑똑해야 돼. 환자한테 친절하다고 해서 환자가 살진 않아.","zh":"医生必须聪明。对患者亲切，患者也不会因此活下来。"},{"line":"잘 할 수 있고, 잘 할 거야. 시간이 더 필요해.","zh":"你能做好，也一定会做好。只是需要更多时间。（李翼俊）"},{"line":"머리랑 가슴이랑 따로 놀 땐 여기가 맞아, 여기가 시키는 대로 해.","zh":"当头脑和心不一致时，这里是对的，照它说的做。（李翼俊）"},{"line":"우리 딱 10분만 있다 시작해요. 아이가 매년 어린이날마다 돌아가신 아빠 때문에 울면서 보낼 수는 없잖아요.","zh":"我们就等10分钟再开始吧。不能让孩子每年儿童节都因为去世的爸爸哭着度过。"},{"line":"이 일이 힘들긴 한데 금방 익숙해져. 근데 익숙해질 게 따로 있지, 우리 일은 그러면 안 되는 거잖아.","zh":"这份工作是辛苦，但很快就会习惯。可有些事不该习惯，我们这行就不该习惯。"},{"line":"어렸을 땐 해 뜨는 거 보는 게 좋았는데, 이젠 이상하게 해 지는 이 시간이 너무 좋아.","zh":"小时候喜欢看日出，现在却莫名地喜欢日落的这个时间。（蔡颂和）"},{"line":"퇴근 시간이잖아. 집에 갈 수 있으니까, 그래서 좋은 거야.","zh":"因为是下班时间啊。能回家了，所以才喜欢。（李翼俊）"}]},{"title":"응답하라 1988 请回答1988 · TOPIK 3-4","lines":[{"line":"아빠도 태어날 때부터 아빠가 아니잖아. 아빠도 아빠가 처음인데.","zh":"爸爸也不是一出生就是爸爸的。爸爸也是第一次当爸爸。（成东日）"},{"line":"어른은 그저 견디고 있을 뿐이다. 어른도 아프다.","zh":"大人只是在忍耐而已。大人也会痛。（旁白）"},{"line":"골목은 그저, 시간만으로 친구를 만든다.","zh":"胡同里，光靠时间就能交到朋友。（旁白）"},{"line":"착각은 짧고 오해는 길다. 그리하여 착각은 자유지만 오해는 금물이다.","zh":"错觉短暂，误会漫长。所以错觉是自由，误会是禁忌。（旁白）"},{"line":"신이 모든 곳에 있을 수 없어 엄마를 만들었다고 한다.","zh":"据说神因为无法无处不在，所以创造了妈妈。（旁白）"},{"line":"엄마는 힘이 세다.","zh":"妈妈很强大。（旁白）"},{"line":"나 누나 좋아해요. 누나 좋아한다구요.","zh":"我喜欢姐姐。我说我喜欢姐姐。（善宇）"},{"line":"내 신경은 온통 너였어.","zh":"我的心思全都在你身上。（正焕告白）"},{"line":"왜 맨날 내 말은 안 듣는데?","zh":"为什么总是听不进我的话？（德善）"},{"line":"결국 가족이다.","zh":"归根结底，是家人。（旁白）"}]},{"title":"미생 未生 · TOPIK 5","lines":[{"line":"길이란 걷는 것이 아니라 걸으면서 나아가기 위한 것이다.","zh":"路不是用来走的，而是边走边前进的。（张克莱旁白）"},{"line":"나아가지 못하는 길은 길이 아니다.","zh":"无法前进的路，不是路。"},{"line":"길은 모두에게 열려 있지만 모두가 그 길을 가질 수 있는 것은 아니다.","zh":"路对所有人敞开，但不是所有人都能走上那条路。"},{"line":"언제나 그렇듯 세상은 나보다 빠르다.","zh":"一如既往，世界比我快。"},{"line":"우린 아직 다 미생이야.","zh":"我们都还是未生。（吴科长）"},{"line":"버틴다는 건, 어떻게든 완생으로 나아간다는 거니까.","zh":"坚持下去，就是无论如何向完生迈进。"},{"line":"회사가 전쟁터라고? 밀어낼 때까지 그만두지 마라, 밖은 지옥이다.","zh":"说公司是战场？在被推出去之前不要辞职，外面是地狱。（吴科长）"},{"line":"버티는 게 이기는 것이다.","zh":"坚持住，就是胜利。"},{"line":"기회에도 자격이 있는 거다.","zh":"机会也是需要资格的。"},{"line":"장그래 씨와 나의 시간이 같다고 생각하지 않습니다. 그래도 내일 봅시다.","zh":"我不认为张克莱先生和我的时间是一样的。但明天见。（张白基）"},{"line":"선택의 순간들을 모아 두면 그게 삶이고 인생이 되는 거예요.","zh":"把选择的瞬间收集起来，那就是生活，就是人生。"},{"line":"잊지 말자, 나는 어머니의 자부심이다.","zh":"不要忘记，我是母亲的骄傲。（张克莱）"}]},{"title":"비밀의 숲 秘密森林 · TOPIK 6","lines":[{"line":"침묵을 원하는 자, 모두가 공범이다.","zh":"想要沉默的人，都是共犯。（第二季开篇）"},{"line":"대한민국이 무너지고 있다.","zh":"大韩民国正在崩塌。（李昌俊遗书）"},{"line":"더 이상 침묵해선 안 된다.","zh":"不能再沉默下去了。（李昌俊遗书）"},{"line":"누군가 날 대신해서 오물을 치워 줄 것이라 기다려선 안 된다.","zh":"不能等着别人替我清理污秽。（李昌俊遗书）"},{"line":"기다리고 침묵하면 온 사방이 발 하나 디딜 수 없는 지경이 될 것이다.","zh":"等待和沉默，会让四周变成无处落脚的境地。（李昌俊遗书）"},{"line":"장막을 치워 비밀을 드러내야 한다.","zh":"要掀开帷幕，揭露秘密。（李昌俊遗书）"},{"line":"나의 이것이 시작이길 바란다.","zh":"希望我的这一步，是开始。（李昌俊遗书）"},{"line":"되니까 하는 거라고. 눈 감아 주고 침묵하니까 부정을 저지르는 거라고.","zh":"正因为行得通才去做。正因为睁一只眼闭一只眼、保持沉默，才会滋生腐败。（黄始木）"},{"line":"누구 하나만 제대로 부릅뜨고 짖어 대면 바꿀 수 있는 거라고.","zh":"只要有一个人睁大眼睛大声疾呼，就能改变。（黄始木）"},{"line":"법 집행관에게 가장 강력한 무기는 헌법이다.","zh":"对执法者来说，最强大的武器是宪法。（黄始木记者会）"},{"line":"우리 검찰, 더 이상 부정한 권력에 휘둘리지 않고 다시 한번 싸우겠습니다.","zh":"我们检察机关，不再被不正当的权力左右，将再次战斗。（黄始木）"},{"line":"넌 아직 기회가 있어, 동재야. 너는 이 길로 오지 마.","zh":"你还有机会，东载。不要走这条路。（李昌俊）"}]},{"title":"생활 장면 · 직장과 회의 职场·会议","lines":[{"line":"회의 자료 다 준비됐어요?","zh":"会议资料都准备好了吗？"},{"line":"오늘 안에 끝내야 돼요","zh":"今天之内必须做完"},{"line":"팀장님, 이거 확인 좀 부탁드립니다","zh":"组长，麻烦确认一下这个"},{"line":"야근이 많아서 너무 피곤해요","zh":"加班太多，太累了"},{"line":"먼저 퇴근하겠습니다, 수고하세요","zh":"我先下班了，辛苦了"},{"line":"이메일로 보내 드릴게요","zh":"我用邮件发给您（드리다谦语）"},{"line":"일정이 겹쳐서 참석이 어려워요","zh":"日程冲突，很难参加"},{"line":"보고서 수정해서 다시 올릴게요","zh":"报告修改后重新提交"},{"line":"점심 같이 먹을래요?","zh":"一起吃午饭吗？"},{"line":"실수해서 죄송합니다, 바로 고치겠습니다","zh":"出错了很抱歉，马上改"}]},{"title":"생활 장면 · 연애와 감정 恋爱·感情","lines":[{"line":"보고 싶었어, 진짜로","zh":"我想你了，真的（半语）"},{"line":"왜 연락이 없어서 걱정했잖아","zh":"你没联系，我担心了嘛（-잖아提醒对方）"},{"line":"우리 이제 그만 만나자","zh":"我们分手吧"},{"line":"네가 좋아서 그래","zh":"因为喜欢你才这样"},{"line":"삐졌어? 미안해, 내가 잘못했어","zh":"生气啦？对不起，是我错了"},{"line":"주말에 데이트할까?","zh":"周末约会怎么样？"},{"line":"그 사람한테 관심 없어","zh":"我对那个人没兴趣"},{"line":"설레서 잠이 안 와","zh":"心动得睡不着"},{"line":"솔직히 말해 줘","zh":"跟我说实话"},{"line":"너랑 있으면 편해","zh":"和你在一起很舒服"}]},{"title":"생활 장면 · 가족과 집안 家人·家务","lines":[{"line":"엄마, 밥 다 됐어?","zh":"妈，饭好了吗？"},{"line":"설거지는 내가 할게","zh":"碗我来洗（-을게我来做）"},{"line":"방 좀 치워라, 너무 지저분해","zh":"收拾一下房间，太乱了"},{"line":"아빠 생신 선물 뭐 할까?","zh":"爸爸生日礼物送什么好？（생신敬语）"},{"line":"동생이랑 또 싸웠어?","zh":"又和弟弟/妹妹吵架了？"},{"line":"집에 오는 길에 우유 좀 사 와","zh":"回家路上买点牛奶回来"},{"line":"할머니 댁에 다녀왔어요","zh":"去奶奶家回来了（댁敬语）"},{"line":"빨래가 다 말랐어요","zh":"衣服都干了"},{"line":"오늘은 외식하자, 요리하기 귀찮아","zh":"今天出去吃吧，懒得做饭"},{"line":"가족끼리 여행 가고 싶어요","zh":"想和家人一起去旅行"}]},{"title":"생활 장면 · 친구와 술자리 朋友·聚餐","lines":[{"line":"오랜만에 한잔하자","zh":"好久不见，喝一杯吧"},{"line":"오늘은 내가 살게","zh":"今天我请客"},{"line":"취했어? 집에 어떻게 가려고","zh":"喝醉了？你打算怎么回家"},{"line":"안주 뭐 시킬까?","zh":"点什么下酒菜？"},{"line":"다음에는 네가 사","zh":"下次你请"},{"line":"분위기 왜 이렇게 조용해?","zh":"气氛怎么这么安静？"},{"line":"건배! 위하여!","zh":"干杯！为了（我们）！"},{"line":"술은 조금만 마셔","zh":"酒少喝一点"},{"line":"2차 갈 사람?","zh":"去第二场的人？"},{"line":"택시 잡아 줄게, 조심히 가","zh":"我给你叫车，小心点回去"}]},{"title":"생활 장면 · 병원과 건강 医院·健康","lines":[{"line":"어제부터 목이 너무 아파요","zh":"从昨天开始嗓子很疼"},{"line":"약을 먹어도 안 나아요","zh":"吃了药也不好（-아/어도即使）"},{"line":"검사 결과는 내일 나와요","zh":"检查结果明天出来"},{"line":"무리하지 말고 푹 쉬세요","zh":"别勉强，好好休息"},{"line":"스트레스가 많아서 잠을 못 자요","zh":"压力大，睡不着"},{"line":"운동을 시작했더니 몸이 가벼워졌어요","zh":"开始运动后身体变轻了（-았/었더니）"},{"line":"담배 끊어야 되는데 쉽지 않아요","zh":"得戒烟，但不容易"},{"line":"정기 검진 받으셨어요?","zh":"做定期体检了吗？"},{"line":"소화가 안 돼서 속이 불편해요","zh":"消化不好，胃不舒服"},{"line":"건강이 제일 중요해요","zh":"健康最重要"}]},{"title":"생활 장면 · 돈과 쇼핑 钱·购物","lines":[{"line":"월급날이 언제예요?","zh":"发工资是哪天？"},{"line":"이번 달 카드값이 너무 많이 나왔어요","zh":"这个月卡账太多了"},{"line":"적금을 들고 있어요","zh":"我在存定期存款"},{"line":"세일할 때 사면 싸요","zh":"打折时买便宜"},{"line":"환불해 주세요, 사이즈가 안 맞아요","zh":"请退款，尺码不合"},{"line":"현금이 없어서 카드로 할게요","zh":"没现金，用卡吧"},{"line":"돈 빌려줄 수 있어? 다음 달에 갚을게","zh":"能借我点钱吗？下个月还你"},{"line":"너무 비싸니까 다른 데도 봐요","zh":"太贵了，再看看别家"},{"line":"배달비가 따로 있어요?","zh":"配送费另算吗？"},{"line":"쿠폰 쓰면 할인돼요","zh":"用优惠券能打折"}]},{"title":"생활 장면 · 전화와 메시지 电话·消息","lines":[{"line":"여보세요, 지금 통화 가능하세요?","zh":"喂，现在方便通话吗？"},{"line":"문자 보냈는데 답장이 없어요","zh":"发了短信，没回复"},{"line":"잠깐만요, 메모할게요","zh":"稍等，我记一下"},{"line":"번호 잘못 거셨어요","zh":"您打错号码了"},{"line":"다시 전화해 주시겠어요?","zh":"能再打给我吗？（-아/어 주시겠어요请求）"},{"line":"소리가 잘 안 들려요","zh":"声音听不太清"},{"line":"회의 중이라서 나중에 연락할게요","zh":"在开会，稍后联系"},{"line":"사진 보내 줄래?","zh":"能把照片发给我吗？"},{"line":"읽씹하지 마","zh":"别已读不回（流行语）"},{"line":"전화 끊지 말고 기다려 봐","zh":"别挂电话，等一下"}]},{"title":"생활 장면 · 여행과 교통 旅行·交通","lines":[{"line":"숙소는 미리 예약했어요","zh":"住宿提前订好了"},{"line":"짐이 많아서 택시 타자","zh":"行李多，坐出租车吧"},{"line":"이 근처에 맛집 있어요?","zh":"这附近有好吃的店吗？"},{"line":"사진 좀 찍어 주시겠어요?","zh":"能帮我们拍张照吗？"},{"line":"비행기가 연착됐대요","zh":"听说飞机延误了"},{"line":"여권을 잃어버려서 큰일 났어요","zh":"护照丢了，出大事了"},{"line":"지도 앱으로 길 찾아봐","zh":"用地图软件找找路"},{"line":"다음 휴가에는 제주도 가고 싶어요","zh":"下次假期想去济州岛"},{"line":"운전 조심하세요, 길이 미끄러워요","zh":"开车小心，路很滑"},{"line":"도착하면 연락해","zh":"到了联系我"}]},{"title":"생활 장면 · 사과와 갈등 道歉·冲突","lines":[{"line":"내가 너무 심하게 말했어, 미안해","zh":"我话说得太重了，对不起"},{"line":"그건 내 잘못이 아니야","zh":"那不是我的错"},{"line":"오해예요, 그런 뜻이 아니었어요","zh":"是误会，我不是那个意思"},{"line":"화 풀어, 응?","zh":"消消气，嗯？"},{"line":"왜 자꾸 변명만 해?","zh":"为什么总是找借口？"},{"line":"서로 양보하자","zh":"互相让一步吧"},{"line":"그 말은 좀 서운하네","zh":"这话有点让我难过"},{"line":"다시는 안 그럴게, 약속해","zh":"再也不会了，我保证"},{"line":"진정하고 얘기하자","zh":"冷静下来谈谈吧"},{"line":"네 입장도 이해해","zh":"你的立场我也理解"}]},{"title":"생활 장면 · 위로와 응원 安慰·鼓励","lines":[{"line":"괜찮아, 다 잘될 거야","zh":"没事，一切都会好的"},{"line":"힘들면 말해, 내가 들어줄게","zh":"累了就说，我听你讲"},{"line":"넌 할 수 있어, 믿어","zh":"你能做到，相信你"},{"line":"너무 자책하지 마","zh":"别太自责"},{"line":"오늘 하루도 수고했어","zh":"今天也辛苦了"},{"line":"실패해도 괜찮아, 다시 하면 돼","zh":"失败也没关系，再来就行"},{"line":"밥은 먹고 다녀? 걱정돼서 그래","zh":"有好好吃饭吗？我是担心你"},{"line":"울고 싶으면 울어, 참지 마","zh":"想哭就哭，别忍着"},{"line":"네 편은 나야","zh":"我站在你这边"},{"line":"조금만 더 버티자, 거의 다 왔어","zh":"再坚持一下，快到了"}]}];var interestTab="riize";
+var INTEREST_ANIME=[{"title":"뽀로로 啵乐乐 · TOPIK 1","lines":[{"line":"노는 게 제일 좋아, 친구들 모여라","zh":"玩耍最开心，朋友们快集合（主题歌）"},{"line":"언제나 즐거워, 개구쟁이 뽀로로","zh":"总是很快乐，淘气鬼啵乐乐（主题歌）"},{"line":"눈 덮인 숲 속 마을, 꼬마 펭귄 나가신다","zh":"白雪覆盖的森林村庄，小企鹅出发啦（主题歌）"},{"line":"오늘은 또 무슨 일이 생길까","zh":"今天又会发生什么事呢（主题歌）"},{"line":"뽀로로를 불러 봐요","zh":"来叫一叫啵乐乐吧（主题歌）"},{"line":"우리는 사이 좋은 친구랍니다","zh":"我们是关系很好的朋友（片尾歌）"},{"line":"때로는 다투고 토라져도","zh":"有时也会吵架、闹别扭（片尾歌）"},{"line":"언제나 서로 돕고 언제나 이해하는","zh":"总是互相帮助、互相理解（片尾歌）"},{"line":"루피, 넌 하나도 뚱뚱하지 않아","zh":"露比，你一点都不胖（艾迪）"},{"line":"얘들아, 싸우지 마!","zh":"孩子们，别吵架！（波比）"},{"line":"뽀로로, 미안해. 나도 미안해.","zh":"啵乐乐，对不起。我也对不起。（艾迪和啵乐乐和好）"},{"line":"오늘 날씨 진짜 좋다","zh":"今天天气真好（啵乐乐）"}]},{"title":"생활 장면 · 인사와 소개 打招呼·介绍","lines":[{"line":"안녕하세요, 처음 뵙겠습니다","zh":"你好，初次见面（뵙다是보다的谦语）"},{"line":"저는 중국에서 왔어요","zh":"我来自中国"},{"line":"이름이 뭐예요?","zh":"你叫什么名字？"},{"line":"만나서 반갑습니다","zh":"见到你很高兴"},{"line":"잘 부탁드립니다","zh":"请多关照"},{"line":"오랜만이에요, 잘 지냈어요?","zh":"好久不见，过得好吗？"},{"line":"저는 학생이에요","zh":"我是学生（이에요/예요看前面有无收音）"},{"line":"한국어를 공부하고 있어요","zh":"我正在学韩语"},{"line":"내일 또 봐요","zh":"明天再见"},{"line":"안녕히 가세요","zh":"再见（对离开的人说）"}]},{"title":"생활 장면 · 집과 가족 家·家人","lines":[{"line":"우리 집은 학교에서 가까워요","zh":"我家离学校很近"},{"line":"엄마는 지금 부엌에 계세요","zh":"妈妈现在在厨房（계시다是있다的敬语）"},{"line":"동생이랑 같이 살아요","zh":"我和弟弟/妹妹一起住"},{"line":"방이 크고 밝아요","zh":"房间又大又亮"},{"line":"문을 닫아 주세요","zh":"请关门"},{"line":"집에 몇 시에 와요?","zh":"你几点回家？"},{"line":"아빠는 회사에 가셨어요","zh":"爸爸去公司了"},{"line":"강아지가 너무 귀여워요","zh":"小狗太可爱了"},{"line":"저녁 먹고 같이 산책해요","zh":"吃完晚饭一起散步吧"},{"line":"집 청소를 해야 돼요","zh":"得打扫家里了"}]},{"title":"생활 장면 · 학교 学校","lines":[{"line":"오늘 수업이 몇 시에 시작해요?","zh":"今天的课几点开始？"},{"line":"숙제를 다 했어요?","zh":"作业都做完了吗？"},{"line":"선생님, 질문이 있어요","zh":"老师，我有问题"},{"line":"시험이 어려워서 걱정이에요","zh":"考试很难，我很担心（-아서/어서表原因）"},{"line":"도서관에서 책을 빌렸어요","zh":"我在图书馆借了书（场所에서/目的地에别混）"},{"line":"친구랑 같이 공부해요","zh":"我和朋友一起学习"},{"line":"한국어 발음이 어려워요","zh":"韩语发音很难"},{"line":"쉬는 시간에 뭐 해요?","zh":"休息时间你做什么？"},{"line":"내일 시험이라서 일찍 자야 돼요","zh":"明天有考试，得早点睡"},{"line":"모르는 단어가 많아요","zh":"不懂的单词很多"}]},{"title":"생활 장면 · 음식과 식당 食物·餐厅","lines":[{"line":"배고파요, 밥 먹으러 가요","zh":"我饿了，去吃饭吧（-으러表目的）"},{"line":"메뉴 좀 보여 주세요","zh":"请给我看一下菜单"},{"line":"이거 얼마예요?","zh":"这个多少钱？"},{"line":"맵지 않게 해 주세요","zh":"请做得不辣一点"},{"line":"물 좀 주세요","zh":"请给我水"},{"line":"맛있게 잘 먹었습니다","zh":"吃得很香，谢谢款待（吃完说）"},{"line":"커피 한 잔 주세요","zh":"请给我一杯咖啡（量词잔）"},{"line":"계산해 주세요","zh":"请结账"},{"line":"저는 고기를 안 먹어요","zh":"我不吃肉（안+动词表否定）"},{"line":"밥을 다 먹었어요","zh":"饭都吃完了"}]},{"title":"생활 장면 · 날씨와 계절 天气·季节","lines":[{"line":"오늘 날씨가 정말 좋아요","zh":"今天天气真好"},{"line":"비가 와서 우산을 가져왔어요","zh":"下雨了，所以带了伞"},{"line":"겨울에는 눈이 많이 와요","zh":"冬天经常下雪"},{"line":"너무 더워서 에어컨을 켰어요","zh":"太热了，开了空调"},{"line":"바람이 세게 불어요","zh":"风刮得很厉害"},{"line":"내일은 춥대요","zh":"听说听说天冷（-대요转述）"},{"line":"봄에는 꽃이 예쁘게 펴요","zh":"春天花开得很漂亮"},{"line":"날씨가 맑아서 기분이 좋아요","zh":"天气晴朗，心情很好"},{"line":"감기에 걸리지 않게 조심하세요","zh":"小心别感冒"},{"line":"하늘이 파랗고 구름이 많아요","zh":"天很蓝，云很多"}]},{"title":"생활 장면 · 시간과 요일 时间·星期","lines":[{"line":"지금 몇 시예요?","zh":"现在几点？"},{"line":"아침 일곱 시에 일어나요","zh":"我早上七点起床（固有数词数小时）"},{"line":"오늘은 무슨 요일이에요?","zh":"今天星期几？"},{"line":"주말에 뭐 할 거예요?","zh":"周末打算做什么？（-을 거예요将来）"},{"line":"수업이 세 시에 끝나요","zh":"课三点结束"},{"line":"어제 너무 늦게 잤어요","zh":"昨天睡得太晚了"},{"line":"내일 아침에 일찍 일어나야 돼요","zh":"明天早上得早起"},{"line":"한 시간만 기다려 주세요","zh":"请等一个小时（시간数时长）"},{"line":"매일 운동해요","zh":"我每天运动"},{"line":"벌써 열두 시예요","zh":"已经十二点了"}]},{"title":"생활 장면 · 쇼핑과 돈 购物·钱","lines":[{"line":"이 옷 입어 봐도 돼요?","zh":"这件衣服可以试穿吗？（-아/어 봐도 돼요许可）"},{"line":"좀 깎아 주세요","zh":"请便宜一点"},{"line":"카드로 계산할게요","zh":"我用卡结账（-을게요表承诺）"},{"line":"다른 색깔도 있어요?","zh":"还有别的颜色吗？"},{"line":"너무 비싸서 못 사요","zh":"太贵了，买不起（못表不能）"},{"line":"봉투 필요하세요?","zh":"需要袋子吗？"},{"line":"이거 두 개 주세요","zh":"请给我两个这个"},{"line":"할인하고 있어요","zh":"正在打折"},{"line":"돈을 다 썼어요","zh":"钱都花完了"},{"line":"선물을 사고 싶어요","zh":"我想买礼物（-고 싶어요想）"}]},{"title":"생활 장면 · 교통과 길 交通·问路","lines":[{"line":"지하철역이 어디에 있어요?","zh":"地铁站在哪里？"},{"line":"버스를 타고 학교에 가요","zh":"坐公交去学校（타고连接）"},{"line":"여기서 내려 주세요","zh":"请在这里让我下车"},{"line":"택시를 불러 주세요","zh":"请帮我叫出租车"},{"line":"길이 막혀서 늦었어요","zh":"堵车所以迟到了"},{"line":"걸어서 십 분 걸려요","zh":"走路要十分钟（걸리다花时间）"},{"line":"왼쪽으로 가면 돼요","zh":"往左走就行"},{"line":"공항까지 어떻게 가요?","zh":"去机场怎么走？"},{"line":"표를 두 장 샀어요","zh":"买了两张票（量词장）"},{"line":"다음 역에서 갈아타세요","zh":"在下一站换乘"}]},{"title":"생활 장면 · 몸과 병원 身体·医院","lines":[{"line":"머리가 아파서 약을 먹었어요","zh":"头疼，所以吃了药"},{"line":"열이 나고 기침도 해요","zh":"发烧，还咳嗽"},{"line":"병원에 가 봐야겠어요","zh":"得去医院看看了"},{"line":"어디가 아프세요?","zh":"您哪里不舒服？"},{"line":"물을 많이 마시고 쉬세요","zh":"多喝水，好好休息"},{"line":"배가 아파서 밥을 못 먹어요","zh":"肚子疼，吃不下饭"},{"line":"손을 깨끗이 씻으세요","zh":"把手洗干净"},{"line":"운동하면 몸이 좋아져요","zh":"运动的话身体会变好（-아/어지다变化）"},{"line":"잠을 잘 자야 돼요","zh":"要睡好觉"},{"line":"이제 괜찮아졌어요","zh":"现在好多了"}]},{"title":"생활 장면 · 놀이와 친구 玩耍·朋友","lines":[{"line":"같이 놀러 갈래요?","zh":"要一起去玩吗？（-을래요询问意愿）"},{"line":"사진 찍어 줄게요","zh":"我给你拍照（-아/어 줄게요为对方做）"},{"line":"공원에서 자전거를 타요","zh":"在公园骑自行车"},{"line":"노래를 잘 불러요","zh":"歌唱得很好"},{"line":"영화 보러 갈까요?","zh":"去看电影怎么样？（-을까요提议）"},{"line":"친구 생일이라서 케이크를 샀어요","zh":"因为是朋友生日，买了蛋糕"},{"line":"재미있게 놀았어요","zh":"玩得很开心"},{"line":"다음에 또 만나요","zh":"下次再见"},{"line":"약속을 잊지 마세요","zh":"别忘了约定（-지 마세요禁止）"},{"line":"오늘 정말 즐거웠어요","zh":"今天真的很开心"}]}];var INTEREST_DRAMA=[{"title":"거침없이 하이킥 搞笑一家人 · TOPIK 2","lines":[{"line":"호박고구마! 호! 박! 고! 구! 마!","zh":"南瓜红薯！南！瓜！红！薯！（罗文姬名场面）"},{"line":"오오오오케이!","zh":"OK！（朴海美口头禅）"},{"line":"야 임마!","zh":"喂，你这小子！（李顺才）"},{"line":"이놈의 자식들을 그냥!","zh":"你们这些家伙真是！（李顺才）"},{"line":"윤호야, 야 이윤호!","zh":"允浩啊，喂，李允浩！"},{"line":"삼촌, 굿모닝!","zh":"叔叔，早上好！（徐敏静）"},{"line":"어머, 윤호야, 그럼 안 돼!","zh":"哎呀，允浩，那样不行！（朴海美）"},{"line":"민호야, 잘 있어. 그동안 너무 고마웠어.","zh":"敏浩，保重。这段时间太谢谢你了。（宥美告别）"},{"line":"민호야, 행복해!","zh":"敏浩，要幸福啊！（宥美）"},{"line":"네가 네 갈 길을 선택해서 안 가는 거랑, 가고 싶은데 못 가는 거랑은 달라.","zh":"你自己选择不走的路，和想走却走不了，是不一样的。（崔民勇）"},{"line":"떨림 없는 사랑도 나름 아름답다는 걸 우리 나이쯤 되면 알지.","zh":"到了我们这个年纪就懂了，没有心动的爱情也有它的美。"}]},{"title":"슬기로운 의사생활 机智医生生活 · TOPIK 3-4","lines":[{"line":"오늘 잘 부탁드립니다. 오늘도 소중한 생명 꼭 살립시다.","zh":"今天拜托大家了。今天也要把宝贵的生命救回来。（李翼俊）"},{"line":"환자한테 사과하고 와. 그 전엔 이 수술 못 들어와.","zh":"先去向患者道歉。在那之前不许进这台手术。（蔡颂和）"},{"line":"의사는 똑똑해야 돼. 환자한테 친절하다고 해서 환자가 살진 않아.","zh":"医生必须聪明。对患者亲切，患者也不会因此活下来。"},{"line":"잘 할 수 있고, 잘 할 거야. 시간이 더 필요해.","zh":"你能做好，也一定会做好。只是需要更多时间。（李翼俊）"},{"line":"머리랑 가슴이랑 따로 놀 땐 여기가 맞아, 여기가 시키는 대로 해.","zh":"当头脑和心不一致时，这里是对的，照它说的做。（李翼俊）"},{"line":"우리 딱 10분만 있다 시작해요. 아이가 매년 어린이날마다 돌아가신 아빠 때문에 울면서 보낼 수는 없잖아요.","zh":"我们就等10分钟再开始吧。不能让孩子每年儿童节都因为去世的爸爸哭着度过。"},{"line":"이 일이 힘들긴 한데 금방 익숙해져. 근데 익숙해질 게 따로 있지, 우리 일은 그러면 안 되는 거잖아.","zh":"这份工作是辛苦，但很快就会习惯。可有些事不该习惯，我们这行就不该习惯。"},{"line":"어렸을 땐 해 뜨는 거 보는 게 좋았는데, 이젠 이상하게 해 지는 이 시간이 너무 좋아.","zh":"小时候喜欢看日出，现在却莫名地喜欢日落的这个时间。（蔡颂和）"},{"line":"퇴근 시간이잖아. 집에 갈 수 있으니까, 그래서 좋은 거야.","zh":"因为是下班时间啊。能回家了，所以才喜欢。（李翼俊）"}]},{"title":"응답하라 1988 请回答1988 · TOPIK 3-4","lines":[{"line":"아빠도 태어날 때부터 아빠가 아니잖아. 아빠도 아빠가 처음인데.","zh":"爸爸也不是一出生就是爸爸的。爸爸也是第一次当爸爸。（成东日）"},{"line":"어른은 그저 견디고 있을 뿐이다. 어른도 아프다.","zh":"大人只是在忍耐而已。大人也会痛。（旁白）"},{"line":"골목은 그저, 시간만으로 친구를 만든다.","zh":"胡同里，光靠时间就能交到朋友。（旁白）"},{"line":"착각은 짧고 오해는 길다. 그리하여 착각은 자유지만 오해는 금물이다.","zh":"错觉短暂，误会漫长。所以错觉是自由，误会是禁忌。（旁白）"},{"line":"신이 모든 곳에 있을 수 없어 엄마를 만들었다고 한다.","zh":"据说神因为无法无处不在，所以创造了妈妈。（旁白）"},{"line":"엄마는 힘이 세다.","zh":"妈妈很强大。（旁白）"},{"line":"나 누나 좋아해요. 누나 좋아한다구요.","zh":"我喜欢姐姐。我说我喜欢姐姐。（善宇）"},{"line":"내 신경은 온통 너였어.","zh":"我的心思全都在你身上。（正焕告白）"},{"line":"왜 맨날 내 말은 안 듣는데?","zh":"为什么总是听不进我的话？（德善）"},{"line":"결국 가족이다.","zh":"归根结底，是家人。（旁白）"}]},{"title":"미생 未生 · TOPIK 5","lines":[{"line":"길이란 걷는 것이 아니라 걸으면서 나아가기 위한 것이다.","zh":"路不是用来走的，而是边走边前进的。（张克莱旁白）"},{"line":"나아가지 못하는 길은 길이 아니다.","zh":"无法前进的路，不是路。"},{"line":"길은 모두에게 열려 있지만 모두가 그 길을 가질 수 있는 것은 아니다.","zh":"路对所有人敞开，但不是所有人都能走上那条路。"},{"line":"언제나 그렇듯 세상은 나보다 빠르다.","zh":"一如既往，世界比我快。"},{"line":"우린 아직 다 미생이야.","zh":"我们都还是未生。（吴科长）"},{"line":"버틴다는 건, 어떻게든 완생으로 나아간다는 거니까.","zh":"坚持下去，就是无论如何向完生迈进。"},{"line":"회사가 전쟁터라고? 밀어낼 때까지 그만두지 마라, 밖은 지옥이다.","zh":"说公司是战场？在被推出去之前不要辞职，外面是地狱。（吴科长）"},{"line":"버티는 게 이기는 것이다.","zh":"坚持住，就是胜利。"},{"line":"기회에도 자격이 있는 거다.","zh":"机会也是需要资格的。"},{"line":"장그래 씨와 나의 시간이 같다고 생각하지 않습니다. 그래도 내일 봅시다.","zh":"我不认为张克莱先生和我的时间是一样的。但明天见。（张白基）"},{"line":"선택의 순간들을 모아 두면 그게 삶이고 인생이 되는 거예요.","zh":"把选择的瞬间收集起来，那就是生活，就是人生。"},{"line":"잊지 말자, 나는 어머니의 자부심이다.","zh":"不要忘记，我是母亲的骄傲。（张克莱）"}]},{"title":"비밀의 숲 秘密森林 · TOPIK 6","lines":[{"line":"침묵을 원하는 자, 모두가 공범이다.","zh":"想要沉默的人，都是共犯。（第二季开篇）"},{"line":"대한민국이 무너지고 있다.","zh":"大韩民国正在崩塌。（李昌俊遗书）"},{"line":"더 이상 침묵해선 안 된다.","zh":"不能再沉默下去了。（李昌俊遗书）"},{"line":"누군가 날 대신해서 오물을 치워 줄 것이라 기다려선 안 된다.","zh":"不能等着别人替我清理污秽。（李昌俊遗书）"},{"line":"기다리고 침묵하면 온 사방이 발 하나 디딜 수 없는 지경이 될 것이다.","zh":"等待和沉默，会让四周变成无处落脚的境地。（李昌俊遗书）"},{"line":"장막을 치워 비밀을 드러내야 한다.","zh":"要掀开帷幕，揭露秘密。（李昌俊遗书）"},{"line":"나의 이것이 시작이길 바란다.","zh":"希望我的这一步，是开始。（李昌俊遗书）"},{"line":"되니까 하는 거라고. 눈 감아 주고 침묵하니까 부정을 저지르는 거라고.","zh":"正因为行得通才去做。正因为睁一只眼闭一只眼、保持沉默，才会滋生腐败。（黄始木）"},{"line":"누구 하나만 제대로 부릅뜨고 짖어 대면 바꿀 수 있는 거라고.","zh":"只要有一个人睁大眼睛大声疾呼，就能改变。（黄始木）"},{"line":"법 집행관에게 가장 강력한 무기는 헌법이다.","zh":"对执法者来说，最强大的武器是宪法。（黄始木记者会）"},{"line":"우리 검찰, 더 이상 부정한 권력에 휘둘리지 않고 다시 한번 싸우겠습니다.","zh":"我们检察机关，不再被不正当的权力左右，将再次战斗。（黄始木）"},{"line":"넌 아직 기회가 있어, 동재야. 너는 이 길로 오지 마.","zh":"你还有机会，东载。不要走这条路。（李昌俊）"}]},{"title":"생활 장면 · 직장과 회의 职场·会议","lines":[{"line":"회의 자료 다 준비됐어요?","zh":"会议资料都准备好了吗？"},{"line":"오늘 안에 끝내야 돼요","zh":"今天之内必须做完"},{"line":"팀장님, 이거 확인 좀 부탁드립니다","zh":"组长，麻烦确认一下这个"},{"line":"야근이 많아서 너무 피곤해요","zh":"加班太多，太累了"},{"line":"먼저 퇴근하겠습니다, 수고하세요","zh":"我先下班了，辛苦了"},{"line":"이메일로 보내 드릴게요","zh":"我用邮件发给您（드리다谦语）"},{"line":"일정이 겹쳐서 참석이 어려워요","zh":"日程冲突，很难参加"},{"line":"보고서 수정해서 다시 올릴게요","zh":"报告修改后重新提交"},{"line":"점심 같이 먹을래요?","zh":"一起吃午饭吗？"},{"line":"실수해서 죄송합니다, 바로 고치겠습니다","zh":"出错了很抱歉，马上改"}]},{"title":"생활 장면 · 연애와 감정 恋爱·感情","lines":[{"line":"보고 싶었어, 진짜로","zh":"我想你了，真的（半语）"},{"line":"왜 연락이 없어서 걱정했잖아","zh":"你没联系，我担心了嘛（-잖아提醒对方）"},{"line":"우리 이제 그만 만나자","zh":"我们分手吧"},{"line":"네가 좋아서 그래","zh":"因为喜欢你才这样"},{"line":"삐졌어? 미안해, 내가 잘못했어","zh":"生气啦？对不起，是我错了"},{"line":"주말에 데이트할까?","zh":"周末约会怎么样？"},{"line":"그 사람한테 관심 없어","zh":"我对那个人没兴趣"},{"line":"설레서 잠이 안 와","zh":"心动得睡不着"},{"line":"솔직히 말해 줘","zh":"跟我说实话"},{"line":"너랑 있으면 편해","zh":"和你在一起很舒服"}]},{"title":"생활 장면 · 가족과 집안 家人·家务","lines":[{"line":"엄마, 밥 다 됐어?","zh":"妈，饭好了吗？"},{"line":"설거지는 내가 할게","zh":"碗我来洗（-을게我来做）"},{"line":"방 좀 치워라, 너무 지저분해","zh":"收拾一下房间，太乱了"},{"line":"아빠 생신 선물 뭐 할까?","zh":"爸爸生日礼物送什么好？（생신敬语）"},{"line":"동생이랑 또 싸웠어?","zh":"又和弟弟/妹妹吵架了？"},{"line":"집에 오는 길에 우유 좀 사 와","zh":"回家路上买点牛奶回来"},{"line":"할머니 댁에 다녀왔어요","zh":"去奶奶家回来了（댁敬语）"},{"line":"빨래가 다 말랐어요","zh":"衣服都干了"},{"line":"오늘은 외식하자, 요리하기 귀찮아","zh":"今天出去吃吧，懒得做饭"},{"line":"가족끼리 여행 가고 싶어요","zh":"想和家人一起去旅行"}]},{"title":"생활 장면 · 친구와 술자리 朋友·聚餐","lines":[{"line":"오랜만에 한잔하자","zh":"好久不见，喝一杯吧"},{"line":"오늘은 내가 살게","zh":"今天我请客"},{"line":"취했어? 집에 어떻게 가려고","zh":"喝醉了？你打算怎么回家"},{"line":"안주 뭐 시킬까?","zh":"点什么下酒菜？"},{"line":"다음에는 네가 사","zh":"下次你请"},{"line":"분위기 왜 이렇게 조용해?","zh":"气氛怎么这么安静？"},{"line":"건배! 위하여!","zh":"干杯！为了（我们）！"},{"line":"술은 조금만 마셔","zh":"酒少喝一点"},{"line":"2차 갈 사람?","zh":"去第二场的人？"},{"line":"택시 잡아 줄게, 조심히 가","zh":"我给你叫车，小心点回去"}]},{"title":"생활 장면 · 병원과 건강 医院·健康","lines":[{"line":"어제부터 목이 너무 아파요","zh":"从昨天开始嗓子很疼"},{"line":"약을 먹어도 안 나아요","zh":"吃了药也不好（-아/어도即使）"},{"line":"검사 결과는 내일 나와요","zh":"检查结果明天出来"},{"line":"무리하지 말고 푹 쉬세요","zh":"别勉强，好好休息"},{"line":"스트레스가 많아서 잠을 못 자요","zh":"压力大，睡不着"},{"line":"운동을 시작했더니 몸이 가벼워졌어요","zh":"开始运动后身体变轻了（-았/었더니）"},{"line":"담배 끊어야 되는데 쉽지 않아요","zh":"得戒烟，但不容易"},{"line":"정기 검진 받으셨어요?","zh":"做定期体检了吗？"},{"line":"소화가 안 돼서 속이 불편해요","zh":"消化不好，胃不舒服"},{"line":"건강이 제일 중요해요","zh":"健康最重要"}]},{"title":"생활 장면 · 돈과 쇼핑 钱·购物","lines":[{"line":"월급날이 언제예요?","zh":"发工资是哪天？"},{"line":"이번 달 카드값이 너무 많이 나왔어요","zh":"这个月卡账太多了"},{"line":"적금을 들고 있어요","zh":"我在存定期存款"},{"line":"세일할 때 사면 싸요","zh":"打折时买便宜"},{"line":"환불해 주세요, 사이즈가 안 맞아요","zh":"请退款，尺码不合"},{"line":"현금이 없어서 카드로 할게요","zh":"没现金，用卡吧"},{"line":"돈 빌려줄 수 있어? 다음 달에 갚을게","zh":"能借我点钱吗？下个月还你"},{"line":"너무 비싸니까 다른 데도 봐요","zh":"太贵了，再看看别家"},{"line":"배달비가 따로 있어요?","zh":"配送费另算吗？"},{"line":"쿠폰 쓰면 할인돼요","zh":"用优惠券能打折"}]},{"title":"생활 장면 · 전화와 메시지 电话·消息","lines":[{"line":"여보세요, 지금 통화 가능하세요?","zh":"喂，现在方便通话吗？"},{"line":"문자 보냈는데 답장이 없어요","zh":"发了短信，没回复"},{"line":"잠깐만요, 메모할게요","zh":"稍等，我记一下"},{"line":"번호 잘못 거셨어요","zh":"您打错号码了"},{"line":"다시 전화해 주시겠어요?","zh":"能再打给我吗？（-아/어 주시겠어요请求）"},{"line":"소리가 잘 안 들려요","zh":"声音听不太清"},{"line":"회의 중이라서 나중에 연락할게요","zh":"在开会，稍后联系"},{"line":"사진 보내 줄래?","zh":"能把照片发给我吗？"},{"line":"읽씹하지 마","zh":"别已读不回（流行语）"},{"line":"전화 끊지 말고 기다려 봐","zh":"别挂电话，等一下"}]},{"title":"생활 장면 · 여행과 교통 旅行·交通","lines":[{"line":"숙소는 미리 예약했어요","zh":"住宿提前订好了"},{"line":"짐이 많아서 택시 타자","zh":"行李多，坐出租车吧"},{"line":"이 근처에 맛집 있어요?","zh":"这附近有好吃的店吗？"},{"line":"사진 좀 찍어 주시겠어요?","zh":"能帮我们拍张照吗？"},{"line":"비행기가 연착됐대요","zh":"听说飞机延误了"},{"line":"여권을 잃어버려서 큰일 났어요","zh":"护照丢了，出大事了"},{"line":"지도 앱으로 길 찾아봐","zh":"用地图软件找找路"},{"line":"다음 휴가에는 제주도 가고 싶어요","zh":"下次假期想去济州岛"},{"line":"운전 조심하세요, 길이 미끄러워요","zh":"开车小心，路很滑"},{"line":"도착하면 연락해","zh":"到了联系我"}]},{"title":"생활 장면 · 사과와 갈등 道歉·冲突","lines":[{"line":"내가 너무 심하게 말했어, 미안해","zh":"我话说得太重了，对不起"},{"line":"그건 내 잘못이 아니야","zh":"那不是我的错"},{"line":"오해예요, 그런 뜻이 아니었어요","zh":"是误会，我不是那个意思"},{"line":"화 풀어, 응?","zh":"消消气，嗯？"},{"line":"왜 자꾸 변명만 해?","zh":"为什么总是找借口？"},{"line":"서로 양보하자","zh":"互相让一步吧"},{"line":"그 말은 좀 서운하네","zh":"这话有点让我难过"},{"line":"다시는 안 그럴게, 약속해","zh":"再也不会了，我保证"},{"line":"진정하고 얘기하자","zh":"冷静下来谈谈吧"},{"line":"네 입장도 이해해","zh":"你的立场我也理解"}]},{"title":"생활 장면 · 위로와 응원 安慰·鼓励","lines":[{"line":"괜찮아, 다 잘될 거야","zh":"没事，一切都会好的"},{"line":"힘들면 말해, 내가 들어줄게","zh":"累了就说，我听你讲"},{"line":"넌 할 수 있어, 믿어","zh":"你能做到，相信你"},{"line":"너무 자책하지 마","zh":"别太自责"},{"line":"오늘 하루도 수고했어","zh":"今天也辛苦了"},{"line":"실패해도 괜찮아, 다시 하면 돼","zh":"失败也没关系，再来就行"},{"line":"밥은 먹고 다녀? 걱정돼서 그래","zh":"有好好吃饭吗？我是担心你"},{"line":"울고 싶으면 울어, 참지 마","zh":"想哭就哭，别忍着"},{"line":"네 편은 나야","zh":"我站在你这边"},{"line":"조금만 더 버티자, 거의 다 왔어","zh":"再坚持一下，快到了"}]}];var interestTab=null,interestIdx=0;
 function interestSongs(){return interestTab==="anime"?INTEREST_ANIME:interestTab==="drama"?INTEREST_DRAMA:RIIZE_SONGS;}function songByTitle(t){var all=RIIZE_SONGS.concat(INTEREST_ANIME,INTEREST_DRAMA);for(var i=0;i<all.length;i++)if(all[i].title===t)return all[i];return interestSongs()[0];}
 var WORD_DICT=(function(){
   var d={};
@@ -1378,64 +1415,142 @@ function startReading(song,lineObj,btn){
     if(btn){btn.disabled=false;btn.textContent="🎙 跟读打分";}
   }
 }
+/* 兴趣练习视频：B站嵌入。动画=啵乐乐主题曲/韩语教学/中韩双语集；韩剧=五部剧各自的原片片段；生活场景句轮播对应模块的原片 */
+var INTEREST_VIDEOS={
+  anime:[
+    {bvid:"BV16e411Y7ef",label:"啵乐乐主题曲 · 뽀롱뽀롱 뽀로로"},
+    {bvid:"BV127411i7TW",label:"Pororo 韩语教学合集"},
+    {bvid:"BV11D8Z6EE8A",label:"啵乐乐中韩双语字幕 · 第一集《医院游戏》"}
+  ],
+  drama:[
+    {bvid:"BV19tE9zBEAy",label:"《搞笑一家人》韩语原声 · 第1集"},
+    {bvid:"BV13K411V7v7",label:"《机智医生生活》原片片段"},
+    {bvid:"BV1x741127ky",label:"《请回答1988》名场面"},
+    {bvid:"BV1pK4y1k7dk",label:"《未生》名场面"},
+    {bvid:"BV1jx411U78L",label:"《秘密森林》预告·花絮合集"}
+  ]
+};
+function interestGroupVideo(tab,title,gi){
+  if(tab==="anime"){
+    if(title.indexOf("뽀로로")>=0)return INTEREST_VIDEOS.anime[0];
+    return INTEREST_VIDEOS.anime[gi%INTEREST_VIDEOS.anime.length];
+  }
+  if(tab==="drama"){
+    if(title.indexOf("하이킥")>=0)return INTEREST_VIDEOS.drama[0];
+    if(title.indexOf("의사생활")>=0)return INTEREST_VIDEOS.drama[1];
+    if(title.indexOf("1988")>=0)return INTEREST_VIDEOS.drama[2];
+    if(title.indexOf("미생")>=0)return INTEREST_VIDEOS.drama[3];
+    if(title.indexOf("비밀의 숲")>=0)return INTEREST_VIDEOS.drama[4];
+    return INTEREST_VIDEOS.drama[gi%INTEREST_VIDEOS.drama.length];
+  }
+  return null;
+}
+var interestDeckCache={};
+function interestDeck(tab){
+  if(interestDeckCache[tab])return interestDeckCache[tab];
+  var groups=tab==="anime"?INTEREST_ANIME:tab==="drama"?INTEREST_DRAMA:RIIZE_SONGS;
+  var deck=[];
+  groups.forEach(function(g,gi){
+    var gv=interestGroupVideo(tab,g.title,gi);
+    g.lines.forEach(function(l){
+      deck.push({group:g.title,line:l.line,zh:l.zh,surface:l.surface||"",
+        bvid:l.bvid||(gv?gv.bvid:""),start:l.start||0,
+        vlabel:l.bvid?("RIIZE《"+g.title+"》原唱这一句"):(gv?gv.label:"")});
+    });
+  });
+  interestDeckCache[tab]=deck;
+  return deck;
+}
+var INTEREST_MODS=[
+  ["riize","🎤","RIIZE","真实歌词句 · 原唱视频定位到这一句 · 逐字语法跟读"],
+  ["anime","🐧","动画片","啵乐乐 TOPIK 1 · 主题曲和原片视频 · 慢速逐字跟读"],
+  ["drama","📺","韩剧","搞笑一家人到秘密森林 · TOPIK 2-6 · 原片片段配台词"]
+];
 function riizeHTML(){
-  var songs=interestSongs();
-  var song=songByTitle(songSel);
-  if(songs.indexOf(song)<0){song=songs[0];songSel=song.title;lineSel=0;}
-  if(lineSel>=song.lines.length)lineSel=0;
-  var totalLines=songs.reduce(function(n,s){return n+s.lines.length;},0);
   var skins=["chair","heart","chef","house","snow","heart"];
-  var html='<div class="mascots interest-mascots" aria-label="六个椅孙">'
-  +MASCOTS.map(function(m,i){return '<span class="hm"><img src="'+IMG[skins[i]+"-"+m]+'" alt="'+MASCOT_NAMES[m]+'"><i></i><span class="hmname">'+MASCOT_NAMES[m]+'</span></span>';}).join("")
-  +'</div>'
-  +'<h2>兴趣练习</h2><p class="note">六个椅孙陪你练：'+(interestTab==="anime"?"动画片啵乐乐真实歌词台词，TOPIK 1 难度":interestTab==="drama"?"韩剧真实台词，按 TOPIK 2 到 6 分级":"RIIZE 真实歌词句")+'，逐字逐句学：点每个词听读音，看标准读音和语法，标准发音整句、慢速逐字，再跟读打分。共 '+songs.length+' 组 · '+totalLines+' 句。</p>'
-  +'<div class="songchips interesttabs">'
-  +[["riize","🎤 RIIZE"],["anime","🐧 动画片 · 啵乐乐 TOPIK 1"],["drama","📺 韩剧 · TOPIK 2-6"]].map(function(tb){return '<button data-interest-tab="'+tb[0]+'" class="'+(interestTab===tb[0]?"on":"")+'">'+tb[1]+'</button>';}).join("")
-  +'</div><div class="songchips">'
-  +songs.map(function(s){
-      return '<button data-song="'+esc(s.title)+'" class="'+(s.title===song.title?"on":"")+'">'+esc(s.title)+' · '+s.lines.length+'句</button>';
+  var mascots='<div class="mascots interest-mascots" aria-label="六个椅孙">'
+    +MASCOTS.map(function(m,i){return '<span class="hm"><img src="'+IMG[skins[i]+"-"+m]+'" alt="'+MASCOT_NAMES[m]+'"><i></i><span class="hmname">'+MASCOT_NAMES[m]+'</span></span>';}).join("")
+    +'</div>';
+  if(!interestTab){
+    return mascots+'<h2>兴趣练习</h2><p class="note">六个椅孙陪你练，选一个模块进去，像刷单词卡一样一张一张学：视频嵌在卡里，点每个词听读音，看标准读音和语法，标准发音整句、慢速逐字，再跟读打分。</p>'
+    +'<div class="intmods">'
+    +INTEREST_MODS.map(function(m){
+        var n=interestDeck(m[0]).length;
+        return '<button class="intmod '+m[0]+'" data-interest-tab="'+m[0]+'"><span class="imicon">'+m[1]+'</span>'
+        +'<span class="immain"><span class="imname">'+m[2]+'</span><span class="imdesc">'+m[3]+' · 共 '+n+' 句</span></span>'
+        +'<span class="imgo">›</span></button>';
+      }).join("")
+    +'</div>';
+  }
+  var mod=INTEREST_MODS.filter(function(m){return m[0]===interestTab;})[0];
+  var deck=interestDeck(interestTab);
+  if(interestIdx<0||interestIdx>=deck.length)interestIdx=0;
+  var it=deck[interestIdx];
+  var best=store.scores&&store.scores[it.group+"|"+it.line];
+  var html=mascots
+  +'<div class="inttop"><button class="intback" data-interest-home="1">‹ 三个模块</button>'
+  +'<h2>'+mod[1]+' '+mod[2]+'</h2><span class="cnt">'+(interestIdx+1)+'/'+deck.length+(best?' · 最高 '+best+'分':"")+'</span></div>'
+  +'<div class="deckprog"><i style="width:'+Math.round((interestIdx+1)/deck.length*100)+'%"></i></div>'
+  +'<section class="intcard glass" id="intcard" aria-label="'+esc(it.line)+'">'
+  +'<div><span class="pill">'+esc(it.group)+'</span></div>'
+  +'<div class="prompt">'+esc(it.line)+'</div>'
+  +'<div class="intzh">'+esc(it.zh)+'</div>'
+  +(it.bvid?'<div class="intvideo"><iframe src="https://player.bilibili.com/player.html?bvid='+it.bvid+'&page=1&high_quality=1&autoplay=0&danmaku=0&t='+it.start+'" allowfullscreen scrolling="no" frameborder="0" title="'+esc(it.vlabel)+'"></iframe></div>'
+    +'<div class="intvlabel"><span>▶ B站原片 · '+esc(it.vlabel)+'</span><a href="https://www.bilibili.com/video/'+it.bvid+'" target="_blank" rel="noopener">在B站打开 ›</a></div>':"")
+  +'<div class="lyrictokens" style="margin-top:14px">'+koTokens(it.line,it.surface)+'</div>'
+  +'<p class="pron">标准读音：<b>'+esc(pronounce(it.line))+'</b></p>'
+  +'<div class="wordbreak">'
+  +lineTokens(it.line).map(function(tok){
+      var clean=tok.replace(/[^가-힣a-zA-Z0-9'-]/g,"");
+      var meaning=tokenMeaning(tok);
+      return '<div class="wbrow"><button class="tok" data-speak="'+esc(clean)+'" aria-label="听 '+esc(clean)+'">'+esc(tok)+'</button>'
+      +'<span class="wbpron">'+esc(pronounce(tok))+'</span>'
+      +'<span class="wbmean">'+esc(meaning||"点词听读音，整句意思看上面")+'</span></div>';
     }).join("")
   +'</div>';
-  song.lines.forEach(function(l,i){
-    var open=i===lineSel;
-    var best=store.scores&&store.scores[song.title+"|"+l.line];
-    html+='<section class="lyric'+(open?" open":"")+'">'
-    +'<button class="lyrichead" data-line="'+i+'"><span class="lmain"><span class="lko">'+esc(l.line)+'</span>'
-    +'<span class="lzh">'+esc(l.zh)+'</span></span>'
-    +(best?'<span class="lscore">最高 '+best+'分</span>':"")
-    +'<span class="chev">▾</span></button>';
-    if(open){
-      html+='<div class="lyricbody">'
-      +'<div class="lyrictokens">'+koTokens(l.line,l.surface)+'</div>'
-      +'<p class="pron">标准读音：<b>'+esc(pronounce(l.line))+'</b></p>'
-      +'<div class="wordbreak">'
-      +lineTokens(l.line).map(function(tok){
-          var clean=tok.replace(/[^가-힣a-zA-Z0-9'-]/g,"");
-          var meaning=tokenMeaning(tok);
-          return '<div class="wbrow"><button class="tok" data-speak="'+esc(clean)+'" aria-label="听 '+esc(clean)+'">'+esc(tok)+'</button>'
-          +'<span class="wbpron">'+esc(pronounce(tok))+'</span>'
-          +'<span class="wbmean">'+esc(meaning||"点词听读音，整句意思看上面")+'</span></div>';
-        }).join("")
-      +'</div>';
-      var notes=grammarNotes(l.line);
-      if(notes.length)html+='<div class="gramnotes"><b>这一句的语法</b>'+notes.map(function(n){return '<p>'+esc(n)+'</p>';}).join("")+'</div>';
-      html+='<div class="lyricbtns">'
-      +'<button class="primary" data-std-say="'+esc(l.line)+'">🔊 标准发音整句</button>'
-      +'<button data-slow-say="'+esc(l.line)+'">🐢 慢速逐字</button>'
-      +(l.bvid?'<button data-video="'+l.bvid+'" data-page="1" data-start="'+l.start+'">▶ 听原唱这一句</button><div class="video-slot"></div>':"")
-      +'<button class="dark" data-read-score="'+i+'">🎙 跟读打分</button>'
-      +'</div><div id="scorebox">';
-      if(scoreResult&&scoreResult.song===song.title&&scoreResult.line===l.line){
-        var sc=scoreResult.score;
-        html+='<div class="scoreresult"><div class="scorebig">'+sc+'<span>分</span></div>'
-        +'<div><p>你读的：'+esc(scoreResult.heard)+'</p>'
-        +'<p class="note">'+(sc>=90?"读得非常准，几乎和标准发音一样了。":sc>=80?"读得很准，再顺一遍连音就完美了。":sc>=60?"大方向对了，点每个词听一遍，再跟读一次。":"先点「慢速逐字」听熟，一个词一个词跟，再读整句。")+'</p></div></div>';
-      }
-      html+='</div></div>';
-    }
-    html+='</section>';
-  });
+  var notes=grammarNotes(it.line);
+  if(notes.length)html+='<div class="gramnotes"><b>这一句的语法</b>'+notes.map(function(n){return '<p>'+esc(n)+'</p>';}).join("")+'</div>';
+  html+='<div class="lyricbtns">'
+  +'<button class="primary" data-std-say="'+esc(it.line)+'">🔊 标准发音整句</button>'
+  +'<button data-slow-say="'+esc(it.line)+'">🐢 慢速逐字</button>'
+  +'<button class="dark" data-read-score="'+interestIdx+'">🎙 跟读打分</button>'
+  +'</div><div id="scorebox">';
+  if(scoreResult&&scoreResult.song===it.group&&scoreResult.line===it.line){
+    var sc=scoreResult.score;
+    html+='<div class="scoreresult"><div class="scorebig">'+sc+'<span>分</span></div>'
+    +'<div><p>你读的：'+esc(scoreResult.heard)+'</p>'
+    +'<p class="note">'+(sc>=90?"读得非常准，几乎和标准发音一样了。":sc>=80?"读得很准，再顺一遍连音就完美了。":sc>=60?"大方向对了，点每个词听一遍，再跟读一次。":"先点「慢速逐字」听熟，一个词一个词跟，再读整句。")+'</p></div></div>';
+  }
+  html+='</div></section>'
+  +'<div class="decknav"><button class="prevb" data-interest-prev="1" '+(interestIdx===0?"disabled":"")+'>‹ 上一张</button>'
+  +'<span class="mid">左滑下一张 · 右滑上一张</span>'
+  +'<button class="nextb" data-interest-next="1">'+(interestIdx+1>=deck.length?"回到开头":"下一张 ›")+'</button></div>';
   return html;
+}
+function interestGo(idx){
+  var deck=interestDeck(interestTab);
+  interestIdx=idx>=deck.length?0:Math.max(0,idx);
+  scoreResult=null;
+  if(!store.pos)store.pos={};
+  store.pos["interest-"+interestTab]=interestIdx;save();
+  render();window.scrollTo(0,0);
+}
+function bindInterestSwipe(){
+  var el=document.getElementById("intcard");
+  if(!el||!interestTab)return;
+  var sx=0,sy=0,dx=0,active=false;
+  el.addEventListener("pointerdown",function(e){
+    if(e.target.closest("button,a,iframe"))return;
+    sx=e.clientX;sy=e.clientY;dx=0;active=true;
+  });
+  el.addEventListener("pointermove",function(e){if(active)dx=e.clientX-sx;});
+  el.addEventListener("pointerup",function(e){
+    if(!active)return;active=false;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.clientY-sy)){
+      if(dx<0)interestGo(interestIdx+1);else if(interestIdx>0)interestGo(interestIdx-1);
+    }
+  });
+  el.addEventListener("pointercancel",function(){active=false;});
 }
 /* ---------- 消消乐 · 椅孙大树 ---------- */
 var OUTFITS=[
@@ -2057,7 +2172,7 @@ function startMatch(level){
     var tiles=[];
     built.items.forEach(function(it){
       tiles.push({id:it.id,text:it.a,side:0,tag:it.aTag,audio:it.audio,audioText:it.audioText});
-      tiles.push({id:it.id,text:it.b,side:1,tag:it.bTag,audio:it.bAudio||"",audioText:it.bAudioText||""});
+      tiles.push({id:it.id,text:it.b,side:1,tag:it.bTag,audio:it.bAudio||it.audio||"",audioText:it.bAudioText||it.audioText||it.a});
     });
     tiles=shuffled(tiles,mulberry(level*31+5));
     match={level:level,kind:"pair",seg:built.seg,meta:built.meta,wide:built.wide,items:built.items,
@@ -2453,7 +2568,7 @@ function render(){
   if(din){din.oninput=function(){if(drill)drill.input=din.value;};
     din.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();if(drill)drill.input=din.value;drillSubmit(false);}};
     try{din.focus({preventScroll:true});}catch(e){}}
-  bindDeckSwipe();bindTilt();
+  bindDeckSwipe();bindTilt();bindInterestSwipe();
   if(view==="match"&&!match){bindTree();requestAnimationFrame(function(){locateLevel(Math.max(1,Math.min(LEVELS,store.game.unlocked||1)),false);});}
   var rb=document.getElementById("resetbtn");
   if(rb)rb.onclick=function(){if(rb.textContent.indexOf("确定")<0){rb.textContent="确定清空？再点一次";return;}store={cards:{},game:{unlocked:1,stars:{}},cached:store.cached,pos:{},checkin:{days:{}}};deck=null;save();render();};
@@ -2494,15 +2609,14 @@ document.getElementById("app").addEventListener("click",function(e){
   var stdSay=t.closest("[data-std-say]");
   if(stdSay){playSongLine(stdSay.getAttribute("data-std-say"),stdSay,1);return;}
   var itab=t.closest("[data-interest-tab]");
-  if(itab){interestTab=itab.getAttribute("data-interest-tab");songSel=interestSongs()[0].title;lineSel=0;scoreResult=null;render();return;}
-  var songBtn=t.closest("[data-song]");
-  if(songBtn){songSel=songBtn.getAttribute("data-song");lineSel=0;scoreResult=null;render();return;}
-  var lineBtn=t.closest("[data-line]");
-  if(lineBtn){lineSel=+lineBtn.getAttribute("data-line");render();return;}
+  if(itab){interestTab=itab.getAttribute("data-interest-tab");interestIdx=(store.pos&&store.pos["interest-"+interestTab])||0;scoreResult=null;render();window.scrollTo(0,0);return;}
+  if(t.closest("[data-interest-home]")){interestTab=null;scoreResult=null;render();window.scrollTo(0,0);return;}
+  if(t.closest("[data-interest-next]")){interestGo(interestIdx+1);return;}
+  if(t.closest("[data-interest-prev]")){if(interestIdx>0)interestGo(interestIdx-1);return;}
   var readBtn=t.closest("[data-read-score]");
-  if(readBtn){var sg=songByTitle(songSel);startReading(sg,sg.lines[+readBtn.getAttribute("data-read-score")],readBtn);return;}
+  if(readBtn&&interestTab){var dit=interestDeck(interestTab)[+readBtn.getAttribute("data-read-score")];if(dit)startReading({title:dit.group},dit,readBtn);return;}
   var speak=t.closest("[data-speak]");
-  if(speak){var st=speak.getAttribute("data-speak");if(!playSongLine(st,speak,1))playFile(TOKAUDIO[st]||null,st,speak);return;}
+  if(speak){var st=speak.getAttribute("data-speak");if(!playSongLine(st,speak,1))playFile((typeof TOKAUDIO!=="undefined"&&TOKAUDIO[st])||null,st,speak);return;}
   var wr=t.closest("[data-write]");
   if(wr){openWrite(wr.getAttribute("data-write"),wr.getAttribute("data-write-audio"),wr.getAttribute("data-write-say"));return;}
   var fold=t.closest("[data-fold]");
@@ -2580,11 +2694,17 @@ document.getElementById("app").addEventListener("click",function(e){
   var jump=t.closest("[data-jump-level]");
   if(jump){locateLevel(Number(jump.getAttribute("data-jump-level")),true);return;}
   var qopt=t.closest("[data-quiz-opt]");
-  if(qopt&&match&&match.kind==="quiz"&&match.picked===null){
-    match.picked=Number(qopt.getAttribute("data-quiz-opt"));
+  if(qopt&&match&&match.kind==="quiz"){
+    var qidx=Number(qopt.getAttribute("data-quiz-opt"));
+    var qtxt=match.questions[match.qi].opts[qidx];
+    if(match.picked!==null){if(qtxt&&!playSongLine(qtxt,qopt,1))playFile((typeof TOKAUDIO!=="undefined"&&TOKAUDIO[qtxt])||null,qtxt,qopt);return;}
+    match.picked=qidx;
     var qok=match.picked===match.questions[match.qi].ans;
     if(!qok)match.mistakes++;
-    drawMatch();celebrate(qok,"match",false,null,levelGuardian(match.level).img);return;
+    drawMatch();celebrate(qok,"match",false,null,levelGuardian(match.level).img);
+    var qbtn=document.querySelector('[data-quiz-opt="'+qidx+'"]')||qopt;
+    if(qtxt&&!playSongLine(qtxt,qbtn,1))playFile((typeof TOKAUDIO!=="undefined"&&TOKAUDIO[qtxt])||null,qtxt,qbtn);
+    return;
   }
   if(t.closest("[data-quiz-next]")&&match&&match.kind==="quiz"){
     match.qi++;match.done=match.qi;match.picked=null;drawMatch();window.scrollTo(0,0);return;
@@ -2592,18 +2712,23 @@ document.getElementById("app").addEventListener("click",function(e){
   var lv=t.closest("[data-level]");
   if(lv&&!lv.disabled){startMatch(Number(lv.getAttribute("data-level")));return;}
   var tile=t.closest("[data-tile]");
-  if(tile&&match){
+  if(tile&&match&&match.tiles){
     var i=Number(tile.getAttribute("data-tile")),cur=match.tiles[i];
-    if(cur.done)return;
-    if(cur.audio)playFile(cur.audio,cur.audioText,null);
-    if(match.sel===null){match.sel=i;drawMatch();return;}
-    if(match.sel===i){match.sel=null;drawMatch();return;}
+    if(!cur)return;
+    var sayText=cur.audioText||cur.text,sayAudio=cur.audio||null;
+    function sayTile(){
+      var fresh=document.querySelector('[data-tile="'+i+'"]')||tile;
+      if(!playSongLine(sayText,fresh,1))playFile(sayAudio,sayText,fresh);
+    }
+    if(cur.done){sayTile();return;}
+    if(match.sel===null){match.sel=i;drawMatch();sayTile();return;}
+    if(match.sel===i){match.sel=null;drawMatch();sayTile();return;}
     var prev=match.tiles[match.sel],prevIdx=match.sel;
     var pairOk=prev.id===cur.id&&prev.side!==cur.side;
     if(pairOk){prev.done=true;cur.done=true;match.done++;match.sel=null;match.bad=null;}
     else{match.mistakes++;match.sel=null;match.bad=[prevIdx,i];
       var mref=match;setTimeout(function(){if(match===mref&&mref.bad){mref.bad=null;drawMatch();}},620);}
-    drawMatch();celebrate(pairOk,"match",true,pairOk?"✓ 配对成功":"✗ 配错了",levelGuardian(match.level).img);return;
+    drawMatch();celebrate(pairOk,"match",true,pairOk?"✓ 配对成功":"✗ 配错了",levelGuardian(match.level).img);sayTile();return;
   }
 });
 render();

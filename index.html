@@ -553,6 +553,7 @@ button,input,textarea,select{font-family:inherit;letter-spacing:.02em}
 .mnhan{font-size:34px;font-weight:700;color:#a12c55;margin-top:4px;animation:mnpop .5s .45s both}
 .mnkou{font-size:17px;font-weight:600;line-height:1.7;margin-top:10px;animation:mnpop .5s .9s both}
 .mnshape{font-size:14.5px;color:#6b4a5a;line-height:1.7;margin-top:6px;animation:mnpop .5s 1.25s both}
+.mnexbtn{font-size:26px;font-weight:900;color:#7a3b8f;background:#fff;border:2px solid #f3b8d8;border-radius:999px;padding:6px 18px;cursor:pointer}
 .mnex{margin-top:14px;background:rgba(255,255,255,.75);border-radius:16px;padding:12px;font-size:17px;animation:mnpop .5s 1.6s both}
 .mnbar{height:6px;background:rgba(255,255,255,.7);border-radius:99px;margin-top:16px;overflow:hidden}
 .mnbar i{display:block;height:100%;width:0;background:#e0527e;border-radius:99px;animation:mnprog 2.4s linear both}
@@ -968,7 +969,31 @@ function audioURL(idx){
   urlCache[idx]=u;return u;
 }
 var playToken=0;
+var __boostCtx=null,__boostDone=false;
+function boostPlayer(){
+  try{player.volume=1;}catch(e){}
+  if(__boostDone){if(__boostCtx&&__boostCtx.state==="suspended")__boostCtx.resume();return;}
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    __boostCtx=new AC();
+    var src=__boostCtx.createMediaElementSource(player);
+    var gain=__boostCtx.createGain();gain.gain.value=1.5;
+    var comp=__boostCtx.createDynamicsCompressor();
+    comp.threshold.value=-12;comp.ratio.value=6;comp.attack.value=0.003;comp.release.value=0.18;
+    src.connect(gain);gain.connect(comp);comp.connect(__boostCtx.destination);
+    __boostDone=true;
+    if(__boostCtx.state==="suspended")__boostCtx.resume();
+  }catch(e){__boostDone=false;}
+}
+function shortRate(text,rate){
+  if(rate)return rate;
+  var n=String(text||"").replace(/[^\uAC00-\uD7A3]/g,"").length;
+  if(n<=1)return 1.12;
+  if(n===2)return 1.05;
+  return 1;
+}
 function playFile(file,text,btn,rate){
+  rate=shortRate(text,rate);boostPlayer();
   if(window.bgmDuck)bgmDuck();
   window.__seqPlaying=false;try{player.onended=null;}catch(e){}
   var myToken=++playToken;
@@ -1062,7 +1087,7 @@ function speakFallback(text,btn,rate){
   try{
     cancelTTS();
     var u=new SpeechSynthesisUtterance(text);
-    u.lang="ko-KR";u.rate=rate||.85;u.pitch=1;u.onend=function(){if(window.bgmResumeSoon)bgmResumeSoon(900);};
+    u.lang="ko-KR";u.volume=1;u.rate=rate||(String(text).replace(/[^\uAC00-\uD7A3]/g,"").length<=2?1:.92);u.pitch=1;u.onend=function(){if(window.bgmResumeSoon)bgmResumeSoon(900);};
     var pick=pickVoice();if(pick)u.voice=pick;
     speechSynthesis.speak(u);
   }catch(e){}
@@ -1076,6 +1101,7 @@ function speakSlow(text,btn){
 }
 var songUrlCache={};
 function playSongEntry(text,btn,rate){
+  boostPlayer();
   try{if("speechSynthesis" in window)speechSynthesis.cancel();}catch(err){}
   if(btn){stopMark();playingBtn=btn;btn.classList.add("playing");}
   try{
@@ -2078,16 +2104,36 @@ lines:[["포비 波比","길도 산도 다 눈에 덮여 버렸어","路和山�
 grammar:[["-아/어 버렸어","完全…了：눈에 덮여 버렸어 被雪覆盖了。"],["못 보다","见不到：친구들도 못 보는 거야? 见不到伙伴们了吗？"],["-구나","原来：다들 여기 있었구나 原来大家都在这里啊。"]],
 words:[["눈","雪","길도 산도 다 눈에 덮여 버렸어"],["길","路","길도 산도 다 눈에 덮여 버렸어"],["문","门","문이 안 열려"],["조심하다","小心","나올 때 조심하고"],["다들","大家都","다들 여기 있었구나"]],
 scene:"下雪天套：눈이 많이 왔어 雪下得很大；나올 때 조심해 出来的时候小心点。"},
-{tab:"anime",group:"타요 꼬마버스 小巴士太友 · 버스 놀이 · 一分钟跟练篇目",title:"太友出发啦",bvid:"",vlabel:"",start:0,
-lines:[["타요 太友","안녕! 나는 타요야","你好！我是太友"],["타요 太友","오늘도 신나게 달려 볼까?","今天也开心地跑起来吧？"],["로기 罗奇","타요, 천천히 가","太友，慢点开"],["타요 太友","알겠어, 조심해서 갈게","知道了，我会小心开的"],["라니 拉尼","저기 버스 정류장이야","那边是公交站"],["타요 太友","손님들이 기다리고 있어","乘客们在等着呢"],["손님 乘客","안녕하세요","你好"],["타요 太友","어서 오세요, 앉으세요","欢迎，请坐"],["로기 罗奇","다음 정류장은 어디야?","下一站是哪里？"],["타요 太友","학교 앞이야","学校前面"],["라니 拉尼","조심해, 횡단보도야","小心，是人行横道"],["타요 太友","괜찮아, 천천히 멈출게","没事，我会慢慢停下的"],["손님 乘客","감사합니다, 잘 가요","谢谢，再见"],["타요 太友","안녕히 가세요!","再见！"]],
-grammar:[["-아/어 볼까?","要不要试试：달려 볼까? 跑起来吧？"],["-아서/어서","…地：조심해서 갈게 小心地开。"],["-고 있어","正在：기다리고 있어 在等着呢。"]],
-words:[["버스 정류장","公交站","저기 버스 정류장이야"],["손님","乘客、客人","손님들이 기다리고 있어"],["천천히","慢慢地","타요, 천천히 가"],["조심하다","小心","조심해, 횡단보도야"],["멈추다","停下","천천히 멈출게"]],
-scene:"坐公交套：다음 정류장은 어디예요? 下一站是哪里？下车说 감사합니다, 잘 가요。"},
-{tab:"anime",group:"콩순이 小逗妮 · 친구와 놀기 · 一分钟跟练篇目",title:"小逗妮和朋友",bvid:"",vlabel:"",start:0,
-lines:[["콩순이 小逗妮","엄마, 나 놀러 가도 돼요?","妈妈，我可以去玩吗？"],["엄마 妈妈","숙제 다 했어?","作业都做完了吗？"],["콩순이 小逗妮","네, 다 했어요","嗯，都做完了"],["엄마 妈妈","그럼 조심해서 놀아","那小心点玩"],["콩순이 小逗妮","친구야, 같이 놀자!","朋友，一起玩吧！"],["친구 朋友","좋아, 뭐 하고 놀까?","好啊，玩什么呢？"],["콩순이 小逗妮","공원에서 자전거 타자","在公园骑自行车吧"],["친구 朋友","나 자전거 잘 타","我自行车骑得很好"],["콩순이 小逗妮","와, 진짜 빠르다!","哇，真快！"],["친구 朋友","콩순아, 천천히 와","小逗妮，慢慢来"],["콩순이 小逗妮","알겠어, 기다려 줘","知道了，等我一下"],["친구 朋友","오늘 정말 재미있었어","今天真的很有趣"],["콩순이 小逗妮","내일 또 같이 놀자","明天再一起玩吧"]],
-grammar:[["-아/어도 돼요?","可以…吗：놀러 가도 돼요? 可以去玩吗？"],["-자","一起做吧：같이 놀자 一起玩吧。"],["-아/어 줘","请为我做：기다려 줘 等我一下。"]],
-words:[["숙제","作业","숙제 다 했어?"],["공원","公园","공원에서 자전거 타자"],["자전거","自行车","나 자전거 잘 타"],["빠르다","快","와, 진짜 빠르다!"],["재미있다","有趣","오늘 정말 재미있었어"]],
-scene:"约朋友玩套：같이 놀자 一起玩吧；내일 또 같이 놀자 明天再一起玩吧。"},
+{tab:"anime",group:"뽀로로 啵乐乐 · 눈사람 신랑 신부 雪人新郎新娘",title:"露比堆雪人",bvid:"BV13C4y1d7C8",vlabel:"啵乐乐《新郎Loopy和新娘Loopy》只看 0:00–1:30 这一段 · 中韩双语",start:0,seg:90,
+lines:[["루피 露比","어디 보자","让我来看看"],["루피 露比","응, 멋진 걸","嗯，真帅气"],["뽀로로 啵乐乐","다 됐다","堆好了"],["뽀로로 啵乐乐","루피야","露比"],["루피 露比","응, 뽀로로, 크롱","嗯，宝露露、克龙"],["뽀로로 啵乐乐","뭐하고 있었어?","你在干什么呢？"],["뽀로로 啵乐乐","눈 사람이네","是雪人哎"],["루피 露比","만지지 마","不要摸"],["루피 露比","잘못하면 부서진단 말이야","不小心就会把它弄坏的"],["루피 露比","이건 신부","这是新娘"],["루피 露比","이건 신랑이야","这是新郎"],["루피 露比","멋있지","帅吧"],["크롱 可龙","신랑?","新郎？"],["루피 露比","뽀로로","宝露露"],["루피 露比","무슨 생각을 하고 있는 거야?","你在想什么？"],["뽀로로 啵乐乐","아무것도 아니야","没什么"],["루피 露比","이번에 귀여운 아기 눈사람을 만들어야지","这次要堆一个可爱的小雪人"]],
+grammar:[["-지 마","不要做：만지지 마 不要摸。"],["무슨 생각을 하고 있어?","在想什么：무슨 생각을 하고 있는 거야? 你在想什么？"],["-아야지","要做：아기 눈사람을 만들어야지 要堆一个小雪人。"]],
+words:[["눈사람","雪人","눈 사람이네"],["신랑","新郎","이건 신랑이야"],["신부","新娘","이건 신부"],["만지다","摸、触碰","만지지 마"],["부서지다","碎、坏掉","잘못하면 부서진단 말이야"]],
+scene:"夸东西套：멋있지 帅吧；提醒别碰套：만지지 마, 잘못하면 부서져 不要摸，不小心会弄坏。"},
+{tab:"anime",group:"뽀로로 啵乐乐 · 마법의 수프 魔法汤",title:"露比熬魔法汤",bvid:"BV14w4m1S77R",vlabel:"啵乐乐《熬汤的魔法师Loopy》只看 0:00–1:30 这一段 · 中韩双语",start:0,seg:90,
+lines:[["旁白","그걸 마시면 누구든지 온종일 걸어다니게 하는 마법의 수프였습니다","不管是谁只要喝了它就能走一整天路的魔法汤"],["루피 露比","마법의 수프","魔法汤"],["루피 露比","나도 만들어 볼까","我也试试看吧"],["旁白","루피가 마법의 수프를 만들고 있네요","露比正在制作魔法汤"],["루피 露比","다음은 뭐지?","接下来放什么呢？"],["루피 露比","장미꽃잎 세 개","三片玫瑰花瓣"],["뽀로로 啵乐乐","루피야","露比呀"],["친구 朋友","집에 없나?","她不在家吗？"],["친구 朋友","안에서 무슨 소리가 나는 거 같은데?","里面好像有什么声音？"],["루피 露比","고추를 세 번 뿌리고","再洒上三次辣椒粉"],["루피 露比","어디","尝尝"],["에디 艾迪","루피야, 여기서 있구나","露比，原来你在这啊"],["루피 露比","너희들","你们"],["루피 露比","마법의 수프를 만들고 있었어","我正在做魔法汤"],["루피 露比","그만 가줄래?","能走了吗？"],["루피 露比","나 이거 계속 만들어야 되거든","我还得继续做这个"],["포비 波比","그렇게 말이야","就是说啊"],["포비 波比","루피가 많이 화났나 봐","露比好像很生气"],["뽀로로 啵乐乐","우리가 너무 심했던 것 같아","我们好像太过分了"],["크롱 可龙","어떡하지?","怎么办？"],["뽀로로 啵乐乐","좋은 생각이 났어","我有个办法"],["뽀로로 啵乐乐","루피가 만든 수프를 먹고 마법에 걸린 척하는 거야","喝下露比做的汤然后假装中了魔法"]],
+grammar:[["-으면 누구든지","只要…谁都：그걸 마시면 누구든지 只要喝了它谁都…"],["-고 있네요","正在…呢：수프를 만들고 있네요 正在做汤呢。"],["-나 봐","看来：많이 화났나 봐 好像很生气。"]],
+words:[["마법","魔法","마법의 수프"],["수프","汤","루피가 마법의 수프를 만들고 있네요"],["장미꽃잎","玫瑰花瓣","장미꽃잎 세 개"],["화나다","生气","루피가 많이 화났나 봐"],["생각","想法","좋은 생각이 났어"]],
+scene:"想办法套：좋은 생각이 났어 我有个办法；道歉前套：우리가 너무 심했던 것 같아 我们好像太过分了。"},
+{tab:"anime",group:"뽀로로 啵乐乐 · 루피의 운동 실력 露比的运动实力",title:"露比样样运动都行",bvid:"BV1Gz421m7vf",vlabel:"啵乐乐《Loopy的运动实力》只看 0:00–1:30 这一段 · 中韩双语",start:0,seg:90,
+lines:[["루피 露比","오늘도 날씨가 좋네","今天天气也很好啊"],["루피 露比","다행이다","太好了"],["루피 露比","얘들아 빨리 와!","孩子们，快跟上！"],["뽀로로 啵乐乐","루피가 웬 일이지? 축구를 다 하자 그러고","露比怎么回事？居然约我们去踢足球"],["루피 露比","그럼 받아","那就接招吧"],["에디 艾迪","이럴 수가","不可能"],["루피 露比","좋아","很好"],["뽀로로 啵乐乐","여기야 여기 뽀로로","这里这里，宝露露"],["루피 露比","받아","接住"],["에디 艾迪","그럼 그렇지","果然不出我所料"],["에디 艾迪","역시 루피야","不愧是露比"],["뽀로로 啵乐乐","이게 어떻게 되는 거지?","这是怎么做到的？"],["뽀로로 啵乐乐","모르겠어","不知道"],["루피 露比","얘들아 우리 다른 운동도 하지 않을래?","朋友们，我们要不要玩别的运动？"],["루피 露比","받아라","接招"],["로디 罗迪","내가 받을게","我来接"],["포비 波比","루피가 정말 잘하는구나","露比真厉害啊"],["루피 露比","뭐 이 정도라 놀라기도 해","这种程度有什么好惊讶的"],["旁白","이번엔 친구들이 야구를 하고 있네요","这次伙伴们一起打棒球"],["뽀로로 啵乐乐","이거 못 칠까","这球肯定打不到"],["旁白","루피가 이제 모든 운동을 잘하게 됐어요","露比现在擅长所有的运动项目"]],
+grammar:[["웬 일이지?","怎么回事：루피가 웬 일이지? 露比怎么回事？"],["-지 않을래?","要不要：다른 운동도 하지 않을래? 要不要玩别的运动？"],["-게 됐어요","变得会了：모든 운동을 잘하게 됐어요 擅长所有运动了。"]],
+words:[["날씨","天气","오늘도 날씨가 좋네"],["축구","足球","축구를 다 하자 그러고"],["운동","运动","다른 운동도 하지 않을래?"],["야구","棒球","친구들이 야구를 하고 있네요"],["역시","不愧是","역시 루피야"]],
+scene:"夸人套：역시 루피야 不愧是露比；约运动套：다른 운동도 하지 않을래? 要不要玩别的运动？"},
+{tab:"anime",group:"뽀로로 啵乐乐 · 바다낚시와 서핑 海钓和冲浪",title:"露比学冲浪",bvid:"BV1bw411r7ig",vlabel:"啵乐乐《勇敢Loopy不怕困难》只看 0:00–1:30 这一段 · 中韩双语",start:0,seg:90,
+lines:[["旁白","뽀로로와 친구들이 바다낚시를 하고 있네요","宝露露和朋友们正在海钓"],["친구 朋友","뽀로로가 잡았어","宝露露钓到了"],["친구 朋友","정말 크다","真的好大啊"],["뽀로로 啵乐乐","고마워","谢谢"],["제이 杰伊","얘들아","孩子们"],["제이 杰伊","안녕","你们好"],["뽀로로 啵乐乐","제이구나","是杰伊"],["루피 露比","안녕","你好"],["제이 杰伊","얘들아, 많이 잡았어?","孩子们，钓了很多吧？"],["크롱 可龙","뽀로로가 조그만 거 잡았어","宝露露钓到了一条小的"],["크롱 可龙","에디, 멸치 한 마리도 못 잡았어","艾迪一条鱼也没有钓到"],["제이 杰伊","그랬구나","这样啊"],["루피 露比","제이야","杰伊呀"],["루피 露比","나도 그거 좀 타봐도 돼?","我可以划一下那个吗？"],["제이 杰伊","그럼그럼","当然当然"],["제이 杰伊","이리 와","过来吧"],["제이 杰伊","타봐","玩吧"],["뽀로로 啵乐乐","루피","露比"],["뽀로로 啵乐乐","루피야, 무리하지 마","露比，不要勉强自己"],["제이 杰伊","나도 처음엔 그랬어. 천천히 다시 해 보자","刚开始我也这样，慢慢来，再试一次"],["제이 杰伊","됐다","好了"],["뽀로로 啵乐乐","잘했어, 루피","干得不错，露比"],["제이 杰伊","이제 천천히 일어서 봐","现在试着慢慢站起来"],["루피 露比","아이구","哎呦喂"],["제이 杰伊","괜찮아","没事的"],["제이 杰伊","그 정도면 잘한 거야. 다시 해보자","你已经做得很好了，再来一次吧"]],
+grammar:[["-아/어도 돼?","可以…吗：타봐도 돼? 可以划一下吗？"],["무리하지 마","不要勉强：무리하지 마 不要勉强自己。"],["다시 해 보자","再试一次：천천히 다시 해 보자 慢慢来，再试一次。"]],
+words:[["바다낚시","海钓","바다낚시를 하고 있네요"],["잡다","抓、钓到","뽀로로가 잡았어"],["천천히","慢慢地","천천히 다시 해 보자"],["괜찮아","没事的","괜찮아"],["잘했어","干得好","잘했어, 루피"]],
+scene:"鼓励人套：괜찮아, 다시 해보자 没事的，再来一次；잘했어 干得不错。"},
+{tab:"anime",group:"뽀로로 啵乐乐 · 루피의 꿈 露比的梦",title:"露比想变大美女",bvid:"BV1FH4y197yP",vlabel:"啵乐乐《Loopy想要变成大美女》只看 0:00–1:30 这一段 · 中韩双语",start:0,seg:90,
+lines:[["루피 露比","다 됐다","完成了"],["旁白","파이를 다 만든 루피는 기분이 아주 좋은 것 같네요","做完点心的露比感觉心情很好"],["루피 露比","정말 맛있다","真的太好吃了"],["루피 露比","와~ 예쁘다","哇~好漂亮啊"],["친구 朋友","루... 루피","露...露比"],["친구 朋友","루피","露比"],["친구 朋友","저 이 꽃다발을...","我想把这束花..."],["친구 朋友","루피","露比"],["친구 朋友","내 꽃을 받아주겠어?","能收下我的花吗？"]],
+grammar:[["다 됐다","完成了：다 됐다 做完了。"],["기분이 좋다","心情好：기분이 아주 좋은 것 같네요 心情好像很好。"],["받아주겠어?","能收下吗：내 꽃을 받아주겠어? 能收下我的花吗？"]],
+words:[["파이","派、馅饼","파이를 다 만든 루피"],["기분","心情","기분이 아주 좋은 것 같네요"],["맛있다","好吃","정말 맛있다"],["예쁘다","漂亮","와~ 예쁘다"],["꽃다발","花束","저 이 꽃다발을..."]],
+scene:"夸好吃套：정말 맛있다 真的太好吃了；夸漂亮套：와~ 예쁘다 哇~好漂亮啊。"},
+{tab:"anime",group:"뽀로로 啵乐乐 · 백설공주 白雪公主",title:"露比读白雪公主",bvid:"BV1hp421S7kn",vlabel:"啵乐乐《假如我是白雪公主》只看 0:00–1:30 这一段 · 中韩双语",start:0,seg:90,
+lines:[["旁白","백설공주가 나타나자 거울이 말했습니다","镜子对白雪公主说道"],["거울 魔镜","안녕하세요. 이 세상에서 가장 예쁜 백설공주님","世界上最漂亮的白雪公主，你好"],["旁白","그러던 어느날 백설공주는 마녀가 준 사과를 먹고 잠이 들어버렸습니다","有一天白雪公主吃了女巫给的苹果就昏睡过去了"],["루피 露比","어떡해?","怎么办？"],["旁白","그런데 멋진 왕자님이 뽀뽀를 하자 백설공주는 잠에서 깨어났습니다","但当帅气的王子亲了白雪公主之后，她就苏醒了"],["旁白","그리고 공주님과 왕자님은 행복하게 살았습니다","然后公主和王子过上了幸福的生活"],["루피 露比","와~ 멋지다","哇~太酷了"],["루피 露比","아, 그래","啊，有了"],["루피 露比","거울아 거울아, 세상에서 누가 제일 예쁘니?","魔镜啊魔镜，谁是世界上最漂亮的人呢？"],["거울 魔镜","세상에서 가장 예쁜 이는 루피이라구나","世界上最漂亮的人是露比啊"],["뽀로로 啵乐乐","루피야","露比"],["뽀로로 啵乐乐","밖에 나갔나?","没在家吗？"],["루피 露比","너희들이 왔구나","你们来了"],["루피 露比","어서 와","欢迎大家"],["친구 朋友","안녕","你好"],["크롱 可龙","사과를 가져왔는데","我们带了苹果来"],["크롱 可龙","같이 먹자","一起吃吧"],["루피 露比","그러던 어느날","可是有一天"],["루피 露比","백설공주는 마녀가 준 사과를 먹고","白雪公主吃了女巫给的苹果"],["루피 露比","잠이 들어버렸습니다","沉沉地睡过去了"],["루피 露比","만약 나도 사과를 먹다가 잠이 들면","如果我吃了苹果昏睡过去的话"],["루피 露比","멋진 왕자님이 나타나서 뽀뽀해 줄까?","也会有帅气的王子亲吻我吗？"],["루피 露比","왜 이렇게 졸리지?","为什么这么困呢？"]],
+grammar:[["가장 예쁜","最漂亮的：가장 예쁜 백설공주님 最漂亮的白雪公主。"],["만약 -으면","如果…：만약 나도 잠이 들면 如果我也睡过去的话。"],["같이 먹자","一起吃吧：같이 먹자 一起吃吧。"]],
+words:[["거울","镜子","거울아 거울아"],["공주","公主","백설공주"],["사과","苹果","사과를 가져왔는데"],["왕자","王子","멋진 왕자님"],["졸리다","困","왜 이렇게 졸리지?"]],
+scene:"迎客套：어서 와 欢迎大家；分享食物套：사과를 가져왔는데, 같이 먹자 带了苹果来，一起吃吧。"},
 {"tab": "drama", "group": "01 · 거침없이 하이킥 搞笑一家人 TOPIK2 · 호박고구마", "title": "文姬的红薯南瓜", "bvid": "BV1ob411b79R", "vlabel": "《搞笑一家人》原片片段 · 约1分12秒", "start": 0,
 lines:[["해미", "엄마, 이거 뭐예요? 감자인가?", "妈，这是什么？是土豆吗？", 5], ["문희", "고구마 호박.", "红薯南瓜。", 9], ["해미", "고구마 호박이 뭐야?", "红薯南瓜是什么？", 12], ["문희", "고구마 호박 몰라? 호박 맛 나는 노란 고구마.", "红薯南瓜都不知道？就是有南瓜味的黄红薯。", 14], ["해미", "고구마 호박이 아니라 호박고구마요, 어머님.", "不是红薯南瓜，是南瓜红薯，妈。", 18], ["해미", "음, 맛있다. 마트 다녀오셨어요?", "嗯，真好吃。您去超市了吗？", 25], ["문희", "아니, 영기 엄마가 텃밭에서 캐 온 거야. 고구마 호박.", "没有，是英基妈妈从菜园里挖来的。红薯南瓜。", 29], ["해미", "호박고구마요.", "是南瓜红薯。", 36], ["문희", "아니, 고구마 호박.", "不，红薯南瓜。", 38], ["해미", "호박고구마. 호박고구마.", "南瓜红薯。南瓜红薯。", 41], ["문희", "호박고구마, 됐냐?", "南瓜红薯，行了吧？", 45], ["순재", "저 할망구 왜 이래? 밥상에서 미쳤어?", "这老太婆干嘛？在饭桌上发什么疯？", 50], ["문희", "호박고구마… 호박고구마…", "南瓜红薯…南瓜红薯…（哭着念叨）", 66]],
 grammar:[["-이/가 아니라", "不是A而是B：고구마 호박이 아니라 호박고구마요."], ["-맛이 나다", "有……的味道：호박 맛 나는 노란 고구마."], ["다녀오셨어요?", "敬语过去式：去过了吗：마트 다녀오셨어요?"]],
@@ -2252,7 +2298,7 @@ function interestDeck(tab){
         surface:"",bvid:c.bvid||"",vpage:c.page||1,start:c.start||0,seg:c.seg||0,
         vlabel:c.vlabel||""});
     });
-    var groups=tab==="anime"?INTEREST_ANIME:[];/*韩剧只用SHORT_CLIPS三十段，每段都有视频，不再混入无视频篇目*/
+    var groups=[];/*动画和韩剧都只用SHORT_CLIPS真片段，每段都有视频且台词与字幕逐句对上，不混入练习稿*/
     groups.forEach(function(g,gi){
       var clip=null;
       for(var i=0;i<CLIPS.length;i++){if(g.title.indexOf(CLIPS[i].key)>=0){clip=CLIPS[i];break;}}
@@ -2279,7 +2325,7 @@ function interestDeck(tab){
 }
 var INTEREST_MODS=[
   ["riize","🎤","RIIZE","15首全曲 · 逐句歌词跟练打分"],
-  ["anime","🐧","动画片","啵乐乐片段台词与字幕逐句对上才配视频 · 情景练习稿不配视频 · 逐句跟练"],
+  ["anime","🐧","动画片","啵乐乐12段真片段 · 台词与中韩字幕逐句对上 · 逐句跟练"],
   ["drama","📺","韩剧","抖音Rita名单5部剧 · 第1批30段 · 每句台词带时间点与原片逐句对上"]
 ];
 function riizeHTML(){
@@ -2288,7 +2334,7 @@ function riizeHTML(){
     +MASCOTS.map(function(m,i){return '<span class="hm"><img src="'+IMG[skins[i]+"-"+m]+'" alt="'+MASCOT_NAMES[m]+'"><i></i><span class="hmname">'+MASCOT_NAMES[m]+'</span></span>';}).join("")
     +'</div>';
   if(!interestTab){
-    return mascots+'<h2>兴趣练习</h2><p class="note">六个椅孙陪你练，选一个模块进去，像刷单词卡一样一张一张学：动画片和韩剧的视频只留台词与字幕逐句完全一致的片段，情景练习稿不配无关视频、只练台词；先做阅读理解，再看重点单词语法，逐句跟练打分。韩剧按抖音Rita韩国留学名单来：搞笑一家人TOPIK2、机智医生生活和请回答1988 TOPIK3-4、未生TOPIK5、秘密森林TOPIK6，第1批30段每部6段，持续更新往后加。</p>'
+    return mascots+'<h2>兴趣练习</h2><p class="note">六个椅孙陪你练，选一个模块进去，像刷单词卡一样一张一张学：动画片12段和韩剧30段全是台词与字幕逐句完全一致的真片段；先做阅读理解，再看重点单词语法，逐句跟练打分。韩剧按抖音Rita韩国留学名单来：搞笑一家人TOPIK2、机智医生生活和请回答1988 TOPIK3-4、未生TOPIK5、秘密森林TOPIK6，第1批30段每部6段，持续更新往后加。</p>'
     +'<div class="intmods">'
     +INTEREST_MODS.map(function(m){
         var n=interestDeck(m[0]).length;
@@ -2980,13 +3026,36 @@ function bindTree(){
     requestAnimationFrame(function(){treeTick=false;renderTreeWindow();});
   },{passive:true});
 }
+/* 第1000关终点惊喜：入口和页面先预留，内容待定，后填 FINAL_SURPRISE 即可 */
+var FINAL_SURPRISE={title:"终点惊喜",body:"",img:""};
+function finalSurpriseUnlocked(){return !!((store.game.stars||{})[LEVELS]);}
+function openFinalSurprise(){
+  var old=document.querySelector(".finalsheet");if(old)old.remove();
+  var unlocked=finalSurpriseUnlocked();
+  var cur=Math.max(1,Math.min(LEVELS,store.game.unlocked||1));
+  var sheet=document.createElement("div");sheet.className="mnsheet finalsheet";
+  sheet.innerHTML='<div class="mnin"><div class="popgrab"></div>'
+    +'<div style="text-align:center;font-size:64px;line-height:1.2">🎁</div>'
+    +'<h3 style="margin:4px 0;text-align:center">第1000关 · '+esc(FINAL_SURPRISE.title)+'</h3>'
+    +(unlocked
+      ?(FINAL_SURPRISE.img?'<img src="'+FINAL_SURPRISE.img+'" alt="" style="width:100%;border-radius:18px">':"")
+       +'<p class="note" style="text-align:center;font-size:16px">'+(FINAL_SURPRISE.body?esc(FINAL_SURPRISE.body):"你爬到树顶啦！惊喜正在准备中，内容待定，做好了就放在这里。")+'</p>'
+      :'<p class="note" style="text-align:center;font-size:16px">爬完第1000关，这里会打开一个惊喜。<br>现在已解锁到第 '+cur+' 关，还差 '+(LEVELS-cur)+' 关到树顶。</p>')
+    +'<div class="popbtns"><button class="primary" data-close-final="1">关掉</button></div></div>';
+  sheet.addEventListener("click",function(e){
+    if(e.target===sheet||e.target.closest("[data-close-final]"))sheet.remove();
+  });
+  document.body.appendChild(sheet);
+  if(unlocked&&typeof celebrate==="function")celebrate(true,"match",false,"🎁 终点惊喜打开啦",levelGuardian(LEVELS).img);
+}
 function matchHTML(){
   var unlocked=Math.max(1,Math.min(LEVELS,store.game.unlocked||1)),starSum=0;
   Object.keys(store.game.stars||{}).forEach(function(k){if(Number(k)<=LEVELS)starSum+=store.game.stars[k]||0;});
   treeRange=null;
   var html=guardianHTML("match")+'<div class="matchtop"><h2>消消乐</h2></div>'
   +'<div class="jumpchips" id="jumpchips">'
-  +'<button class="primary" data-jump-level="'+unlocked+'">回到当前关 '+unlocked+'</button></div>'
+  +'<button class="primary" data-jump-level="'+unlocked+'">回到当前关 '+unlocked+'</button>'
+  +'<button data-final-surprise="1">🎁 终点惊喜'+(finalSurpriseUnlocked()?"":"（第1000关后）")+'</button></div>'
   +'<div class="treewrap" id="treewrap"><div class="treespacer" style="height:'+(LEVELS*TREE_ROW)+'px">'
   +'<div id="treenodes">'+treeWindowHTML(unlocked,unlocked)+'</div></div></div>'
   +'<p class="treehint" id="treehint">在树上上下滑动，从树根第1关爬到树顶第'+LEVELS+'关</p><div id="matchboard"></div>';
@@ -3124,6 +3193,7 @@ function drawMatch(){
       });
       html+='</div><div class="sumdots" id="sumdots">'+match.items.map(function(_,i){return '<i class="'+(i===0?"on":"")+'"></i>';}).join("")+'</div>';
     }
+    if(match.level>=LEVELS)html+='<div style="text-align:center;margin:10px 0"><button class="primary" data-final-surprise="1" style="font-size:18px;padding:12px 26px">🎁 打开终点惊喜</button></div>';
     html+='<div class="sumbtns"><button data-match-home="1">回椅孙大树</button>'
     +(match.level<LEVELS?'<button class="primary" data-level="'+(match.level+1)+'">下一关 ›</button>':'<button class="primary" data-level="'+LEVELS+'">再爬一次树顶</button>')
     +'</div>';
@@ -3264,7 +3334,7 @@ function openMnemonic(c){
     +'<div class="mnhan">谐音「'+esc(m[0])+'」</div>'
     +'<div class="mnkou">'+esc(m[1])+'</div>'
     +'<div class="mnshape">形状联想：'+esc(m[2])+'</div>'
-    +(c.exKo?'<div class="mnex">例词 <b>'+esc(c.exKo)+'</b> · '+esc(c.exZh||"")+' <button class="play" data-play="'+esc(c.audio||"")+'" data-text="'+esc(c.audioText)+'" aria-label="听读音">▶</button></div>':"")
+    +(c.exKo?'<div class="mnex">例词 <button type="button" class="mnexbtn" data-mn-ex="1" aria-label="听例词 '+esc(c.exKo)+' 的发音">🔊 '+esc(c.exKo)+'</button> · '+esc(c.exZh||"")+'<div class="note" style="margin-top:4px">打开自动读例词，点例词再读一遍</div></div>':"")
     +'<div class="mnbar"><i></i></div></div>'
     +'<div class="popbtns"><button data-mn-prev="1" '+(idx<=0?"disabled":"")+'>上一个音</button>'
     +'<button class="primary" data-mn-replay="1">重播谐音视频</button>'
@@ -3272,12 +3342,15 @@ function openMnemonic(c){
     +'<button data-close-mn="1">关掉</button></div></div>';
   sheet.addEventListener("click",function(e){
     if(e.target===sheet||e.target.closest("[data-close-mn]")){sheet.remove();return;}
+    if(e.target.closest("[data-mn-ex]")){playFile(null,c.exKo,e.target.closest("[data-mn-ex]"));return;}
     if(e.target.closest("[data-mn-replay]")){openMnemonic(c);return;}
     if(e.target.closest("[data-mn-prev]")&&idx>0){openMnemonic(sounds[idx-1]);return;}
     if(e.target.closest("[data-mn-next]")&&idx<sounds.length-1){openMnemonic(sounds[idx+1]);return;}
   });
   document.body.appendChild(sheet);
+  if(c.exKo&&typeof warmCard==="function")warmCard(null,c.exKo,true,true);
   if(c.audio)playFile(c.audio,c.audioText,null);
+  if(c.exKo){var exBtn=sheet.querySelector("[data-mn-ex]");setTimeout(function(){if(sheet.isConnected)playFile(null,c.exKo,exBtn);},1100);}
 }
 var SOUND_VIDEO_PAGES={"ㅏ": 1, "ㅑ": 1, "ㅓ": 1, "ㅕ": 1, "ㅗ": 1, "ㅛ": 1, "ㅜ": 1, "ㅠ": 1, "ㅡ": 1, "ㅣ": 1, "ㅐ": 9, "ㅒ": 9, "ㅔ": 9, "ㅖ": 9, "ㅘ": 9, "ㅙ": 9, "ㅚ": 9, "ㅝ": 9, "ㅞ": 9, "ㅟ": 9, "ㅢ": 9, "ㄱ": 2, "ㄴ": 2, "ㄷ": 2, "ㄹ": 2, "ㅁ": 4, "ㅂ": 4, "ㅅ": 4, "ㅇ": 4, "ㅈ": 4, "ㅊ": 5, "ㅋ": 5, "ㅌ": 5, "ㅍ": 5, "ㅎ": 5, "ㄲ": 6, "ㄸ": 6, "ㅃ": 6, "ㅆ": 6, "ㅉ": 6};
 var SOUND_VIDEO_EP={"1": "发音01期-基础元音", "2": "发音02期-基础辅音上", "4": "发音03期-基础辅音下", "5": "发音04期-进阶辅音上", "6": "发音05期-进阶辅音下", "9": "发音06期-进阶元音", "10": "发音07期-收音"};
@@ -3643,6 +3716,7 @@ document.getElementById("app").addEventListener("click",function(e){
   if(closePop&&(closePop===t||closePop.tagName==="BUTTON")){
     if(deck)deck.pop=false;if(session)session.pop=false;render();return;
   }
+  if(t.closest("[data-final-surprise]")){openFinalSurprise();return;}
   if(t.closest("[data-match-home]")){stopMatchTimer();match=null;render();window.scrollTo(0,0);return;}
   var study=t.closest("[data-study]");
   if(study){var parts=study.getAttribute("data-study").split("|");

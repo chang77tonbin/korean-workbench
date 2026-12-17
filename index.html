@@ -235,7 +235,7 @@ h2{font-size:19px;margin:20px 0 8px}h3{font-size:15px;margin:16px 0 7px;color:#6
 .writebtns button{flex:1;min-width:96px;padding:13px 8px;border-radius:15px}
 
 /* ===== 七板块配色 · 波点 · 椅孙守卫 ===== */
-body{--bg:#fff2b8;--card:#fffdf0;--soft:#fff8dc;--accent:#d9a91e;--accent2:#ffcf3f;--on-accent:#33302a;--muted:#7a6a35;--line:#ecd97e;--ink:#33302a;
+body{--bg:#dff1fb;--card:#ffffff;--soft:#eef7fd;--accent:#4f9fd0;--accent2:#8ec9ec;--on-accent:#fff;--muted:#5d7d94;--line:#bcdcf2;--ink:#33302a;
 background-color:var(--bg);transition:background-color .45s ease;
 background-image:radial-gradient(circle,rgba(255,255,255,.85) 3.2px,transparent 4px),radial-gradient(circle,rgba(255,255,255,.5) 2px,transparent 2.8px);
 background-size:30px 30px,30px 30px;background-position:0 0,15px 15px;background-attachment:fixed}
@@ -758,13 +758,6 @@ button.loading{opacity:.55}
 .decknav button{padding:6px 12px!important;font-size:13px!important}
 .intcard{padding:12px!important}
 body{padding-bottom:140px}
-/* Chang版背景层次：淡黄底 + 大小波点 + 柔和色晕（各板块保留自己的底色） */
-body{background-color:var(--bg);
-background-image:radial-gradient(620px 420px at 12% -6%,rgba(255,182,213,.34),transparent 62%),radial-gradient(720px 520px at 96% 8%,rgba(255,207,63,.34),transparent 62%),radial-gradient(560px 460px at 50% 108%,rgba(255,158,192,.20),transparent 65%),radial-gradient(circle,rgba(255,255,255,.88) 3.2px,transparent 4.1px),radial-gradient(circle,rgba(217,169,30,.16) 2px,transparent 2.9px),linear-gradient(180deg,rgba(255,255,255,.50),rgba(255,255,255,0) 340px);
-background-size:auto,auto,auto,30px 30px,46px 46px,auto;
-background-position:0 0,0 0,0 0,0 0,15px 15px,0 0;
-background-attachment:fixed,fixed,fixed,fixed,fixed,fixed}
-.wrap{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -3619,13 +3612,13 @@ document.getElementById("app").addEventListener("click",function(e){
 });
 /* ===== 背景音：RIIZE 每一天的结尾 The End of the Day（可见播放器，点播放真出声） ===== */
 var BGM_BVID="BV1bx3365Eht",BGM_LEN=222;
-var bgmOn=false,bgmDucked=false,bgmLoopTimer=null,bgmResumeTimer=null,bgmPos=0,bgmStartAt=0,bgmVol=60;
+var bgmOn=false,bgmDucked=false,bgmLoopTimer=null,bgmResumeTimer=null,bgmPos=0,bgmStartAt=0,bgmVol=60,bgmHidden=false;
 function bgmNowPos(){if(!bgmOn||bgmDucked)return bgmPos;return Math.min(BGM_LEN,bgmPos+(Date.now()-bgmStartAt)/1000);}
 function bgmSrc(pos){return "https://player.bilibili.com/player.html?bvid="+BGM_BVID+"&page=1&high_quality=0&autoplay=1&danmaku=0&volume="+bgmVol+"&t="+Math.floor(pos||0);}
 function bgmPanel(){return document.getElementById("bgmpanel");}
 function bgmPlay(pos){
   var panel=bgmPanel(),f=document.getElementById("bgmframe");
-  if(panel)panel.classList.add("open");
+  if(panel&&!bgmHidden)panel.classList.add("open");
   bgmPos=(typeof pos==="number"?pos:bgmPos)||0;bgmStartAt=Date.now();bgmDucked=false;
   if(f){f.src=bgmSrc(bgmPos);}
   clearTimeout(bgmLoopTimer);
@@ -3655,12 +3648,12 @@ function bgmDuckVideo(sec){if(window.bgmDuck)bgmDuck();window.bgmResumeSoon(((se
 (function(){
   var panel=document.createElement("div");panel.id="bgmpanel";
   panel.innerHTML='<iframe id="bgmframe" title="背景音 每一天的结尾" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" frameborder="0" referrerpolicy="no-referrer-when-downgrade"></iframe>'
-    +'<div class="bgmstat"><span id="bgmstat">点播放后这里出声</span><a href="https://www.bilibili.com/video/'+BGM_BVID+'" target="_blank" rel="noopener">在B站打开 ›</a></div>';
+    +'<div class="bgmstat"><span id="bgmstat">点播放后这里出声</span><span><a href="https://www.bilibili.com/video/'+BGM_BVID+'" target="_blank" rel="noopener">在B站打开 ›</a> <button id="bgmhide" type="button" style="background:#ffcf3f;border:0;border-radius:999px;padding:3px 10px;font-weight:700;cursor:pointer">收起</button></span></div>';
   document.body.appendChild(panel);
   var bar=document.createElement("div");bar.id="bgmbar";
   bar.innerHTML='<span class="bgmtitle">♪ 每一天的结尾 · RIIZE</span>'
     +'<label class="bgmvol">🔊<input id="bgmvol" type="range" min="0" max="100" step="5" value="60" aria-label="背景音音量"><span id="bgmvolnum">60%</span></label>'
-    +'<button id="bgmtoggle" type="button">▶ 播放音乐</button>';
+    +'<button id="bgmtoggle" type="button">▶ 播放音乐</button><button id="bgmshow" type="button" aria-label="展开或收起音乐播放器" style="padding:7px 9px">⌄</button>';
   document.body.appendChild(bar);
   document.getElementById("bgmtoggle").addEventListener("click",function(){
     if(!bgmOn){bgmOn=true;bgmPlay(bgmPos);}
@@ -3674,6 +3667,13 @@ function bgmDuckVideo(sec){if(window.bgmDuck)bgmDuck();window.bgmResumeSoon(((se
     clearTimeout(volTimer);
     volTimer=setTimeout(function(){if(bgmOn&&!bgmDucked)bgmPlay(bgmNowPos());},450);
   });
+  function bgmSetHidden(h){
+    bgmHidden=h;var panel=bgmPanel();if(panel)panel.classList.toggle("open",!h&&(bgmOn||panel.querySelector("iframe").src!=="about:blank"));
+    var sb=document.getElementById("bgmshow");if(sb)sb.textContent=h?"⌃":"⌄";
+    if(h)bgmBtnSync(bgmOn?"播放器已收起，音乐继续 · 点 ⌃ 重新打开":"播放器已收起 · 点 ⌃ 重新打开");
+  }
+  document.getElementById("bgmhide").addEventListener("click",function(){bgmSetHidden(true);});
+  document.getElementById("bgmshow").addEventListener("click",function(){bgmSetHidden(!bgmHidden);if(!bgmHidden&&bgmOn&&!bgmDucked)bgmBtnSync("▶ 播放中 · 没声音就点播放器中间的 ▶，再把音量拉大");});
   try{player.addEventListener("ended",function(){window.bgmResumeSoon(900);});}catch(e){}
   window.addEventListener("blur",function(){
     var a=document.activeElement;

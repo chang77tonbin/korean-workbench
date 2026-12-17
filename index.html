@@ -235,7 +235,7 @@ h2{font-size:19px;margin:20px 0 8px}h3{font-size:15px;margin:16px 0 7px;color:#6
 .writebtns button{flex:1;min-width:96px;padding:13px 8px;border-radius:15px}
 
 /* ===== 七板块配色 · 波点 · 椅孙守卫 ===== */
-body{--bg:#dff1fb;--card:#ffffff;--soft:#eef7fd;--accent:#4f9fd0;--accent2:#8ec9ec;--on-accent:#fff;--muted:#5d7d94;--line:#bcdcf2;--ink:#33302a;
+body{--bg:#fff2b8;--card:#fffdf0;--soft:#fff8dc;--accent:#d9a91e;--accent2:#ffcf3f;--on-accent:#33302a;--muted:#7a6a35;--line:#ecd97e;--ink:#33302a;
 background-color:var(--bg);transition:background-color .45s ease;
 background-image:radial-gradient(circle,rgba(255,255,255,.85) 3.2px,transparent 4px),radial-gradient(circle,rgba(255,255,255,.5) 2px,transparent 2.8px);
 background-size:30px 30px,30px 30px;background-position:0 0,15px 15px;background-attachment:fixed}
@@ -758,6 +758,13 @@ button.loading{opacity:.55}
 .decknav button{padding:6px 12px!important;font-size:13px!important}
 .intcard{padding:12px!important}
 body{padding-bottom:140px}
+/* Chang版背景层次：淡黄底 + 大小波点 + 柔和色晕（各板块保留自己的底色） */
+body{background-color:var(--bg);
+background-image:radial-gradient(620px 420px at 12% -6%,rgba(255,182,213,.34),transparent 62%),radial-gradient(720px 520px at 96% 8%,rgba(255,207,63,.34),transparent 62%),radial-gradient(560px 460px at 50% 108%,rgba(255,158,192,.20),transparent 65%),radial-gradient(circle,rgba(255,255,255,.88) 3.2px,transparent 4.1px),radial-gradient(circle,rgba(217,169,30,.16) 2px,transparent 2.9px),linear-gradient(180deg,rgba(255,255,255,.50),rgba(255,255,255,0) 340px);
+background-size:auto,auto,auto,30px 30px,46px 46px,auto;
+background-position:0 0,0 0,0 0,0 0,15px 15px,0 0;
+background-attachment:fixed,fixed,fixed,fixed,fixed,fixed}
+.wrap{position:relative;z-index:1}
 </style>
 </head>
 <body>

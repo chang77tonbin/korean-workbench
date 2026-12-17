@@ -3420,17 +3420,18 @@ function popHTML(c,feedback,btns){
   +btns+'</div></div></div>';
 }
 /* ---------- 手写练习 ---------- */
-function openWrite(text,audioFile,audioText){
+function openWrite(text,audioFile,audioText,opts){
+  opts=opts||{};var twice=!!opts.twice,round=1;
   var old=document.getElementById("writewrap");if(old)old.remove();
   var chars=String(text).split("").filter(function(ch){return /[가-힣]/.test(ch);});
   if(!chars.length)chars=[String(text)];
   var wrap=document.createElement("div");
   wrap.className="writewrap";wrap.id="writewrap";
   wrap.innerHTML='<div class="writesheet" role="dialog" aria-label="手写练习"><div class="popgrab"></div>'
-  +'<h3>手写练习 · '+esc(text)+'</h3><p class="wsub">用手指照着淡字描一遍，写完点「隐藏描红」自己再写一次。韩语一个字一个格子，顺序别乱。</p>'
+  +'<h3 id="wtitle">手写练习 · '+esc(text)+(twice?' · 第1遍描红':'')+'</h3><p class="wsub" id="wsub">'+(twice?'必须写两遍：第一遍照着淡字描红，写完自动进第二遍无描红自己写。':'用手指照着淡字描一遍，写完点「隐藏描红」自己再写一次。')+'韩语一个字一个格子，顺序别乱。</p>'
   +'<canvas id="writecanvas"></canvas>'
-  +'<div class="writebtns"><button id="wguide">隐藏描红</button><button id="wclear">清除重写</button>'
-  +'<button id="wspeak">🔊 听读音</button><button class="primary" id="wdone">写完了</button></div></div>';
+  +'<div class="writebtns">'+(twice?'':'<button id="wguide">隐藏描红</button>')+'<button id="wclear">清除重写</button>'
+  +'<button id="wspeak">🔊 听读音</button><button class="primary" id="wdone">'+(twice?'写完第一遍 ›':'写完了')+'</button></div></div>';
   document.body.appendChild(wrap);
   var canvas=wrap.querySelector("#writecanvas"),ctx=canvas.getContext("2d");
   var strokes=[],cur=null,showGuide=true;
@@ -3471,10 +3472,22 @@ function openWrite(text,audioFile,audioText){
   function end(){cur=null;}
   canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);
   wrap.querySelector("#wclear").onclick=function(){strokes=[];draw();};
-  wrap.querySelector("#wguide").onclick=function(){showGuide=!showGuide;this.textContent=showGuide?"隐藏描红":"显示描红";draw();};
+  var wg=wrap.querySelector("#wguide");if(wg)wg.onclick=function(){showGuide=!showGuide;this.textContent=showGuide?"隐藏描红":"显示描红";draw();};
   wrap.querySelector("#wspeak").onclick=function(){playFile(audioFile||null,audioText||text,null);};
-  wrap.querySelector("#wdone").onclick=function(){wrap.remove();};
-  wrap.addEventListener("click",function(e){if(e.target===wrap)wrap.remove();});
+  wrap.querySelector("#wdone").onclick=function(){
+    if(twice&&strokes.length<chars.length){
+      wrap.querySelector("#wsub").textContent="还没写完：每个格子都要写，写满 "+chars.length+" 个字再点。";
+      return;
+    }
+    if(twice&&round===1){
+      round=2;showGuide=false;strokes=[];
+      wrap.querySelector("#wtitle").textContent="手写练习 · "+text+" · 第2遍自己写";
+      wrap.querySelector("#wsub").textContent="第二遍没有描红，凭记忆自己写一遍，写完才能过。";
+      this.textContent="写完第二遍 ✓";draw();return;
+    }
+    wrap.remove();if(opts.onDone)opts.onDone();
+  };
+  wrap.addEventListener("click",function(e){if(e.target===wrap&&!twice)wrap.remove();});
   layout();
 }
 /* ---------- 章节巩固：听发音 → 写翻译 → 手写（参考不背单词），自评进记忆周期 ---------- */
@@ -3575,8 +3588,9 @@ function drillHTML(){
     +'<div>翻译：<b>'+esc(info.zh)+'</b>'+(drill.input&&!drill.verdict?'（你写的：'+esc(drill.input)+'）':"")+'</div>'
     +(info.exKo?'<div style="margin-top:6px">'+esc(info.exKo)+(info.exZh?'<br><span class="note">'+esc(info.exZh)+'</span>':"")+'</div>':"")
     +'</div>'
-    +'<button class="writebtn" data-write="'+esc(info.write)+'" data-write-audio="'+esc(c.audio||"")+'" data-write-say="'+esc(c.audioText)+'">✎ 手写练习</button>'
-    +'<div class="drillrow"><button data-drill-grade="0">还没记住</button><button class="primary" data-drill-grade="1">记住了</button></div>'
+    +'<button class="writebtn" data-drill-write="1">✎ 手写两遍（第1遍描红 · 第2遍自己写）'+(drill.written===c.id?" ✓ 已写完":"")+'</button>'
+    +'<div class="drillrow"><button data-drill-grade="0" '+(drill.written===c.id?"":"disabled")+'>还没记住</button><button class="primary" data-drill-grade="1" '+(drill.written===c.id?"":"disabled")+'>记住了</button></div>'
+    +(drill.written===c.id?"":'<p class="note" style="margin-top:6px">先手写两遍，写完才能选记住了没。</p>')
     +'<p class="note" style="margin-top:8px">记住了就按记忆周期明天再复习；还没记住的这页会再来一轮。</p>';
   }
   return html+'</section></div>';
@@ -3708,6 +3722,11 @@ document.getElementById("app").addEventListener("click",function(e){
   if(readBtn&&interestTab&&!readAlreadyStarted(readBtn)){var dit=interestDeck(interestTab)[+readBtn.getAttribute("data-read-score")];if(dit)startReading({title:dit.group},dit,readBtn);return;}
   var speak=t.closest("[data-speak]");
   if(speak){var st=speak.getAttribute("data-speak");if(!playSongLine(st,speak,1))playFile((typeof TOKAUDIO!=="undefined"&&TOKAUDIO[st])||null,st,speak);return;}
+  if(t.closest("[data-drill-write]")&&drill&&drill.queue[0]){
+    var dc=drill.queue[0],dinfo=drillInfo(dc);
+    openWrite(dinfo.write,dc.audio||"",dc.audioText,{twice:true,onDone:function(){drill.written=dc.id;render();}});
+    return;
+  }
   var wr=t.closest("[data-write]");
   if(wr){openWrite(wr.getAttribute("data-write"),wr.getAttribute("data-write-audio"),wr.getAttribute("data-write-say"));return;}
   var fold=t.closest("[data-fold]");

@@ -35,7 +35,7 @@ h1{font-size:26px;text-align:center;margin:6px 0 2px;letter-spacing:.02em}
 .offline p{margin:0;font-size:13px;line-height:1.6;flex:1;min-width:210px}
 .bar{height:8px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-top:8px;display:none}
 .bar i{display:block;height:100%;width:0;background:#ffcf3f;transition:width .2s}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,243,184,.96);backdrop-filter:blur(8px);border-top:1px solid #ecd97e;padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:95;background:rgba(255,243,184,.96);backdrop-filter:blur(8px);border-top:1px solid #ecd97e;padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .tabs .row{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
 .tabs button{padding:8px 2px;font-size:13px;border-radius:12px;box-shadow:none;background:transparent}
 .tabs button.on{background:#33302a;color:#ffdf6b}
@@ -93,7 +93,7 @@ h2{font-size:19px;margin:20px 0 8px}h3{font-size:15px;margin:16px 0 7px;color:#6
 .bigcard .hint{font-size:12px;color:#8a7a45;margin-top:12px}
 .deckdetail{border-radius:26px;padding:18px;margin-top:14px;z-index:1}
 .deckdetail .detail{margin:0;border:0;padding:0}
-.thumbzone{position:sticky;bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;padding:12px 0 8px;background:linear-gradient(transparent,rgba(255,243,184,.94) 22%)}
+.thumbzone{position:sticky;bottom:calc(126px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;padding:12px 0 8px;background:linear-gradient(transparent,rgba(255,243,184,.94) 22%)}
 .deckopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .deckopts button{min-height:64px;font-size:17px;border-radius:18px;line-height:1.4}
 .deckopts.scenes button{font-size:15.5px;min-height:76px}
@@ -620,7 +620,7 @@ button,input,textarea,select{font-family:inherit;letter-spacing:.02em}
 .inttop{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .inttop h2{margin:0;font-size:19px}
 .inttop .cnt{font-size:12.5px;color:#7a6a35;font-weight:600}
-.dramacat{margin:10px 0 2px}.dramacatnote{font-size:12.5px;color:#607d8b;line-height:1.55;margin-bottom:8px}.dramachips{display:flex;flex-wrap:wrap;gap:6px}.dramachip{width:34px;height:34px;border-radius:11px;border:1px solid rgba(38,50,56,.14);background:rgba(255,255,255,.8);font-weight:700;color:#455a64;cursor:pointer}.dramachip.on{background:#5e35b1;border-color:#5e35b1;color:#fff}
+.dramacat{margin:10px 0 2px}.dramacatnote{font-size:12.5px;color:#607d8b;line-height:1.55;margin-bottom:8px}.dramachips{display:flex;flex-wrap:wrap;gap:6px}.dramachip{width:34px;height:34px;padding:0;white-space:nowrap;font-size:13px;flex:none;border-radius:11px;border:1px solid rgba(38,50,56,.14);background:rgba(255,255,255,.8);font-weight:700;color:#455a64;cursor:pointer}.dramachip.on{background:#5e35b1;border-color:#5e35b1;color:#fff}
 .intback{border-radius:99px;padding:9px 15px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.85);font-weight:700;cursor:pointer;color:#263238}
 .intcard{border-radius:28px;padding:20px 18px 18px;margin-top:12px;text-align:left}
 .clipsec{margin-top:6px}.clipline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:9px 0;border-bottom:1px dashed rgba(120,90,40,.22)}.clipko{font-size:17px;font-weight:700;text-align:left;padding:2px 4px;border-radius:8px;background:none;border:0;cursor:pointer}.clipzh{color:#6b6257;font-size:14px}.clipscene{background:#eef6ee;border-radius:14px;padding:10px 14px;margin:12px 0 2px}.spk{flex:none;font-size:12.5px;font-weight:700;color:#b45f06;min-width:44px}
@@ -757,6 +757,14 @@ body{padding-bottom:140px}
 /* 40音大卡片：一音一卡，和单词页一样滑动刷卡；功能按钮在卡上横排大按钮 */
 body[data-view="intro"] .bigcard{padding:16px 16px 14px}
 .soundacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:440px;margin-top:12px}
+.teachseg{display:flex;gap:0;width:100%;max-width:440px;margin-top:14px;background:rgba(255,255,255,.6);border:1.5px solid var(--line);border-radius:99px;padding:4px}
+.teachseg button{flex:1;border:0;background:transparent;border-radius:99px;padding:10px 6px;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
+.teachseg button.on{background:#7a6fc0;color:#fff;box-shadow:0 4px 12px rgba(122,111,192,.35)}
+.teachplay{width:100%;max-width:440px;margin-top:10px;min-height:50px;border-radius:99px;font-size:16px;font-weight:800}
+.soundmore{width:100%;max-width:440px;margin-top:12px;text-align:left}
+.soundmore summary{cursor:pointer;text-align:center;font-size:14.5px;font-weight:700;color:#5b4a9e;background:rgba(255,255,255,.65);border:1.5px dashed #b3a6e8;border-radius:99px;padding:11px 16px;list-style:none}
+.soundmore summary::-webkit-details-marker{display:none}
+.soundmore .soundacts{margin-top:10px}
 .soundacts button{min-height:46px;padding:10px 12px;border-radius:99px;font-size:14.5px;font-weight:700;cursor:pointer}
 .soundacts button:active{transform:scale(.96)}
 .soundacts .mnbtn{background:#ffe1ec;color:#a12c55}
@@ -1041,8 +1049,7 @@ function boostPlayer(){
 function shortRate(text,rate){
   if(rate)return rate;
   var n=String(text||"").replace(/[^\uAC00-\uD7A3]/g,"").length;
-  if(n<=1)return 1.12;
-  if(n===2)return 1.05;
+  if(n<=2)return 1;
   return 1;
 }
 function playFile(file,text,btn,rate){
@@ -1107,7 +1114,7 @@ function playFile(file,text,btn,rate){
     });
   }
   var newChunk=0;
-  var cmap={"5":5,"6":6,"7":7,"9":9,"A":10,"B":11,"C":12,"D":13,"E":14,"F":15,"G":16,"H":17,"I":18,"J":19,"K":20};
+  var cmap={"5":5,"6":6,"7":7,"9":9,"A":10,"B":11,"C":12,"D":13,"E":14,"F":15,"G":16,"H":17,"I":18,"J":19,"K":20,"L":21};
   for(var i=0;i<digits.length;i++){if(cmap[digits[i]])newChunk=cmap[digits[i]];}
   if(newChunk){
     if(typeof NEWAUD!=="undefined"&&NEWAUD[text]){if(!playEntry(NEWAUD[text]))doIdx();return;}
@@ -1133,12 +1140,18 @@ function pickVoice(){
   if(pick)ttsVoice=pick;
   return pick;
 }
+var __ttsUnlocked=false;
+document.addEventListener("pointerdown",function(){
+  if(__ttsUnlocked||!("speechSynthesis" in window))return;__ttsUnlocked=true;
+  try{var u0=new SpeechSynthesisUtterance(" ");u0.volume=0;u0.lang="ko-KR";speechSynthesis.speak(u0);}catch(e){}
+},{passive:true});
 function speakFallback(text,btn,rate){
   if(window.bgmDuck)bgmDuck();
   stopMark();
   if(!text||!("speechSynthesis" in window))return;
   try{
     cancelTTS();
+    try{speechSynthesis.resume();}catch(e2){}
     var u=new SpeechSynthesisUtterance(text);
     u.lang="ko-KR";u.volume=1;u.rate=rate||(String(text).replace(/[^\uAC00-\uD7A3]/g,"").length<=2?1:.92);u.pitch=1;u.onend=function(){if(window.bgmResumeSoon)bgmResumeSoon(900);};
     var pick=pickVoice();if(pick)u.voice=pick;
@@ -1185,7 +1198,7 @@ function playSongLine(text,btn,rate){
 
 /* 读音快+自然：韩剧每句是原片原声切片(aud16-20)，打开片段就后台预加载这一部的分片，
    手指按下按钮时也提前加载，点下立刻播；慢速用原声降速不变调，不用机器音。 */
-var AUD_CMAP={"5":5,"6":6,"7":7,"9":9,"A":10,"B":11,"C":12,"D":13,"E":14,"F":15,"G":16,"H":17,"I":18,"J":19,"K":20};
+var AUD_CMAP={"5":5,"6":6,"7":7,"9":9,"A":10,"B":11,"C":12,"D":13,"E":14,"F":15,"G":16,"H":17,"I":18,"J":19,"K":20,"L":21};
 function chunkForText(text){
   var digits=(text&&typeof AUDKEY!=="undefined"&&AUDKEY[text])||"";
   for(var i=0;i<digits.length;i++)if(AUD_CMAP[digits[i]])return AUD_CMAP[digits[i]];
@@ -1418,16 +1431,24 @@ var TABS=[["home","目录"],["intro","40音"],["words","单词"],["grammar","语
 var lastTabView=null;
 function renderTabs(){
   var tabsEl=document.getElementById("tabs");
-  if(lastTabView===view&&tabsEl.children.length)return;
-  lastTabView=view;
-  tabsEl.innerHTML=TABS.map(function(t){
+  if(!tabsEl.children.length){
     var dots={home:"#4f9fd0",words:"#e0527e",grammar:"#d9a91e",scenes:"#dd8438",intro:"#7a6fc0",match:"#d94f70",riize:"#e86a4e",review:"#43965a"};
-    return '<button class="'+(view===t[0]?"on":"")+'" data-tab="'+t[0]+'"><i class="tabdot" style="background:'+dots[t[0]]+'"></i>'+t[1]+'</button>';
-  }).join("");
+    tabsEl.innerHTML=TABS.map(function(t){
+      return '<button data-tab="'+t[0]+'"><i class="tabdot" style="background:'+dots[t[0]]+'"></i>'+t[1]+'</button>';
+    }).join("");
+  }
+  lastTabView=view;
+  Array.prototype.forEach.call(tabsEl.children,function(b){
+    b.classList.toggle("on",b.getAttribute("data-tab")===view);
+  });
 }
 var lastTabTap=0;
 function switchTab(b){
-  view=b.getAttribute("data-tab");session=null;match=null;drill=null;query="";sourceFilter="all";if(view==="riize")loadAudChunk(8);render();window.scrollTo(0,0);
+  var next=b.getAttribute("data-tab");
+  document.querySelectorAll(".popwrap,.sheetwrap,.writewrap,.mnsheet,.vidsheet").forEach(function(el){el.remove();});
+  if(deck){deck.sheet=false;deck.pop=false;}
+  if(next==="riize"&&view!=="riize"&&typeof interestTab!=="undefined")interestTab=null;
+  view=next;session=null;match=null;drill=null;query="";sourceFilter="all";if(view==="riize")loadAudChunk(8);render();window.scrollTo(0,0);
 }
 document.getElementById("tabs").addEventListener("pointerdown",function(e){
   var b=e.target.closest("[data-tab]");if(!b||b.getAttribute("data-tab")===view)return;
@@ -1717,8 +1738,16 @@ function isChapterEnd(){
   return !n||n.group!==c.group||(n.source||"")!==(c.source||"");
 }
 function chapterCards(c){return CARDS.filter(function(x){return x.stage===c.stage&&x.group===c.group&&(x.source||"")===(c.source||"");});}
-function deckNext(){
+function deckNext(skipDict){
   var c=deckCard();
+  if(!skipDict&&deck&&deck.stage==="intro"&&c&&c.stage==="sounds"&&(deck.picked!==null||deck.gaveUp)){
+    var node=(typeof dictationNodeFor==="function")?dictationNodeFor(deck.index):null;
+    if(node&&!(deck.dictDone&&deck.dictDone[deck.index])){
+      deck.dictDone=deck.dictDone||{};deck.dictDone[deck.index]=1;
+      startSoundDictation(node.cards,node.label,function(){deckNext(true);});
+      return;
+    }
+  }
   if(c&&(deck.stage==="words"||deck.stage==="grammar"||deck.stage==="scenes")&&isChapterEnd()&&deck.drillSkipIndex!==deck.index){
     deck.drillSkipIndex=deck.index;deck.sheet=false;deck.pop=false;
     startDrill(chapterCards(c),cleanLabel(c.group),"deck-next",deck.stage);
@@ -1739,6 +1768,21 @@ function answerDeck(choice){
   saveDeckPos();render();
   celebrate(correct,deck.stage,false,correct?"✓ 맞아요! 答对了":(choice===null?"没关系，先记住它":"✗ 아쉬워요 答错了"));
   if(c.audio&&(!cardVideo(c)||deck.stage==="intro"))playFile(c.audio,c.audioText,document.querySelector(".bigplay"));
+  if(deck.stage==="intro"&&c.stage==="sounds"){
+    var atIndex=deck.index,atId=c.id;
+    setTimeout(function(){
+      if(!deck||deck.stage!=="intro"||view!=="intro"||deck.index!==atIndex)return;
+      var cur=deckCard();if(!cur||cur.id!==atId||(deck.picked===null&&!deck.gaveUp))return;
+      if(document.getElementById("writewrap"))return;
+      if(document.querySelector(".mnsheet,.vidsheet,.popwrap"))return;/* 正在看谐音/视频/详情，不自动跳走，手动下一步会补默写 */
+      if(document.querySelector("#bigcard .video-slot iframe"))return;/* 正在看老师视频，不自动跳走 */
+      var node=dictationNodeFor(atIndex);
+      if(node&&!(deck.dictDone&&deck.dictDone[atIndex])){
+        deck.dictDone=deck.dictDone||{};deck.dictDone[atIndex]=1;
+        startSoundDictation(node.cards,node.label,function(){deckNext(true);});
+      }else deckNext(true);
+    },correct?1100:1900);
+  }
 }
 function openDeckAt(stage,cardId){
   view=stage;session=null;match=null;drill=null;deck=null;initDeck(stage);
@@ -1770,12 +1814,47 @@ function sheetHTML(stage,c){
   }
   return html+'</div></div>';
 }
+/* 40音老师选择：默认先延世老师（按音跳到讲这一组的分集），可切养乐多老师（跳到讲这个音的片段） */
+var YONSEI_PAGE={"ㅏ":[7,"基本元音篇"],"ㅓ":[7,"基本元音篇"],"ㅗ":[7,"基本元音篇"],"ㅜ":[7,"基本元音篇"],"ㅡ":[7,"基本元音篇"],"ㅣ":[7,"基本元音篇"],"ㅐ":[7,"基本元音篇"],"ㅔ":[7,"基本元音篇"],
+"ㅑ":[8,"Y行元音篇"],"ㅕ":[8,"Y行元音篇"],"ㅛ":[8,"Y行元音篇"],"ㅠ":[8,"Y行元音篇"],"ㅒ":[8,"Y行元音篇"],"ㅖ":[8,"Y行元音篇"],
+"ㅘ":[9,"W行元音篇"],"ㅙ":[9,"W行元音篇"],"ㅚ":[9,"W行元音篇"],"ㅝ":[9,"W行元音篇"],"ㅞ":[9,"W行元音篇"],"ㅟ":[9,"W行元音篇"],"ㅢ":[10,"ㅢ规则篇"],
+"ㄱ":[2,"松音篇"],"ㄷ":[2,"松音篇"],"ㅂ":[2,"松音篇"],"ㅈ":[2,"松音篇"],
+"ㄲ":[3,"紧音篇"],"ㄸ":[3,"紧音篇"],"ㅃ":[3,"紧音篇"],"ㅆ":[3,"紧音篇"],"ㅉ":[3,"紧音篇"],
+"ㅋ":[4,"送气音篇"],"ㅌ":[4,"送气音篇"],"ㅍ":[4,"送气音篇"],"ㅊ":[4,"送气音篇"],
+"ㄴ":[6,"无归属篇"],"ㅁ":[6,"无归属篇"],"ㄹ":[6,"无归属篇"],"ㅅ":[6,"无归属篇"],"ㅎ":[6,"无归属篇"],"ㅇ":[11,"收音篇"]};
+function yonseiBtnHTML(c){
+  var y=YONSEI_PAGE[c.prompt]||[7,"基本元音篇"];
+  return '<button class="soundvid" data-video="BV1UL411v7GT" data-page="'+y[0]+'" data-start="0">▶ 延世讲 '+esc(c.prompt)+' · '+y[1]+'</button>';
+}
+function yangBtnHTML(c){
+  var v=(typeof cardVideo==="function")?cardVideo(c):null;
+  if(!v)return "";
+  return '<button class="soundvid" data-video="'+v.bvid+'" data-page="'+(v.page||1)+'" data-start="'+(v.start||0)+'">▶ 养乐多讲 '+esc(c.prompt)+'</button>';
+}
+/* 节点默写：学完5个音、学完元音时，听发音默写刚学的字母，写完看答案自评 */
+function dictationNodeFor(index){
+  if(!deck||deck.stage!=="intro")return null;
+  var c=deck.cards[index];if(!c||c.stage!=="sounds")return null;
+  if(index===20)return {cards:deck.cards.slice(0,21).filter(function(x){return x.stage==="sounds";}),label:"元音学完了 · 默写"};
+  if((index+1)%5===0)return {cards:deck.cards.slice(index-4,index+1).filter(function(x){return x.stage==="sounds";}),label:"学完5个 · 默写"};
+  return null;
+}
+function startSoundDictation(cards,label,after){
+  var queue=cards.slice(),total=queue.length,done=0;
+  function next(){
+    if(!queue.length){if(after)after();return;}
+    var c=queue.shift();done++;
+    openWrite(c.prompt,c.audio,c.audioText,{dictation:true,dictLabel:label+" · 第"+done+"/"+total+"个",onDone:function(){next();},onSkip:function(){if(after)after();}});
+    setTimeout(function(){playFile(c.audio,c.audioText,null);},350);
+  }
+  next();
+}
 function deckHTML(stage){
   if(!deck||deck.stage!==stage)initDeck(stage);
   var c=deckCard();
   if(!c)return header()+'<div class="empty">这一类还没有卡。</div>';
   var revealed=deck.picked!==null||deck.gaveUp;
-  var nextLabel=(isChapterEnd()&&(stage==="words"||stage==="grammar"||stage==="scenes"))?"章节巩固 ›":(deck.index+1>=deck.cards.length?"回到开头":"下一张 ›");
+  var nextLabel=(isChapterEnd()&&(stage==="words"||stage==="grammar"||stage==="scenes"))?"章节巩固 ›":(deck.index+1>=deck.cards.length?"回到开头":(stage==="intro"?"下一个音 ›":"下一张 ›"));
   var inStage=function(x){return stage==="intro"?(x.stage==="sounds"||x.stage==="changes"):x.stage===stage;};
   var learned=CARDS.filter(function(x){return inStage(x)&&state(x.id).seen>0;}).length;
   var total=CARDS.filter(inStage).length;
@@ -1792,14 +1871,16 @@ function deckHTML(stage){
   +'<button class="bigplay" data-play="'+esc(c.audio||"")+'" data-text="'+esc(c.audioText)+'">🔊 '+(stage==="words"?"读音":stage==="intro"?"听发音":"听例句")+'</button>'
   +((stage==="words"||stage==="intro")?'<button class="writebtn" data-write="'+esc(c.prompt)+'" data-write-audio="'+esc(c.audio||"")+'" data-write-say="'+esc(c.audioText)+'">✎ 手写练习'+(stage==="intro"&&c.stage==="sounds"?"这个字母":"这个词")+'</button>':"")
   +(stage==="intro"?'<div class="soundacts">'
-    +(c.stage==="sounds"?'<button class="mnbtn" data-mnemonic="'+c.id+'">谐音记法</button><button class="soundvid" data-sound-video="'+c.id+'">▶ 养乐多讲 '+esc(c.prompt)+'</button>':"")
-    +'<button class="learnbtn" data-open="'+c.id+'">学这一张</button>'
-    +'<button class="readbtn" data-sound-read="'+c.id+'">🎙 跟读打分</button></div>'
+    +(c.stage==="sounds"?'<button class="mnbtn" data-mnemonic="'+c.id+'">谐音记法</button>'+yonseiBtnHTML(c)
+      +'<button class="learnbtn" data-open="'+c.id+'">学这一张</button>'+yangBtnHTML(c)
+      :'<button class="learnbtn" data-open="'+c.id+'">学这一张</button>')
+    +'<button class="readbtn" data-sound-read="'+c.id+'"'+(c.stage==="sounds"?' style="grid-column:1/-1"':"")+'>🎙 跟读打分</button>'
+    +'<div class="video-slot" style="grid-column:1/-1"></div></div>'
     +'<div id="scorebox" class="soundscore">'
     +((typeof scoreResult!=="undefined"&&scoreResult&&scoreResult.song==="40音 · "+c.prompt)?'<p class="note">跟读 '+scoreResult.score+' 分 · 你读的：'+esc(scoreResult.heard)+' · 跟读句：'+esc(scoreResult.line)+'</p>':"")
     +'</div>':"")
   +'<div class="deckq">'+esc(c.q)+'</div>'
-  +(!revealed?'<div class="hint">选答案，或左滑下一张 · 右滑上一张</div>':"")
+  +(!revealed?'<div class="hint">'+(stage==="intro"?"听发音，点一个答案，自动跳到下一个音":"选答案，或左滑下一张 · 右滑上一张")+'</div>':"")
   +'</section>';
   if(revealed){
     html+='<section class="deckdetail glass"><div class="feedback" style="margin:0 0 6px">'
@@ -1814,9 +1895,9 @@ function deckHTML(stage){
       +(revealed&&i===c.ans?" ✓":"")+(revealed&&i===deck.picked&&i!==c.ans?" ✗":"")+'</button>';
     }).join("")
   +'</div><div class="decknav">'
-  +'<button class="prevb" data-deck-prev="1" '+(deck.index===0?"disabled":"")+'>‹ 上一张</button>'
+  +'<button class="prevb" data-deck-prev="1" '+(deck.index===0?"disabled":"")+'>‹ '+(stage==="intro"?"上一个音":"上一张")+'</button>'
   +(!revealed?'<button class="mid" data-deck-giveup="1">不认识，看答案</button>'
-              :'<span class="mid">左滑也能下一张</span>')
+              :'<span class="mid">'+(stage==="intro"?"马上跳到下一个音":"左滑也能下一张")+'</span>')
   +'<button class="nextb" data-deck-next="1">'+nextLabel+'</button>'
   +'</div></div>';
   if(revealed&&deck.pop&&stage!=="intro")html+=popHTML(c,deck.picked===c.ans?"맞아요! 答对了":deck.gaveUp?"没关系，先记住这一张":"아쉬워요，稍后再练一次",
@@ -1826,7 +1907,7 @@ function deckHTML(stage){
 }
 function bindDeckSwipe(){
   var el=document.getElementById("bigcard");
-  if(!el||!deck)return;
+  if(!el||!deck||deck.stage==="intro")return;/* 40音不能随便滑，点选/下一步推进 */
   var sx=0,sy=0,dx=0,active=false;
   el.addEventListener("pointerdown",function(e){
     if(e.target.closest("button"))return;
@@ -1861,15 +1942,9 @@ function wordRow(c){
   +'<button data-open="'+c.id+'">学</button></div>';
 }
 function introHTML(){
-  /* 40音和后面页面一样：一音一卡大卡片，左滑下一张、右滑上一张，选答案学；
-     谐音、养乐多、学、手写、跟读都在卡上。音变8条接在40音后面一起刷（41-48张）。 */
-  var html=deckHTML("intro");
-  groupsOf(CARDS.filter(function(c){return c.stage==="changes";})).forEach(function(g){html+=groupRow(g);});
-  html+='<details class="yonseibox"><summary>延世老师带读（点开）</summary>'
-  +'<div class="yonseibtns">'
-  +[[2,"松音"],[3,"紧音"],[4,"送气音"],[7,"基本元音"],[8,"Y行"],[9,"W行"],[10,"ㅢ"],[11,"收音"]].map(function(v){return '<button data-yonsei="'+v[0]+'">▶ '+v[1]+'</button>';}).join("")
-  +'</div><div class="yonseiplayer" id="yonseiplayer"></div></details>';
-  return html;
+  /* 40音一屏一个音：延世按钮在养乐多上面（可切换老师），谐音/手写/跟读/学收进「更多练习」；
+     不再有独立的延世整块和字母目录页，音变8条接在40音后面顺序学。 */
+  return deckHTML("intro");
 }
 function tomorrowCount(){
   var end=new Date();end.setDate(end.getDate()+1);end.setHours(23,59,59,999);
@@ -2120,7 +2195,7 @@ function clipHTML(clip,allLines,group){
     html+='<div class="clipline"><div class="cliprow"><span class="clipnum">'+(i+1)+'</span><span class="spk">'+esc(l[0]||("第"+(i+1)+"句"))+'</span>'
     +(l[3]!=null?'<button class="cliptime" data-line-seek="'+l[3]+'" title="点一下，视频跳到这一句">▶ '+fmtClipTime(l[3])+'</button>':"")
     +(best?'<span class="clipbest">跟读最高 '+best+' 分</span>':"")+'</div>'
-    +'<div class="clipko" style="cursor:default">'+esc(l[1])+'</div>'
+    +'<button class="clipko" data-std-say="'+esc(l[1])+'" aria-label="听这一句">'+esc(l[1])+' 🔊</button>'
     +'<div class="clipacts">'
     +'<button data-std-say="'+esc(l[1])+'">🔊 听一句</button>'
     +'<button data-slow-say="'+esc(l[1])+'">🐢 慢速跟练</button>'
@@ -2346,6 +2421,7 @@ scene:"套用：뭐 하시는 겁니까? 你这是做什么？；축하드립니
 ];
 
 /*DRAMA_AUDKEY*/Object.assign(AUDKEY,{"엄마, 이거 뭐예요? 감자인가?": "G", "고구마 호박.": "G", "고구마 호박이 뭐야?": "G", "고구마 호박 몰라? 호박 맛 나는 노란 고구마.": "G", "고구마 호박이 아니라 호박고구마요, 어머님.": "G", "음, 맛있다. 마트 다녀오셨어요?": "G", "아니, 영기 엄마가 텃밭에서 캐 온 거야. 고구마 호박.": "G", "호박고구마요.": "G", "아니, 고구마 호박.": "G", "호박고구마. 호박고구마.": "G", "호박고구마, 됐냐?": "G", "저 할망구 왜 이래? 밥상에서 미쳤어?": "G", "호박고구마… 호박고구마…": "G", "준이 자고 있어서 못 보여 줘.": "G", "그게 아니고 있잖아.": "G", "뭐? 야! 니가 해! 넌 손이 없어?": "G", "그럼 사람 부르든가.": "G", "민용아!": "G", "아, 진짜 귀찮게 하네.": "G", "쟤가 누구 전화를 받고 저래?": "G", "잘 좀 해 봐.": "G", "오빠, 원래 변기는 오빠 담당이잖아.": "G", "너 자꾸 우리가 무슨 사이인지 잊나 본데.": "G", "알아요, 전남편. 아는데 원래 변기는 그쪽 담당이었잖아요.": "G", "애프터서비스라 생각해 주셨으면 좋겠네요.": "G", "아이씨, 도대체 뭘 넣었길래 진짜.": "G", "좀 비켜 주실래요?": "G", "예, 예.": "G", "엄마, 냉면이 최고죠?": "G", "그래, 진짜 맛있다. 하하하.": "G", "준하야, 너는 좀 더 먹어라.": "G", "엄마, 왜 그래요?": "G", "나 밥이 작아졌어. 위가 줄었나 봐.": "G", "아줌마, 한 그릇 더요!": "G", "둘 다 열 그릇째야, 열 그릇!": "G", "엄마는 더 먹을 수 있대.": "G", "설마 모자지간 아니야?": "G", "엄마, 이러면 안 돼요.": "G", "왜 이렇게 많이 먹냐?": "G", "할머니가 저렇게 먹냐? 그 아들은 왜 아직도 먹냐?": "G", "그러니까.": "G", "저거 한번 해 볼까요?": "G", "조심히 하세요. 넘어지지 마세요.": "G", "아, 자유다!": "G", "나는 자유다! 체면이고 자존심이고 다 버렸다!": "G", "할아버지, 너무 세게 뛰면 혈압 올라가요.": "G", "좀 살살 하세요.": "G", "아아아!": "G", "2월 15일 오후, 며칠째 체면을 구긴 할아버지는 그날도 체면을 지키지 못하고 골목 뒷문으로 빠져나갔다.": "G", "이번 주에 48시간을…": "G", "남자들은 다락방에 갇혔다.": "G", "내 카드로 성인영화관에 갔어?": "G", "도망쳐! 문 잠가!": "G", "윤 선생님 후임으로 내가 여러분들 담임을 맡게 됐는데, 이번 학기 얼마 안 남았지만 앞으로 잘 지내 봅시다.": "G", "네, 잘 지내 봐요.": "G", "아니, 보자. 어우, 나 십 년이 처음이라 되게 어색하다. 어쨌든 열심히 할게.": "G", "근데 반장은 누구지?": "G", "저요? 전데요.": "G", "내가 잘 몰라서 그러는데, 앞으로 반장한테 많이 물어봐야겠다.": "G", "예전 학급 운영 시스템을 제가 정리해서 메일로 보내 드릴게요.": "G", "고마워. 근데 결석한 사람이 있나 보다. 누구?": "G", "이윤호요.": "G", "이윤호?": "G", "잠깐! 선생님, 이윤호 지각 아닙니다.": "G", "그래, 그럼 취소.": "G", "선생님, 분명히 조회 종 친 후에 들어왔는데 왜 지각이 아니에요? 전 이해가 잘…": "G", "엄밀히 따지면 지각이긴 하지만…": "G", "지각이면 출석부에 기록하는 게 원칙 아닌가요?": "G", "그거야 선생님 마음이지.": "G", "그래, 내가 잘 몰라서 실수한 것 같다. 반장 말이 맞아. 원칙은 원칙이니까, 윤호 지각.": "G", "와, 선생님이 이랬다저랬다…": "G", "왔다, 왔다, 왔다!": "H", "얘들아, 먹깨비들! 니들이 좋아하는 거 먹어, 알았지?": "H", "열, 아홉, 여덟, 일곱, 여섯…": "H", "야, 너네 집인데 왜 라면은 내가 끓이지?": "H", "네가 끓인다고 했잖아.": "H", "둘, 하나!": "H", "나 니들한테 할 말이 있어. 먹깨비들 놀랄 것 같으니까 다 먹고 얘기할게.": "H", "뭔데, 그래?": "H", "사랑 고백이라도 돼?": "H", "아니야.": "H", "근데 홍도야, 너 지금 눈 뜨고 있니?": "H", "네, 멀쩡합니다.": "H", "안녕하세요.": "H", "어, 안녕. 어디 가?": "H", "환자분 상담요.": "H", "자, 홍도 군. 요즘 소화기과 했다고?": "H", "네, 방금 기관식도루 수술을 어시하고 나왔습니다.": "H", "그럼 흉관 나오겠네. 투 보틀과 쓰리 보틀의 차이가 뭐니?": "H", "힌트를 조금만 주시면…": "H", "힌트를 조금만 주시면 안 되나요?": "H", "오후 회진 때 봐야 돼요. NST는 괜찮았잖아요.": "H", "네, 근데 갑자기 레이트 디셀이 70 이하로 떨어지고 회복이 잘 안 돼요.": "H", "교수님, 처치실로 바로 오세요.": "H", "알았어.": "H", "생일 축하합니다. 생일 축하합니다. 사랑하는 교수님, 생일 축하합니다.": "H", "나 갈래.": "H", "아, 그래. 안녕하세요.": "H", "석형이 콜 와서 병원 갔어요. 벌써 통화했지?": "H", "고마워. 이것 좀 먹어 봐. 내가 직접 샀어.": "H", "잘 먹을게요.": "H", "송화야, 오늘 자고 갈래? 늦었잖아. 자고 가.": "H", "네?": "J", "석형이 방 치워 놨어.": "H", "갑자기 하혈을 한다고 했어요.": "H", "언제부터라고?": "H", "이삼일쯤요.": "H", "생리 때처럼 양이 많거나 통증이 있지는 않아?": "H", "그렇지는 않은 것 같아요.": "H", "선생님께 다 말씀드려. 얘가 이렇게 숙기가 없어요.": "H", "요즘 애들 다 발랑 까졌다 그러는데, 얘는 순해 빠져 가지고.": "H", "얘, 그럼 초음파 한번 볼게요. 초음파 해 보자.": "H", "어머니는 잠깐 밖에 계시면 검사 끝나고 다시 불러 드릴게요.": "H", "선생님, 이거 착상혈 이런 건 아니겠죠?": "H", "남자친구랑 한 이 주 됐나?": "H", "아이씨, 됐네. 저 임신한 건 아니겠죠?": "H", "아, 나 그럼 우리 엄마한테 죽는데. 아이, 그 새끼, 콘돔 끼라니까.": "H", "아직 몰라요. 하혈한다고 다 착상혈은 아니에요.": "H", "그러면 관계는 가져도 되는 건가요?": "H", "내 과자!": "H", "나 아니야. 난 편의점에서 사서 먹어.": "H", "진짜지?": "H", "얘가 날 닮아 가나. 점점 나 같아지네.": "H", "밥 시켰어?": "H", "어, 시켰어. 참치김밥도 시켰어?": "H", "뭐 하냐?": "H", "뭐 하긴, 과자 먹지.": "H", "그거 내 과자야.": "H", "아!": "H", "뭐가 아야. 그게 내 유일한 기쁨이고 낙이고 행복인데.": "H", "나도 이게 유일한 기쁨이고 낙이고 행복이야. 너 열받게 하는 거.": "H", "파이트!": "H", "송화는 안 와? 석형이는?": "H", "송화는 컨퍼런스. 석형이는 수술.": "H", "야, 너 다음 주 화요일 휴가 냈다며?": "H", "어, 엄마 생일. 차원 내려가.": "H", "주말에 안 하고?": "H", "그동안 그렇게 했는데 올해부터 제날에 챙겨 드리려고.": "H", "네 시간 운전 이제 힘들어서 못 해. KTX로 갔다가 KTX로 올라올 거야.": "H", "예매했어?": "H", "아직도 익준이가 예매해 줘?": "H", "어, 나 익준이 없으면 서울역 가서 표 끊어야 돼.": "H", "고향이 지방인데 코레일 아이디 없는 애는 얘밖에 없을 거야.": "H", "깔기 싫어? 인터넷으로 해.": "H", "귀찮아. 자주 내려가지도 않는데. 해 줄 거지?": "H", "그 표정 당장 치워. 안 해. 안 해.": "H", "우릴 다 보자고 하신 거예요?": "H", "얼마나 난리를 치실까?": "H", "표정이 싹 변하시더니… 어떡해요.": "H", "지금은 어떤 말씀을 해도 다 이해해야죠.": "H", "이해돼요, 저는. 저희도 정말 최선을 다했는데.": "H", "안정원 교수님은 민영이 때문에 석 달 동안 하루도 못 쉬었어요.": "H", "어, 교수님 오신다.": "H", "다들 그동안 고생 많으셨어요.": "H", "가서 일들 보세요.": "H", "저 혼자 봐도 되니까 얼른들 가 보세요. 할 일들 많으시잖아요.": "H", "선생님, 그동안 정말 감사했습니다.": "H", "음악이 나왔네.": "I", "아니, 뭐 벌써 꼬막 씨를 말려 부르는 거야? 아니면 꼬막하고 뭐 억하심정 있어?": "I", "뭐라?": "I", "저 집이 꼬막으로 도배를 했나 봐.": "I", "뭔 또 분들도 갑자기, 갑자기 뭐 비상식량이야?": "I", "자, 먹어라. 이게 진짜 마지막이다. 몇 개 안 남았다. 자, 무조건 먹어라.": "I", "밥상으로 간다, 치워라.": "I", "왜 그래? 우리 파산이야? 이제 완전 망한 거야?": "I", "첫눈 오는 날 고백하면 성공할 확률이 90%가 넘는다고 그래요.": "I", "아무래도 로맨틱한 분위기 때문이 아닐까 싶은데요.": "I", "지금 누군가를 사랑하고 계시다면, 그리고 고백을 망설이고 계신 분이 계시다면, 기회는 바로 오늘 밤입니다.": "I", "용기 내서 고백하시기 바랍니다. 성공 확률 무려 90%가 됩니다.": "I", "그 외 나머지 10%는 운명, 운명에 맡기면 되는 거죠.": "I", "자, 힘내세요! 오늘 고백하실 모든 분들의 사랑이 꼭 이루어지길 바랍니다.": "I", "끝으로 혹시 아직 사랑하는 누군가로부터 고백받지 못하신 분이 있다면, 너무 슬퍼하지 마세요.": "I", "모두는 누군가가 지금 당신을 사랑하고 있을지도 모릅니다.": "I", "그리고 불쑥 고백해 올지도 몰라요. 당신이 미처 알지 못했던 지난 오랜 시간 동안 당신을 좋아했었다고.": "I", "We are, we are, we are in the dark.": "I", "우리는 이제 어딜 향하나.": "I", "보라는 우리 동네에서 가장 똑똑한 아이입니다.": "I", "고등학교 시절 전교 1등을 도맡아 했고, 전국 석차 80등으로 서울대 수학교육과를 우수한 성적으로 들어간 수재 중의 수재입니다.": "I", "We are, we are, 여기는 어둠 밤.": "I", "오빠, 굿럭.": "I", "너희는 내가 화학 선생인 줄 알지? 개뿔 같은 소리야!": "I", "내가 화학 선생 말고 뭐라고?": "I", "음악 선생님!": "I", "오케이, 빙고! 자, 그럼 한번 시작해 보자. 원소주기율표부터 시작한다!": "I", "하나, 둘, 하나 둘 셋 넷! 수헤리베 붕탄질, 산플네 나마알, 규인황염 아르곤, 칼슘…": "I", "수헤리베 붕탄질, 산플네 나마알!": "I", "공식!": "I", "하나 둘 셋 넷! 마이너스 비 플러스 마이너스 루트 비 제곱 마이너스 사 에이시, 이 에이 분의…": "I", "오만 칠천 원이 없었어.": "I", "엄마! 얘 왜 이래?": "I", "그거 왜 택이한테 시켜, 니들이 다 먹어!": "I", "저는 안 고파서요.": "I", "택이는 어른들 상에 앉았다.": "I", "덕선이는 독서실에 앉았다.": "I", "책을 하나하나 꺼내서 책상에 놓았다.": "I", "공부 계획을 표로 그렸다.": "I", "필통을 정리하고 연필을 가지런히 놓았다.": "I", "책상을 깨끗이 닦았다.": "I", "이제 공부할 준비가 다 됐다.": "I", "나이가 스물여섯 살입니다. 그러니까 고졸 검정고시가 끝인 데…": "J", "고등학교 그만둔 거야, 안 간 거야? 어떻게 된 거야?": "J", "아깝습니다.": "J", "왜? 직장 생활 경력은?": "J", "영어, 제2외국어 뭐 이런 거 할 줄 아는 거 있나?": "J", "없습니다.": "J", "컴퓨터 활용 능력 2급 자격증이 있습니다.": "J", "잘했네. 끝.": "J", "네. 네?": "J", "알았어. 나 영업 3팀 대리 김동식이다. 내려와요.": "J", "식사하러 안 가세요?": "J", "아, 저 별로 배가 안 고파서요.": "J", "장그래 씨, 혹시 마마보이예요? 혼자서는 아무것도 못 합니까?": "J", "혼자서는 밥도 못 먹고…": "J", "저 그렇게까지 바보는 아닙니다. 정말 배가 안 고파서 그래요.": "J", "긴장해서겠죠?": "J", "장그래야.": "J", "네.": "K", "하나 흘렸네.": "J", "죄송합니다.": "K", "소리 내서 연습해 봤어?": "J", "발표할 때처럼 소리 내서 연습해 보라고. 눈으로만 읽을 때랑 많이 다르니까.": "J", "긴장하면 호흡이 짧아지거든. 멀리 있는 사람까지 생각해서 소리를 더 크게 내면 숨이 많이 딸려.": "J", "마이크 있다고 안심하지 말고. 그게 더 힘들어.": "J", "스피커로 자기 긴장한 숨소리까지 들어 봐. 더 긴장하지?": "J", "시간도 재 보면 더 좋고.": "J", "대리님.": "J", "미팅 메모 정리 따위 가짜라서 못 하겠지? 아니, 나랑 한 미팅이 가짜였어?": "J", "상황이 급해서, 말씀도 없으셔서 사업계획서 먼저 처리하고 드리려 했습니다.": "J", "재무팀에서 연락이 왔는데 오늘 중으로 넘겨야 예산 처리가 가능하다고 해서요.": "J", "그럼 밤을 새서라도 해야 될 거 아니야? 업체 선정 회의 들어가야 되는데 어떡할 거야?": "J", "아, 내가 이래서 여자랑 일을 못 하겠다는 거야. 희생정신도 없고 말이야. 뭘 기대해?": "J", "뭐가 이렇게 뻣뻣해? 죄송하다고 안 해?": "J", "가 봐, 꼴도 보기 싫어.": "J", "요즘 규제가 풀려서 소기업 사업장도 지원받을 수 있다던데요.": "J", "그래요? 한번 알아볼게요.": "J", "문을 이렇게 세게 닫은 게 아닌데. 아, 내 자리는 여기지?": "J", "제가 도대체 뭐부터 하면 됩니까?": "J", "아, 부장님! 아니, 사장님!": "J", "아니, 제가 오면서 이 건물 싹 다 돌아봤거든요. 옥상이 너무 작아. 이 옥상 어떡해.": "J", "장그래, 구직 사이트에 구인 공고 걸린 거 빨리 내려. 내가 저쪽 15층이 지겨워서 못 다니겠으니까 빨리 내려.": "J", "야, 뭐 하는 거야? 우리도 엄연한 절차가 있어요. 제대로 뽑아야 돼요.": "J", "절차? 아니, 판을 흔들라며. 제도 탓으로 하세요.": "J", "왜 그러세요, 또?": "J", "아니, 장그래가 판을 흔드는 건 받아주고 전 안 됩니까? 받아 줘! 해달라고!": "J", "싫어. 싫어. 너 어디 가지 마. 가지 마. 야, 구원! 이리 와!": "J", "일합시다!": "J", "장그래 씨, 남대문 열렸네요?": "J", "인사 잘 받았다.": "J", "장그래 씨, 남대문 열렸네.": "J", "안 믿습니다.": "J", "아, 전 이번에는 진짜인데.": "J", "다들 고맙다. 나는 오늘 이 시간부터 많은 청탁을 듣게 될 겁니다.": "K", "하지만 여러분 앞, 내가 법조인으로서 처음 발을 들인 형사3부 내 동료들 앞에서는 지금 이 순간을 나는 가장 오래 기억하겠습니다.": "K", "변할 건 없습니다. 나도 여러분도 한 가지만 기억하면 됩니다.": "K", "법불아귀, 법은 귀한 자에게 아첨하지 않고, 승불요곡, 먹줄은 굽은 곳을 따라 휘지 않는다.": "K", "법불아귀, 승불요곡. 귀한 자였습니다.": "K", "정의, 야망, 탐욕, 죄악.": "K", "이 손은 어떤 손일까?": "K", "네, 부장님.": "K", "당장 튀어 와. 어디서 수사 중인 사건을 방송 나가 떠들어?": "K", "너 정신 뭐를 어따 팔아먹었어?": "K", "이게 지금 죄송하단 태도야? 니 눈엔 동료들이 다 개똥으로 보이지?": "K", "사람들 병신 만든 소감이 어때?": "K", "일 벌려 놓고 죄송하답니다. 경위서 써.": "K", "어딜 가? 여기 서서 써.": "K", "하루 새 천국과 지옥을 오간 감상이 어때?": "K", "집과 사무실을 오간 감상입니다.": "K", "사실인가? 전부?": "K", "내사 시작되면 저도 제 살길 찾아야죠. 겪어 봤잖아요. 내부고발자가 어떻게 되는지.": "K", "내부고발로 죽나, 내사로 잘리나, 전 이 사건에서 밀려나겠죠.": "K", "TV에까지 나와야 했던 거 보면 그쪽도 다급하긴 한 거죠?": "K", "이슈든 여론이든, 중단 없이 수사하려면 뭐든 이용해야죠.": "K", "그냥 다 터뜨리죠? 박무성이 누군지. 그게 더 빠를 텐데.": "K", "김경서가 진범을 덮으려고 한 건 왜 발표 안 했습니까?": "K", "몇 년 전에 청주지검에서 검사장하고 부장판사가 내부고발된 적이 있었거든요.": "K", "그래서요?": "K", "혐의 입증돼서 파면됐죠.": "K", "오, 정의 제대로 됐네.": "K", "나중에 잠잠해지니까 둘 다 행정소송을 걸어서 파면 취소 받아내더라고요.": "K", "검사장은 연수원장으로 복귀해서 정년 퇴임까지 했고, 부장판사는 변호사 사무소 개업해서 지금도 잘 먹고 잘 사는 중입니다.": "K", "안 그런 사람들 많겠지?": "K", "있겠죠. 박무성이 그런 말을 하더라고요.": "K", "자기가 무수히 많은 접대를 7년 동안 각계각층에 했다는데, 그거 거절했던 사람이 딱 둘뿐이었다고요. 7년 동안.": "K", "그중 하나가…": "K", "이 사건은 이상하고 수상한 거예요.": "K", "또 만났네요? 한여진 경위입니다. 여기 증거보관실 어딥니까?": "K", "어머, 검사한테 까였다면서요?": "K", "어떤 놈이 우리 경위님을 물먹였어?": "K", "이 놈. 다시 물먹이러 가는 중.": "K", "남자친구 있습니까?": "K", "아이고, 허리 접혀요. 편했어요? 편한데?": "K", "드디어 머리가 나왔습니다.": "K", "여기 소주 한 병이랑 우동, 라면 먹어요. 말고 라면 주세요.": "K", "이럴 거면 범인 잡아서 뭐예요?": "K", "범인은 잡는 겁니다. 잡아서 뭘 어떻게 하는 게 아니고요.": "K", "죽은 사람만 희생자가 아니에요. 범죄로 상처받은 모든 사람은…": "K", "사실 나도 처음에 경환이 의심했었어.": "K", "아버지 장례식에서 눈물 한 방울 안 흘리고 핸드폰만 만져 대는 게…": "K", "박무성은 채권자들 때문에 입을 옷도 못 챙겨 나왔다고 했어요.": "K", "그게 왜요?": "K", "그런데도 경환이 방에는 옷이며 책이며 웬만한 건 다 갖춰져 있더라고요.": "K", "아버지랑 안 맞아서 전부터 할머니 집에 와서 살았을 겁니다.": "K", "아, 그것도 모르고 그렇게 무작정 의심부터 했어.": "K", "몰랐으니까요.": "K", "저는 한남동으로 갑니다.": "K", "네, 저 어머니 욕심에 좀 뵙고 갈게요.": "K", "뭐 하시는 겁니까? 안 놔요?": "K", "검사님이 놓으십시오. 이것도 폭력입니다.": "K", "폭력 같은 소리 하고 자빠졌네. 네가 뭔데 참견이야? 언제부터 남의 일에…": "K", "니들 둘이? 놓으십시오, 말씀하세요. 어디 안 가요?": "K", "여기 계셨습니까? 방금 발표 봤습니다. 축하드립니다, 검사장님.": "K", "축하드립니다, 검사장님.": "K"});
+/*ANIME_SOUND_AUDKEY*/Object.assign(AUDKEY,{"루피는 오늘 친구들과 병원 놀이를 하기로 했어요.":"L","물론! 제가 의사 선생님이죠!":"L","안녕":"L","루피!":"L","괜찮니, 루피?":"L","괜…괜…괜찮아":"L","오늘 병원 놀이 하기로 했지?":"L","그럼 누가 먼저 환자 할래?":"L","그럼 아까 누가 나한테 공을 맞혔지?":"L","좋아! 크롱, 이리 와 앉아":"L","걱정 마. 주사는 놓지 않을 거야":"L","자, 숨을 크게 들이마시세요":"L","어디…":"L","어머, 크롱 너 배가 많이 고프구나":"L","이걸로 알 수 있어":"L","그럼, 크롱 지금 배고프지?":"L","못 믿겠으면 여기 와 앉아 봐야지":"L","아… 아니야, 난 조금 이따가":"L","한 번에 하나씩만 먹어야지":"L","그래":"L","오?":"L","뽀로로가 사탕을 숨기고 있네요":"L","어서들 와":"L","뭐 하고 있었어?":"L","아무것도":"L","모두 자리에 앉아":"L","우리 다 같이 놀이터에 가서 노는 건 어때?":"L","노는 게 제일 좋아":"L","뽀로로, 노는 걸 너무 좋아해":"L","친구들 모여라!":"L","난 할 일이 있어서 집에 가 봐야겠어":"L","요리를 좋아하는 루피는 오늘도 요리책을 보고 있네요":"L","고소하고 맛있는 거라고":"L","친구들이 좋아하겠는걸":"L","좋아!":"L","버터":"L","이만 하면 요리 준비 다 됐어":"L","이 숲속 마을의 귀염둥이는 뽀로로지요":"L","이 숲속 마을의 사고뭉치도 뽀로로지요":"L","자자자자":"L","있어, 냄새지?":"L","루피네 집이야":"L","이제 친구들을 불러 와야겠다":"L","오늘도 요리책을 보고 있네요":"L","요리 준비 다 됐어":"L","루피가 그림 퍼즐을 맞추고 있네요":"L","여기에 맞추면":"L","다 됐다":"L","안녕, 루피":"L","안녕, 포비":"L","낚시하러 가는 거야?":"L","같이 갈래?":"L","그래, 잠깐만 기다려":"L","참":"L","포비, 어서 가자":"L","루피야":"L","루피가 없나 봐":"L","들어가서 기다릴까?":"L","이게 나라고?":"L","뽀로로, 크롱":"L","아직 자고 있니?":"L","루피, 아침부터 웬일이야?":"L","뽀로로, 바닷가에 이상한 게 있어서":"L","이상한 거?":"L","뽀로로, 저거야":"L","아무것도 아닌 것 같은데":"L","크롱, 같이 가 보자":"L","뭐? 왜, 무서워?":"L","그럼 나 혼자 가 보지 뭐":"L","어디":"L","바닷가에 이상한 게 있어서":"L","길도 산도 다 눈에 덮여 버렸어":"L","그럼 친구들도 못 보는 거야?":"L","아, 가서 눈 치우는 걸 도와주자":"L","포비와 해리는 뽀로로네 집으로 갔어요":"L","뽀로로, 크롱, 얘들아":"L","문이 안 열려":"L","나도 왔어":"L","안녕, 해리":"L","다들 여기 있었구나":"L","그런데 에디하고 로디는 안 보이네":"L","그러네":"L","우리가 가 보자":"L","나올 때 조심하고":"L","뽀로로와 친구들이 에디네 집으로 가고 있어요":"L","여긴 눈이 없네":"L","어디 보자":"L","응, 멋진 걸":"L","응, 뽀로로, 크롱":"L","뭐하고 있었어?":"L","눈 사람이네":"L","만지지 마":"L","잘못하면 부서진단 말이야":"L","이건 신부":"L","이건 신랑이야":"L","멋있지":"L","신랑?":"L","뽀로로":"L","무슨 생각을 하고 있는 거야?":"L","아무것도 아니야":"L","이번에 귀여운 아기 눈사람을 만들어야지":"L","그걸 마시면 누구든지 온종일 걸어다니게 하는 마법의 수프였습니다":"L","마법의 수프":"L","나도 만들어 볼까":"L","루피가 마법의 수프를 만들고 있네요":"L","다음은 뭐지?":"L","장미꽃잎 세 개":"L","집에 없나?":"L","안에서 무슨 소리가 나는 거 같은데?":"L","고추를 세 번 뿌리고":"L","루피야, 여기서 있구나":"L","너희들":"L","마법의 수프를 만들고 있었어":"L","그만 가줄래?":"L","나 이거 계속 만들어야 되거든":"L","그렇게 말이야":"L","루피가 많이 화났나 봐":"L","우리가 너무 심했던 것 같아":"L","어떡하지?":"L","좋은 생각이 났어":"L","루피가 만든 수프를 먹고 마법에 걸린 척하는 거야":"L","오늘도 날씨가 좋네":"L","다행이다":"L","얘들아 빨리 와!":"L","루피가 웬 일이지? 축구를 다 하자 그러고":"L","그럼 받아":"L","이럴 수가":"L","좋아":"L","여기야 여기 뽀로로":"L","받아":"L","그럼 그렇지":"L","역시 루피야":"L","이게 어떻게 되는 거지?":"L","모르겠어":"L","얘들아 우리 다른 운동도 하지 않을래?":"L","받아라":"L","내가 받을게":"L","루피가 정말 잘하는구나":"L","뭐 이 정도라 놀라기도 해":"L","이번엔 친구들이 야구를 하고 있네요":"L","이거 못 칠까":"L","루피가 이제 모든 운동을 잘하게 됐어요":"L","축구를 다 하자 그러고":"L","다른 운동도 하지 않을래?":"L","친구들이 야구를 하고 있네요":"L","뽀로로와 친구들이 바다낚시를 하고 있네요":"L","뽀로로가 잡았어":"L","정말 크다":"L","고마워":"L","얘들아":"L","제이구나":"L","얘들아, 많이 잡았어?":"L","뽀로로가 조그만 거 잡았어":"L","에디, 멸치 한 마리도 못 잡았어":"L","그랬구나":"L","제이야":"L","나도 그거 좀 타봐도 돼?":"L","그럼그럼":"L","이리 와":"L","타봐":"L","루피":"L","루피야, 무리하지 마":"L","나도 처음엔 그랬어. 천천히 다시 해 보자":"L","됐다":"L","잘했어, 루피":"L","이제 천천히 일어서 봐":"L","아이구":"L","괜찮아":"L","그 정도면 잘한 거야. 다시 해보자":"L","바다낚시를 하고 있네요":"L","천천히 다시 해 보자":"L","파이를 다 만든 루피는 기분이 아주 좋은 것 같네요":"L","정말 맛있다":"L","와~ 예쁘다":"L","루... 루피":"L","저 이 꽃다발을...":"L","내 꽃을 받아주겠어?":"L","파이를 다 만든 루피":"L","기분이 아주 좋은 것 같네요":"L","백설공주가 나타나자 거울이 말했습니다":"L","안녕하세요. 이 세상에서 가장 예쁜 백설공주님":"L","그러던 어느날 백설공주는 마녀가 준 사과를 먹고 잠이 들어버렸습니다":"L","어떡해?":"L","그런데 멋진 왕자님이 뽀뽀를 하자 백설공주는 잠에서 깨어났습니다":"L","그리고 공주님과 왕자님은 행복하게 살았습니다":"L","와~ 멋지다":"L","아, 그래":"L","거울아 거울아, 세상에서 누가 제일 예쁘니?":"L","세상에서 가장 예쁜 이는 루피이라구나":"L","밖에 나갔나?":"L","너희들이 왔구나":"L","어서 와":"L","사과를 가져왔는데":"L","같이 먹자":"L","그러던 어느날":"L","백설공주는 마녀가 준 사과를 먹고":"L","잠이 들어버렸습니다":"L","만약 나도 사과를 먹다가 잠이 들면":"L","멋진 왕자님이 나타나서 뽀뽀해 줄까?":"L","왜 이렇게 졸리지?":"L","거울아 거울아":"L","백설공주":"L","멋진 왕자님":"L","아":"L","야":"L","어":"L","여":"L","오":"L","요":"L","우":"L","유":"L","으":"L","이":"L","애":"L","얘":"L","에":"L","예":"L","와":"L","왜":"L","외":"L","워":"L","웨":"L","위":"L","의":"L","가":"L","나":"L","다":"L","라":"L","마":"L","바":"L","사":"L","자":"L","차":"L","카":"L","타":"L","파":"L","하":"L","까":"L","따":"L","빠":"L","싸":"L","짜":"L"});
 function interestDeck(tab){
   if(interestDeckCache[tab])return interestDeckCache[tab];
   var deck=[];
@@ -2422,7 +2498,7 @@ function riizeHTML(){
     +'<h2>'+mod[1]+' '+mod[2]+'</h2><span class="cnt">'+(interestIdx+1)+'/'+deck.length+(best?' · 最高 '+best+'分':"")+'</span></div>'
     +'<div class="deckprog"><i style="width:'+Math.round((interestIdx+1)/deck.length*100)+'%"></i></div>';
   }
-  +(interestTab==="drama"?'<div class="dramacat"><div class="dramacatnote">第1批 30段 · 持续更新中 · 搞笑一家人1-6 / 机智医生生活7-12 / 请回答1988 13-18 / 未生19-24 / 秘密森林25-30 · 点数字跳段</div><div class="dramachips">'
+  html+=(interestTab==="drama"?'<div class="dramacat"><div class="dramacatnote">第1批 30段 · 持续更新中 · 搞笑一家人1-6 / 机智医生生活7-12 / 请回答1988 13-18 / 未生19-24 / 秘密森林25-30 · 点数字跳段</div><div class="dramachips">'
     +deck.map(function(d,i){return '<button class="dramachip'+(i===interestIdx?' on':'')+'" data-interest-jump="'+i+'" title="'+esc(d.group)+'">'+(i+1)+'</button>';}).join("")
     +'</div></div>':"")
   +'<section class="intcard glass" id="intcard" aria-label="'+esc(it.line)+'">'
@@ -2450,9 +2526,9 @@ function riizeHTML(){
     if(notes.length)html+='<div class="gramnotes"><b>这一句的语法</b>'+notes.map(function(n){return '<p>'+esc(n)+'</p>';}).join("")+'</div>';
   }
   html+='<div class="lyricbtns">'
-  +(interestTab==="drama"&&it.clip
-    ?'<button class="primary" data-clip-say-all="1">🔊 原声逐句连播</button>'
-     +'<button data-clip-say-all="0.7">🐢 慢速原声连播</button>'
+  +((interestTab==="drama"||interestTab==="anime")&&it.clip
+    ?'<button class="primary" data-clip-say-all="1">🔊 '+(interestTab==="drama"?"原声":"标准读音")+'逐句连播</button>'
+     +'<button data-clip-say-all="0.7">🐢 慢速逐句连播</button>'
     :'<button class="primary" data-std-say="'+esc(it.line)+'">🔊 标准发音整段</button>'
      +'<button data-slow-say="'+esc(it.line)+'">🐢 慢速逐字</button>')
   +'<button class="dark" data-read-score="'+interestIdx+'">🎙 跟读打分</button>'
@@ -3460,19 +3536,100 @@ function exClipHTML(c,auto,noVideo){
            :(auto?videoHTML(c,true):'<button class="primary" data-video="'+ex.bvid+'" data-start="'+(ex.start||0)+'">▶ 看这一句（片段在卡里播）</button><div class="video-slot"></div>'))
   +'</div>';
 }
+
+/* 例句视频补齐：以前只有2张卡有例句片段，其余全空着。现在两条路都只放「显示的句子=视频里说的句子」：
+   1) 动画/韩剧片段里正好有这个词的台词（逐句核对过的SHORT_CLIPS，带时间点直接跳到那一句）；
+   2) 歌词里有这个词的那一句（MV/舞台视频跳到那一句）。对不上的不硬凑。 */
+var __clipMatchCache={};
+function clipMatchFor(c){
+  if(!c||(c.stage!=="words"&&c.stage!=="scenes")||!c.prompt||c.prompt.length<2)return null;
+  if(c.prompt==="사과"||c.prompt==="사과하다"||c.prompt==="하자")return null;/* 사과苹果/道歉、하자瑕疵/一起做，片段里是另一个意思，不凑 */
+  if(c.id in __clipMatchCache)return __clipMatchCache[c.id];
+  /* 词干也算：공부하다→공부、마시다→마시、전화를 받다→전화를 받，台词里说的就是这个词 */
+  var base=c.prompt.split("/")[0].trim(),variants=[base];
+  if(/하다$/.test(base)&&base.length>=4)variants.push(base.slice(0,-2));
+  if(/되다$/.test(base)&&base.length>=4)variants.push(base.slice(0,-2));
+  if(/다$/.test(base)&&base.length>=3)variants.push(base.slice(0,-1));
+  variants=variants.map(function(v){return v.trim();}).filter(function(v,i){return v.length>=2&&/[가-힣]$/.test(v)&&variants.indexOf(v)===i;});
+  var best=null;
+  variants.forEach(function(v){
+    var re=new RegExp("(^|[\\s\"“'(])"+v.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(은|는|이|가|을|를|에|에서|도|만|와|과|랑|의|으로|로|부터|까지|처럼|보다|하고|입니다|이에요|예요|이야|이다|야|세요|니까|면|게요|한|할|하는|해서|하면|했|해요|합니다|고|지|잖아|거든|는데|면서|지만|거나|도록|게|기|이|히)?([\\s.,!?…\"')]|$)");
+    if(typeof SHORT_CLIPS!=="undefined")SHORT_CLIPS.forEach(function(cl){
+      cl.lines.forEach(function(l){
+        if(re.test(l[1])){
+          var score=(cl.tab==="drama"?0:100000)+l[1].length;/* 韩剧优先，动画其次，歌词最后 */
+          if(!best||score<best.score)best={score:score,bvid:cl.bvid,start:(l[3]!=null?l[3]:(cl.start||0)),line:l[1],zh:l[2],src:cl.group,mark:v};
+        }
+      });
+    });
+  });
+  __clipMatchCache[c.id]=best;
+  return best;
+}
+/* 语法卡补视频：从语法点本身提关键词（-는 바람에→바람에、-지만→지만），
+   在韩剧/动画台词里找真的用了这个语法的那一句；太泛的词（하다/보다/하면…）不算，宁缺勿错。 */
+var __grammarClipCache={};
+function grammarClipMatchFor(c){
+  if(!c||c.stage!=="grammar"||!c.prompt)return null;
+  if(c.id in __grammarClipCache)return __grammarClipCache[c.id];
+  var STOP={"주다":1,"보다":1,"하다":1,"가다":1,"오다":1,"있다":1,"없다":1,"되다":1,"이다":1,"않다":1,"싶다":1,"못하":1,"하면":1,"하고":1,"해도":1,"물론":1,"보세요":1,"아무":1,"보면":1,"았다":1,"었다":1,"말고":1};
+  var keys=[],p=c.prompt.replace(/\([^)]*\)/g,"").replace(/___/g," ").replace(/·/g,"/").replace(/~/g," ");
+  p.split("/").forEach(function(part){
+    var toks=part.split(/\s+/).map(function(t){return t.replace(/^[-?.,!¹²³]+|[-?.,!¹²³]+$/g,"");})
+      .filter(function(t){return /^[가-힣]+$/.test(t);});
+    if(!toks.length)return;
+    var last=toks[toks.length-1];
+    if(last.length<2)return;
+    var k=(/다$/.test(last)&&last.length>=3)?last.slice(0,-1):last;
+    if(k.length>=2&&!STOP[k])keys.push({sp:toks.length>=2||k==="대로",k:k});
+  });
+  var best=null;
+  if(keys.length&&typeof SHORT_CLIPS!=="undefined")SHORT_CLIPS.forEach(function(cl){
+    cl.lines.forEach(function(l){
+      for(var i=0;i<keys.length;i++){
+        var hit=keys[i].sp?(" "+l[1]).indexOf(" "+keys[i].k)>=0:l[1].indexOf(keys[i].k)>=0;
+        if(hit){
+          var score=(cl.tab==="drama"?0:100000)+l[1].length;
+          if(!best||score<best.score)best={score:score,bvid:cl.bvid,start:(l[3]!=null?l[3]:(cl.start||0)),line:l[1],zh:l[2],src:cl.group,mark:keys[i].k};
+          break;
+        }
+      }
+    });
+  });
+  __grammarClipCache[c.id]=best;
+  return best;
+}
+function sentenceVideoHTML(meta,line,zh,bvid,start,mark){
+  return '<div class="kpop"><div class="meta">'+esc(meta)+' · 点单词听发音</div>'
+  +'<div class="line">'+koTokens(line,mark)+'</div>'+(zh?'<div>'+esc(zh)+'</div>':"")
+  +'<button class="primary slowsay" data-slow-say="'+esc(line)+'">🐢 慢速播放完整句子</button>'
+  +'<button class="primary" data-video="'+esc(bvid)+'" data-start="'+(start||0)+'">▶ 看这一句（视频跳到 '+fmtTime(start||0)+'，卡里直接播）</button><div class="video-slot"></div>'
+  +'</div>';
+}
+function cardSentenceVideoHTML(c){
+  if(EX_CLIPS[c.id])return "";
+  /* 优先级：韩剧/综艺片段里有这个词/这个语法 > 动画片段 > 歌词（歌词难辨认，只作备选并标明是歌词） */
+  var m=clipMatchFor(c);
+  if(m)return sentenceVideoHTML("📺 片段里这一句 · "+m.src+" · 台词与中韩字幕一致",m.line,m.zh,m.bvid,m.start,m.mark||c.prompt);
+  var g=grammarClipMatchFor(c);
+  if(g)return sentenceVideoHTML("📺 片段里这个语法 · "+g.src+" · 台词与中韩字幕一致",g.line,g.zh,g.bvid,g.start,g.mark);
+  var k=c.kpop;
+  if(k&&k.bvid&&k.line)return sentenceVideoHTML("🎤 歌词里这一句 · "+k.artist+"《"+k.song+"》",k.line,k.zh,k.bvid,k.start||0,k.surface||c.prompt);
+  return "";
+}
 function detailHTML(c,auto,noVideo){
   var html='<div class="detail"><div class="dt">'+esc(c.title)+'</div>';
   c.lines.forEach(function(l){if(l.label==="出处")return;html+='<div><span class="lab">'+esc(l.label)+'：</span>'+esc(l.text)+'</div>';});
-  if(c.exKo)html+='<div><span class="lab">例句（点单词听发音）：</span>'+koTokens(c.exKo)+(c.exZh?"（"+esc(c.exZh)+"）":"")+'</div>';
+  if(c.exKo)html+='<div><span class="lab">例句（点单词听发音）：</span>'+koTokens(c.exKo)+(c.exZh?"（"+esc(c.exZh)+"）":"")+' <button class="play" data-std-say="'+esc(c.exKo)+'" aria-label="听整句例句">🔊</button></div>';
   if(c.polite||c.casual){
     html+='<div class="polite">';
-    if(c.polite)html+='<div class="prow"><div class="txt"><div class="tag">敬语 · 对老师/长辈/店员 · 点单词听发音</div>'+koTokens(c.polite)+'</div><button class="play" data-play="'+esc(c.politeAudio||"")+'" data-text="'+esc(c.polite)+'" aria-label="听整句">▶</button></div>';
-    if(c.casual)html+='<div class="prow casual"><div class="txt"><div class="tag">日常 · 对朋友（半语）· 点单词听发音</div>'+koTokens(c.casual)+'</div><button class="play" data-play="'+esc(c.casualAudio||"")+'" data-text="'+esc(c.casual)+'" aria-label="听整句">▶</button></div>';
+    if(c.polite)html+='<div class="prow"><div class="txt" data-std-say="'+esc(c.polite)+'" style="cursor:pointer"><div class="tag">敬语 · 对老师/长辈/店员 · 点句子听整句</div>'+koTokens(c.polite)+'</div><button class="play" data-play="'+esc(c.politeAudio||"")+'" data-text="'+esc(c.polite)+'" aria-label="听整句">▶</button></div>';
+    if(c.casual)html+='<div class="prow casual"><div class="txt" data-std-say="'+esc(c.casual)+'" style="cursor:pointer"><div class="tag">日常 · 对朋友（半语）· 点句子听整句</div>'+koTokens(c.casual)+'</div><button class="play" data-play="'+esc(c.casualAudio||"")+'" data-text="'+esc(c.casual)+'" aria-label="听整句">▶</button></div>';
     html+='</div>';
   }
   if(c.compare)html+='<div class="compare"><b>讲法比对</b><br>'+esc(c.compare)+'</div>';
   html+=exClipHTML(c,auto,noVideo);
-
+  html+=cardSentenceVideoHTML(c);
   html+='</div>';
   return html;
 }
@@ -3488,20 +3645,21 @@ function popHTML(c,feedback,btns){
 }
 /* ---------- 手写练习 ---------- */
 function openWrite(text,audioFile,audioText,opts){
-  opts=opts||{};var twice=!!opts.twice,round=1;
+  opts=opts||{};var twice=!!opts.twice,round=1,dictation=!!opts.dictation,dictRevealed=false;
   var old=document.getElementById("writewrap");if(old)old.remove();
   var chars=String(text).split("").filter(function(ch){return /[가-힣]/.test(ch);});
   if(!chars.length)chars=[String(text)];
   var wrap=document.createElement("div");
   wrap.className="writewrap";wrap.id="writewrap";
   wrap.innerHTML='<div class="writesheet" role="dialog" aria-label="手写练习"><div class="popgrab"></div>'
-  +'<h3 id="wtitle">手写练习 · '+esc(text)+(twice?' · 第1遍描红':'')+'</h3><p class="wsub" id="wsub">'+(twice?'必须写两遍：第一遍照着淡字描红，写完自动进第二遍无描红自己写。':'用手指照着淡字描一遍，写完点「隐藏描红」自己再写一次。')+'韩语一个字一个格子，顺序别乱。</p>'
+  +'<h3 id="wtitle">'+(dictation?esc(opts.dictLabel||"默写"):'手写练习 · '+esc(text)+(twice?' · 第1遍描红':''))+'</h3><p class="wsub" id="wsub">'+(dictation?'听发音，把这个字母默写出来，没有描红。点🔊可以再听一遍。':(twice?'必须写两遍：第一遍照着淡字描红，写完自动进第二遍无描红自己写。':'用手指照着淡字描一遍，写完点「隐藏描红」自己再写一次。')+'韩语一个字一个格子，顺序别乱。')+'</p>'
   +'<canvas id="writecanvas"></canvas>'
-  +'<div class="writebtns">'+(twice?'':'<button id="wguide">隐藏描红</button>')+'<button id="wclear">清除重写</button>'
-  +'<button id="wspeak">🔊 听读音</button><button class="primary" id="wdone">'+(twice?'写完第一遍 ›':'写完了')+'</button></div></div>';
+  +'<div class="writebtns">'+((twice||dictation)?'':'<button id="wguide">隐藏描红</button>')+'<button id="wclear">清除重写</button>'
+  +(dictation?'<button id="wskip">跳过默写</button>':'')
+  +'<button id="wspeak">🔊 听读音</button><button class="primary" id="wdone">'+(dictation?'写完了，看答案':twice?'写完第一遍 ›':'写完了')+'</button></div></div>';
   document.body.appendChild(wrap);
   var canvas=wrap.querySelector("#writecanvas"),ctx=canvas.getContext("2d");
-  var strokes=[],cur=null,showGuide=true;
+  var strokes=[],cur=null,showGuide=!dictation;
   var cols=Math.min(chars.length,3),rows=Math.ceil(chars.length/cols);
   function layout(){
     var w=canvas.clientWidth||320,cell=w/cols,h=cell*rows;
@@ -3541,7 +3699,15 @@ function openWrite(text,audioFile,audioText,opts){
   wrap.querySelector("#wclear").onclick=function(){strokes=[];draw();};
   var wg=wrap.querySelector("#wguide");if(wg)wg.onclick=function(){showGuide=!showGuide;this.textContent=showGuide?"隐藏描红":"显示描红";draw();};
   wrap.querySelector("#wspeak").onclick=function(){playFile(audioFile||null,audioText||text,null);};
+  var wsk=wrap.querySelector("#wskip");if(wsk)wsk.onclick=function(){wrap.remove();if(opts.onSkip)opts.onSkip();};
   wrap.querySelector("#wdone").onclick=function(){
+    if(dictation&&!dictRevealed){
+      if(strokes.length<1){wrap.querySelector("#wsub").textContent="先写出来再看答案，听不清就点🔊再听一遍。";return;}
+      dictRevealed=true;showGuide=true;
+      wrap.querySelector("#wtitle").textContent="答案是 "+text;
+      wrap.querySelector("#wsub").textContent="淡字是正确答案，对照一下你写的，写对了就继续。";
+      this.textContent="下一个 ›";draw();return;
+    }
     if(twice&&strokes.length<chars.length){
       wrap.querySelector("#wsub").textContent="还没写完：每个格子都要写，写满 "+chars.length+" 个字再点。";
       return;
@@ -3554,7 +3720,7 @@ function openWrite(text,audioFile,audioText,opts){
     }
     wrap.remove();if(opts.onDone)opts.onDone();
   };
-  wrap.addEventListener("click",function(e){if(e.target===wrap&&!twice)wrap.remove();});
+  wrap.addEventListener("click",function(e){if(e.target===wrap&&!twice&&!dictation)wrap.remove();});
   layout();
 }
 /* ---------- 章节巩固：听发音 → 写翻译 → 手写（参考不背单词），自评进记忆周期 ---------- */
@@ -3698,14 +3864,20 @@ function render(){
   var tc=document.getElementById("themecolor");if(tc)tc.setAttribute("content",bgc);
   renderTabs();
   var app=document.getElementById("app");
-  if(drill)app.innerHTML=drillHTML();
-  else if(session)app.innerHTML=sessionHTML();
-  else if(view==="home")app.innerHTML=homeHTML();
-  else if(view==="intro")app.innerHTML=introHTML();
-  else if(view==="match")app.innerHTML=matchHTML();
-  else if(view==="riize")app.innerHTML=riizeHTML();
-  else if(view==="review")app.innerHTML=reviewHTML();
-  else app.innerHTML=deckHTML(view);
+  try{
+    if(drill)app.innerHTML=drillHTML();
+    else if(session)app.innerHTML=sessionHTML();
+    else if(view==="home")app.innerHTML=homeHTML();
+    else if(view==="intro")app.innerHTML=introHTML();
+    else if(view==="match")app.innerHTML=matchHTML();
+    else if(view==="riize")app.innerHTML=riizeHTML();
+    else if(view==="review")app.innerHTML=reviewHTML();
+    else app.innerHTML=deckHTML(view);
+  }catch(err){
+    drill=null;session=null;if(typeof interestTab!=="undefined")interestTab=null;deck=null;
+    try{app.innerHTML=homeHTML();view="home";document.body.setAttribute("data-view",view);renderTabs();}
+    catch(e2){app.innerHTML='<div class="empty">页面卡住了，点下面任意按钮重新进入。</div>';}
+  }
   var q=document.getElementById("deckq");
   if(q){q.oninput=function(){clearTimeout(q._t);q._t=setTimeout(function(){query=q.value.trim();var pos=q.selectionStart;render();var nq=document.getElementById("deckq");if(nq){nq.focus();try{nq.setSelectionRange(pos,pos);}catch(e){}}},140);};}
   var din=document.getElementById("drillinput");
@@ -3778,7 +3950,7 @@ document.getElementById("app").addEventListener("click",function(e){
   var yon=t.closest("[data-yonsei]");
   if(yon){var yp=document.getElementById("yonseiplayer");if(yp){yp.innerHTML='<iframe src="https://player.bilibili.com/player.html?bvid=BV1UL411v7GT&page='+yon.getAttribute("data-yonsei")+'&high_quality=1&autoplay=1&danmaku=0" allowfullscreen scrolling="no" frameborder="0" title="延世四十音真人老师带读"></iframe>';yp.scrollIntoView({behavior:"smooth",block:"center"});}return;}
   var itab=t.closest("[data-interest-tab]");
-  if(itab){loadAudChunk(8);interestTab=itab.getAttribute("data-interest-tab");interestIdx=(store.pos&&store.pos["interest-"+interestTab])||0;scoreResult=null;render();window.scrollTo(0,0);return;}
+  if(itab){interestTab=itab.getAttribute("data-interest-tab");loadAudChunk(interestTab==="anime"?21:8);interestIdx=(store.pos&&store.pos["interest-"+interestTab])||0;scoreResult=null;render();window.scrollTo(0,0);return;}
   if(t.closest("[data-interest-home]")){interestTab=null;scoreResult=null;render();window.scrollTo(0,0);return;}
   if(t.closest("[data-interest-next]")){interestGo(interestIdx+1);return;}
   if(t.closest("[data-interest-prev]")){if(interestIdx>0)interestGo(interestIdx-1);return;}
@@ -3820,6 +3992,8 @@ document.getElementById("app").addEventListener("click",function(e){
   if(jumpGroup&&deck){var gp=jumpGroup.getAttribute("data-jump-group").split("|");
     var gat=deck.cards.findIndex(function(c){return c.group===gp[0]&&(c.source||"")===gp[1];});
     deck.sheet=false;query="";if(gat>=0)goDeck(gat,false);else render();return;}
+  var teach=t.closest("[data-teacher]");
+  if(teach){store.pos["sound-teacher"]=teach.getAttribute("data-teacher");save();render();return;}
   var deckOpt=t.closest("[data-deck-opt]");
   if(deckOpt&&deck){answerDeck(Number(deckOpt.getAttribute("data-deck-opt")));return;}
   if(t.closest("[data-deck-giveup]")&&deck){answerDeck(null);return;}
@@ -3867,7 +4041,7 @@ document.getElementById("app").addEventListener("click",function(e){
   var vid=t.closest("[data-video]");
   if(vid){
     var slot=vid.parentElement.querySelector(".video-slot");
-    if(slot&&!slot.innerHTML){
+    if(slot){
       slot.innerHTML='<div class="video"><iframe src="https://player.bilibili.com/player.html?bvid='+vid.getAttribute("data-video")+'&page='+(vid.getAttribute("data-page")||1)+'&high_quality=1&autoplay=1&danmaku=0&t='+vid.getAttribute("data-start")+'" allowfullscreen scrolling="no" frameborder="0"></iframe></div>';
       vid.textContent="视频已在下面播放（需要网络）";
     }
@@ -4082,7 +4256,7 @@ function fullLinesHTML(cur){
     +cur.lines.map(function(l){return flineRow(fmtTime(l.start||0),esc(l.line),esc(l.zh),"",'data-std-say="'+esc(l.line)+'"',false);}).join("")+'</div>';
   var zhByNorm={};
   cur.lines.forEach(function(l){zhByNorm[normText(l.line)]=l.zh;});
-  return '<p class="songnote" id="songnote">全曲共 '+data.lines.length+' 句，全部在下面。点任意一句，我把这句的每个单词和语法讲给你听。</p>'
+  return '<p class="songnote" id="songnote">全曲共 '+data.lines.length+' 句，全部在下面。点任意一句，先读给你听，再把这句的每个单词和语法讲给你听。</p>'
     +'<div class="fulllines" id="fulllines" data-song="'+esc(cur.title)+'" aria-label="全曲逐句歌词">'
     +data.lines.map(function(l,idx){
       var zh=zhByNorm[normText(l.text)]||"";
@@ -4126,6 +4300,10 @@ document.addEventListener("click",function(e){
     var idx=+fl.getAttribute("data-full-line"),title=fl.getAttribute("data-full-song");
     fullOpenLine=(fullOpenLine===idx?-1:idx);
     paintFullLines(title);
+    if(fullOpenLine>=0&&FULL_LYRICS[title]&&FULL_LYRICS[title].lines[idx]){
+      var flText=FULL_LYRICS[title].lines[idx].text;
+      if(!playSongLine(flText,fl,1))playFile(null,flText,fl);
+    }
     if(fullOpenLine>=0){
       var on=document.querySelector('#fulllines .fline.on');
       if(on)on.scrollIntoView({block:"nearest",behavior:"smooth"});

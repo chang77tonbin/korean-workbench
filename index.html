@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- 实际push korean验证哈希 2026-12-17 16:57 CST -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -1605,7 +1606,7 @@ function clipHTML(clip,allLines,group){
   var words=(typeof CLIP_WORDS!=="undefined"&&CLIP_WORDS[clip.key])||[];
   var html='<div class="clipsec">'
   +'<div class="clipsteps"><span><b>1</b> 阅读理解 · 全部台词</span><span><b>2</b> 重点记忆 · 单词语法</span><span><b>3</b> 逐句跟练</span></div>'
-  +'<div class="clipstep"><h4><span class="n">1</span>阅读理解<span class="cnt2">这一段从头到尾所有话都在这里，一句不落 · 共 '+lines.length+' 句 · 每句都有翻译 · 点韩语听读音 · 红色是日常最常用</span>'
+  +'<div class="clipstep"><h4><span class="n">1</span>阅读理解'
   +'<button class="clipzhtoggle" data-clip-zh="1">'+(clipZhOff?"显示翻译":"隐藏翻译自测")+'</button></h4><div class="readpass">';
   lines.forEach(function(l,i){
     var common=isCommonLine(l[1]);

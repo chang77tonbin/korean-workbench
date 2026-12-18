@@ -920,6 +920,14 @@ html,body{overflow-x:hidden;overflow-y:auto}
 button{transition:filter .05s ease-out,opacity .05s ease-out}
 button:active,button.pressed{transform:none;filter:brightness(.92)}
 button.playing{filter:none}
+/* ===== 播放音乐按钮：TWS版样子（页面顶部右侧深色小胶囊，收起后只留小圆钮） ===== */
+#bgmbar{position:static;display:flex;justify-content:flex-end;align-items:center;gap:6px;max-width:880px;margin:0 auto;padding:8px 14px 0;background:none;border:0;box-shadow:none;width:auto;left:auto;right:auto;bottom:auto}
+#bgmbar button{background:rgba(51,48,42,.92);color:#ffdf6b;border:0;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.25);white-space:nowrap;width:auto;height:auto}
+#bgmbar button:active{transform:scale(.94)}
+#bgmbar #bgmhide{padding:7px 9px;opacity:.92}
+#bgmbar #bgmpeek{display:none;width:36px;height:36px;padding:0;border-radius:50%;font-size:15px;opacity:.88}
+#bgmbar.bgm-collapsed #bgmtoggle,#bgmbar.bgm-collapsed #bgmhide{display:none}
+#bgmbar.bgm-collapsed #bgmpeek{display:grid;place-items:center}
 </style>
 </head>
 <body>
@@ -4381,9 +4389,8 @@ document.getElementById("app").addEventListener("click",function(e){
 var bgmOn=false,bgmDucked=false,bgmResumeTimer=null,bgmVideoDuck=false,bgmVol=60;
 var bgmAudio=null,bgmLoading=null;
 function bgmEl(){if(!bgmAudio){bgmAudio=document.createElement("audio");bgmAudio.id="bgmaudio";bgmAudio.loop=true;bgmAudio.volume=bgmVol/100;bgmAudio.preload="auto";bgmAudio.setAttribute("playsinline","");document.body.appendChild(bgmAudio);}return bgmAudio;}
-function bgmBtnSync(){var b=document.getElementById("bgmtoggle");if(b)b.textContent=bgmOn?(bgmDucked?"▶ 继续":"⏸ 暂停"):"▶ 播放音乐";
-  var v=document.getElementById("bgmvolnum");if(v)v.textContent=bgmVol+"%";
-  var mini=document.getElementById("bgmmini");if(mini)mini.textContent=(bgmOn&&!bgmDucked)?"🎶":"🎵";}
+function bgmBtnSync(){var b=document.getElementById("bgmtoggle");if(b)b.textContent=bgmOn?(bgmDucked?"🎵 已暂停":"⏸ 暂停音乐"):"🎵 播放音乐";
+  var peek=document.getElementById("bgmpeek");if(peek)peek.textContent=(bgmOn&&!bgmDucked)?"⏸":"🎵";}
 /* 背景音文件是二进制推不上 GitHub，改成 bgm-endofday.js（base64）点播放时按需加载，
    线上在仓库根目录、预览在 assets/，和 aud 分片同一套路径规则 */
 function bgmLoad(){if(window.BGM_ENDOFDAY_B64)return Promise.resolve();if(bgmLoading)return bgmLoading;
@@ -4410,25 +4417,22 @@ window.bgmDuck=function(){if(!bgmOn||bgmDucked)return;bgmDucked=true;clearTimeou
 window.bgmResumeSoon=function(ms){if(!bgmOn||!bgmDucked)return;clearTimeout(bgmResumeTimer);bgmResumeTimer=setTimeout(function(){if(bgmOn&&bgmDucked&&!bgmVideoDuck)bgmPlay();},ms||1200);};
 (function(){
   var bar=document.createElement("div");bar.id="bgmbar";
-  bar.innerHTML='<span class="bgmtitle">♪ 每一天的结尾 · RIIZE</span>'
-    +'<label class="bgmvol">🔊<input id="bgmvol" type="range" min="0" max="100" step="5" value="60" aria-label="背景音音量"><span id="bgmvolnum">60%</span></label>'
-    +'<button id="bgmtoggle" type="button">▶ 播放音乐</button><button id="bgmhide" type="button" aria-label="收起音乐条">收起</button>';
-  document.body.appendChild(bar);
-  var mini=document.createElement("button");mini.id="bgmmini";mini.type="button";mini.textContent="🎵";
-  mini.setAttribute("aria-label","展开音乐条");document.body.appendChild(mini);bar.style.display="none";mini.style.display="flex";
-  /* 隐藏 = 把音乐那句话/整条收起来，只留左下角小入口，音乐不停 */
+  bar.innerHTML='<button id="bgmtoggle" type="button" aria-label="背景音乐开关，每一天的结尾" title="每一天的结尾 · RIIZE · 点下就播，再点暂停">🎵 播放音乐</button>'
+    +'<button id="bgmhide" type="button" aria-label="收起音乐条" title="收起音乐条">收起</button>'
+    +'<button id="bgmpeek" type="button" aria-label="展开音乐按钮" title="展开音乐按钮">🎵</button>';
+  var wrapEl=document.querySelector(".wrap");
+  if(wrapEl&&wrapEl.parentNode)wrapEl.parentNode.insertBefore(bar,wrapEl);
+  else document.body.appendChild(bar);
+  /* 收起 = 只留小圆入口，音乐不停；点小圆展开 */
   document.getElementById("bgmhide").addEventListener("click",function(){
-    bar.style.display="none";mini.style.display="flex";bgmBtnSync();});
-  mini.addEventListener("click",function(){
-    mini.style.display="none";bar.style.display="flex";});
+    bar.classList.add("bgm-collapsed");bgmBtnSync();});
+  document.getElementById("bgmpeek").addEventListener("click",function(){
+    bar.classList.remove("bgm-collapsed");bgmBtnSync();});
   document.getElementById("bgmtoggle").addEventListener("click",function(){
     if(!bgmOn){bgmOn=true;bgmPlay();}
     else if(bgmDucked){clearTimeout(bgmResumeTimer);bgmVideoDuck=false;bgmPlay();}
     else{bgmOn=false;bgmDucked=false;bgmVideoDuck=false;bgmStop();}
     bgmBtnSync();
-  });
-  document.getElementById("bgmvol").addEventListener("input",function(e){
-    bgmVol=+e.target.value;if(bgmAudio)bgmAudio.volume=bgmVol/100;bgmBtnSync();
   });
   try{player.addEventListener("ended",function(){window.bgmResumeSoon(900);});}catch(e){}
   function visibleVideo(){

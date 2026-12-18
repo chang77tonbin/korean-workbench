@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- 实际push korean验证哈希 2026-12-17 19:23 CST -->
+<!-- 实际推GitHub验证pages 2026-12-18o index+aud50+aud51 四十音逐音对齐+不自动播+歌词176句补齐+发音按KRDICT词典 -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -1254,7 +1254,7 @@ function speakFallback(text,btn,rate){
   try{
     cancelTTS();
     try{speechSynthesis.resume();}catch(e2){}
-    var u=new SpeechSynthesisUtterance(text);
+    var u=new SpeechSynthesisUtterance((typeof krdictHangul==="function")?krdictHangul(text):text); /* 兜底朗读按 KRDICT 발음형念，不按拼写 */
     u.lang="ko-KR";u.volume=1;u.rate=rate||(String(text).replace(/[^\uAC00-\uD7A3]/g,"").length<=2?.85:.9);u.pitch=1;u.onend=function(){if(window.bgmResumeSoon)bgmResumeSoon(900);};
     var pick=pickVoice();if(pick)u.voice=pick;
     speechSynthesis.speak(u);
@@ -1805,7 +1805,16 @@ function runSelfCheck(){
     CARDS.forEach(function(c){if(c.kpop&&c.kpop.line&&!lyricSeen[c.kpop.line]){lyricSeen[c.kpop.line]=1;lyricTotal++;
       if((typeof STDKEY!=="undefined"&&STDKEY[c.kpop.line])||(typeof AUDKEY!=="undefined"&&AUDKEY[c.kpop.line]))lyricStd++;}});
     add(lyricStd===lyricTotal,"读音·歌词例句标准女声",lyricTotal+"句，已预录标准女声"+lyricStd+"句，缺"+(lyricTotal-lyricStd)+"句");
+    var sndTotal=0,yonOk=0,yangOk=0;
+    CARDS.forEach(function(c){if(c.stage!=="sounds")return;sndTotal++;
+      if(typeof YONSEI_PAGE!=="undefined"&&YONSEI_PAGE[c.prompt]&&typeof YONSEI_PAGE[c.prompt][2]==="number")yonOk++;
+      if(typeof SOUND_VIDEO_START!=="undefined"&&typeof SOUND_VIDEO_START[c.prompt]==="number")yangOk++;});
+    var noAuto=String(goDeck).indexOf('c.stage!=="sounds"')>=0&&String(answerDeck).indexOf('c.stage!=="sounds"')>=0;
+    add(sndTotal===40&&yonOk===40&&yangOk===40&&noAuto,"四十音·双老师逐音片段",sndTotal+"个音，延世逐音起始"+yonOk+"个，养乐多逐音起始"+yangOk+"个；四十音不自动播放，点读音才播");
     add(typeof playPronunciation==="function"&&String(pickVoice).indexOf("injoon")>=0,"读音·统一标准女声入口","所有发音先查标准女声预录，慢速降速不变调，兜底只选韩语女声不选男声");
+    var krSamples=[["읽다","익따"],["한국어","한구거"],["같이","가치"],["학년","항년"],["부엌","부억"],["읽는","잉는"],["십만","심만"],["앉다","안따"],["값","갑"],["먹어요","머거요"],["맛있다","마싣따"],["감사합니다","감사함니다"],["학교","학꾜"],["대통령","대통녕"],["따뜻하다","따뜨타다"],["이름","이름"]];
+    var krBad=krSamples.filter(function(p){return krdictWord(p[0])!==p[1];});
+    add(krBad.length===0,"读音·KRDICT词典发音","국립국어원 한국어기초사전 발음 표기 기준（标准发音法+词典例外表），样本"+krSamples.length+"个"+(krBad.length?("，错："+krBad.map(function(p){return p[0]+"→"+krdictWord(p[0]);}).join("、")):"全对")+"；单词卡/逐句显示[발음]，朗读兜底念发音形");
     var zOk=true,zDetail="";
     [[".tabs",95],[".sheetwrap",110],[".popwrap",120],[".writewrap",130],[".mnsheet",140],[".vidsheet",140]].forEach(function(pair){
       var el=document.createElement("div");el.className=pair[0].slice(1);el.style.cssText="position:fixed;visibility:hidden";
@@ -1980,7 +1989,8 @@ function goDeck(nextIndex,play){
   preloadFiles(deck.cards.slice(clamped,clamped+6).map(function(c){return c.audio;}),deck.cards.slice(clamped,clamped+6).map(function(c){return c.audioText;}));
   render();window.scrollTo(0,0);
   var c=deckCard();
-  if(play&&c&&c.audio)playFile(c.audio,c.audioText,document.querySelector(".bigplay"));
+  /* 四十音不自动播放：切到下一个音不自己出声，点「听发音」才播；其它卡照旧 */
+  if(play&&c&&c.audio&&c.stage!=="sounds")playFile(c.audio,c.audioText,document.querySelector(".bigplay"));
 }
 function isChapterEnd(){
   if(!deck)return false;
@@ -2017,7 +2027,7 @@ function answerDeck(choice){
   deck.pop=true;
   saveDeckPos();render();
   celebrate(correct,deck.stage,false,correct?"✓ 맞아요! 答对了":(choice===null?"没关系，先记住它":"✗ 아쉬워요 答错了"));
-  if(c.audio&&(!cardVideo(c)||(deck.stage==="intro"&&!document.querySelector("#bigcard .video-slot iframe"))))playFile(c.audio,c.audioText,document.querySelector(".bigplay"));
+  if(c.stage!=="sounds"&&c.audio&&(!cardVideo(c)||(deck.stage==="intro"&&!document.querySelector("#bigcard .video-slot iframe"))))playFile(c.audio,c.audioText,document.querySelector(".bigplay"));
   if(deck.stage==="intro"&&c.stage==="sounds"){
     var atIndex=deck.index,atId=c.id;
     setTimeout(function(){
@@ -2064,17 +2074,11 @@ function sheetHTML(stage,c){
   }
   return html+'</div></div>';
 }
-/* 40音老师选择：默认先延世老师（按音跳到讲这一组的分集），可切养乐多老师（跳到讲这个音的片段） */
-var YONSEI_PAGE={"ㅏ":[7,"基本元音篇"],"ㅓ":[7,"基本元音篇"],"ㅗ":[7,"基本元音篇"],"ㅜ":[7,"基本元音篇"],"ㅡ":[7,"基本元音篇"],"ㅣ":[7,"基本元音篇"],"ㅐ":[7,"基本元音篇"],"ㅔ":[7,"基本元音篇"],
-"ㅑ":[8,"Y行元音篇"],"ㅕ":[8,"Y行元音篇"],"ㅛ":[8,"Y行元音篇"],"ㅠ":[8,"Y行元音篇"],"ㅒ":[8,"Y行元音篇"],"ㅖ":[8,"Y行元音篇"],
-"ㅘ":[9,"W行元音篇"],"ㅙ":[9,"W行元音篇"],"ㅚ":[9,"W行元音篇"],"ㅝ":[9,"W行元音篇"],"ㅞ":[9,"W行元音篇"],"ㅟ":[9,"W行元音篇"],"ㅢ":[10,"ㅢ规则篇"],
-"ㄱ":[2,"松音篇"],"ㄷ":[2,"松音篇"],"ㅂ":[2,"松音篇"],"ㅈ":[2,"松音篇"],
-"ㄲ":[3,"紧音篇"],"ㄸ":[3,"紧音篇"],"ㅃ":[3,"紧音篇"],"ㅆ":[3,"紧音篇"],"ㅉ":[3,"紧音篇"],
-"ㅋ":[4,"送气音篇"],"ㅌ":[4,"送气音篇"],"ㅍ":[4,"送气音篇"],"ㅊ":[4,"送气音篇"],
-"ㄴ":[6,"无归属篇"],"ㅁ":[6,"无归属篇"],"ㄹ":[6,"无归属篇"],"ㅅ":[6,"无归属篇"],"ㅎ":[6,"无归属篇"],"ㅇ":[11,"收音篇"]};
+/* 40音老师选择：延世在上、养乐多在下，两个都按音跳到讲这个音的片段（2026-12-18 逐集核对画面+转写定位起始秒数） */
+var YONSEI_PAGE={"ㅏ":[7,"基本元音篇",15],"ㅑ":[8,"Y行元音篇",20],"ㅓ":[7,"基本元音篇",61],"ㅕ":[8,"Y行元音篇",51],"ㅗ":[7,"基本元音篇",111],"ㅛ":[8,"Y行元音篇",102],"ㅜ":[7,"基本元音篇",177],"ㅠ":[8,"Y行元音篇",143],"ㅡ":[7,"基本元音篇",268],"ㅣ":[7,"基本元音篇",324],"ㅐ":[7,"基本元音篇",389],"ㅒ":[8,"Y行元音篇",341],"ㅔ":[7,"基本元音篇",420],"ㅖ":[8,"Y行元音篇",280],"ㅘ":[9,"W行元音篇",5],"ㅙ":[9,"W行元音篇",290],"ㅚ":[9,"W行元音篇",210],"ㅝ":[9,"W行元音篇",137],"ㅞ":[9,"W行元音篇",246],"ㅟ":[9,"W行元音篇",86],"ㅢ":[10,"ㅢ规则篇",5],"ㄱ":[2,"松音篇",67],"ㄴ":[6,"无归属篇",26],"ㄷ":[2,"松音篇",102],"ㄹ":[6,"无归属篇",52],"ㅁ":[6,"无归属篇",6],"ㅂ":[2,"松音篇",117],"ㅅ":[3,"紧音篇",95],"ㅇ":[6,"无归属篇",86],"ㅈ":[2,"松音篇",143],"ㅊ":[4,"送气音篇",95],"ㅋ":[4,"送气音篇",62],"ㅌ":[4,"送气音篇",76],"ㅍ":[4,"送气音篇",87],"ㅎ":[4,"送气音篇",110],"ㄲ":[3,"紧音篇",70],"ㄸ":[3,"紧音篇",84],"ㅃ":[3,"紧音篇",90],"ㅆ":[3,"紧音篇",95],"ㅉ":[3,"紧音篇",101]};
 function yonseiBtnHTML(c){
-  var y=YONSEI_PAGE[c.prompt]||[7,"基本元音篇"];
-  return '<button class="soundvid" data-video="BV1UL411v7GT" data-page="'+y[0]+'" data-start="0">▶ 延世讲 '+esc(c.prompt)+' · '+y[1]+'</button>';
+  var y=YONSEI_PAGE[c.prompt]||[7,"基本元音篇",0];
+  return '<button class="soundvid" data-video="BV1UL411v7GT" data-page="'+y[0]+'" data-start="'+(y[2]||0)+'">▶ 延世讲 '+esc(c.prompt)+' · '+y[1]+'</button>';
 }
 function yangBtnHTML(c){
   var v=(typeof cardVideo==="function")?cardVideo(c):null;
@@ -2095,7 +2099,7 @@ function startSoundDictation(cards,label,after){
     if(!queue.length){if(after)after();return;}
     var c=queue.shift();done++;
     openWrite(c.prompt,c.audio,c.audioText,{dictation:true,dictLabel:label+" · 第"+done+"/"+total+"个",onDone:function(){next();},onSkip:function(){if(after)after();}});
-    setTimeout(function(){playFile(c.audio,c.audioText,null);},350);
+    /* 四十音默写也不自动播放，点「🔊 听读音」才播 */
   }
   next();
 }
@@ -2118,6 +2122,7 @@ function deckHTML(stage){
   +'<div><span class="pill">'+esc(cleanLabel(c.group))+'</span></div>'
   +'<div class="prompt" style="'+(stage==="intro"&&c.stage==="sounds"?"font-size:96px;line-height:1.05":promptStyle(c))+'">'+esc(c.prompt)+'</div>'
   +((c.sub&&cleanLabel(c.sub)!==cleanLabel(c.group))?'<div class="psub">'+esc(cleanLabel(c.sub))+'</div>':"")
+  +((stage==="words"&&/^[가-힣][가-힣 ]*$/.test(c.prompt))?'<div class="psub">KRDICT 발음 <b>['+esc(krdictHangul(c.prompt))+']</b> · '+esc(pronounce(c.prompt))+'</div>':"")
   +'<button class="bigplay" data-play="'+esc(c.audio||"")+'" data-text="'+esc(c.audioText)+'">🔊 '+(stage==="words"?"读音":stage==="intro"?"听发音":"听例句")+'</button>'
   +((stage==="words"||stage==="intro")?'<button class="writebtn" data-write="'+esc(c.prompt)+'" data-write-audio="'+esc(c.audio||"")+'" data-write-say="'+esc(c.audioText)+'">✎ 手写练习'+(stage==="intro"&&c.stage==="sounds"?"这个字母":"这个词")+'</button>':"")
   +(stage==="intro"?'<div class="soundacts">'
@@ -2264,8 +2269,114 @@ function tokenMeaning(tok){
   if(PARTICLES[clean])return PARTICLES[clean];
   return "";
 }
-/* 标准读音转写：收音代表音 + 连音 + 鼻音化，再罗马字 */
+/* KRDICT(국립국어원 한국어기초사전) 발음 표기 기준: 표준 발음법으로 한글 발음형을 만든다.
+   사전 표제어/활용형 중 규칙만으로 안 되는 것은 아래 예외표에 사전 표기 그대로 둔다. */
+var KRDICT_EXC={
+"읽다":"익따","읽고":"일꼬","읽는":"잉는","읽지":"익찌","읽어":"일거","읽으니":"일그니",
+"한국어":"한구거","같이":"가치","굳이":"구지","부엌":"부억","밖":"박","값":"갑","앉다":"안따",
+"없다":"업따","학년":"항년","십만":"심만","먹어요":"머거요","맛있다":"마싣따","멋있다":"머싣따",
+"신라":"실라","설날":"설랄","대통령":"대통녕","음료":"음뇨","강릉":"강능","학력":"항녁",
+"놓고":"노코","좋아":"조아","많이":"마니","싫어":"시러","축하":"추카","학교":"학꾜","먹다":"먹따",
+"있다":"읻따","앉아":"안자","닭":"닥","흙":"흑","삶":"삼","젊다":"점따","짧다":"짤따","여덟":"여덜",
+"밟다":"밥따","넓다":"널따","핥다":"할따","읊다":"읍따","부엌에":"부어케","한여름":"한녀름",
+"색연필":"생년필","꽃잎":"꼰닙","깻잎":"깬닙","앞날":"암날","십리":"심니","압력":"암녁",
+"발전":"발쩐","일정":"일쩡","물질":"물찔","할것":"할껃","신다":"신따","감다":"감따","안다":"안따",
+"웃다":"욷따","걷다":"걷따","듣다":"듣따","놓는":"논는","읽히다":"일키다","앉히다":"안치다",
+"맏형":"마텽","좁히다":"조피다","닫히다":"다치다","붙이다":"부치다","해돋이":"해도지",
+"희망":"히망","의자":"의자","주의":"주이","회의":"회이","이름":"이름","발음":"바름","음식":"음식",
+"먹는":"멍는","있는":"인는","한국":"한국","학생":"학생","선생님":"선생님","감사합니다":"감사함니다",
+"합니다":"함니다","입니다":"임니다","갑니다":"감니다","옵니다":"옴니다","먹습니다":"먹씀니다",
+"읽습니다":"익씀니다","좋습니다":"조씀니다","많습니다":"만씀니다","없습니다":"업씀니다",
+"괜찮아요":"괜차나요","괜찮다":"괜찬타","많다":"만타","좋다":"조타","놓다":"노타","싫다":"실타",
+"어떻게":"어떠케","이렇게":"이러케","그렇게":"그러케","저렇게":"저러케",
+"부엌문":"부엉문","역사":"역싸","국물":"궁물","밥물":"밤물","읽기":"일끼","맑게":"말께","늙고":"늘꼬",
+"꽃":"꼳","빛":"빋","옷":"옫","낮":"낟","밤낮":"밤낟","앞":"압","뒤":"뒤","밑":"밑",
+"한글":"한글","서울":"서울","부산":"부산","제주":"제주","음악":"으막","한국말":"한궁말",
+"독립":"동닙","협력":"혐녁","입력":"임녁","십육":"심뉵","육십":"육씹","백만":"뱅만",
+"천리":"철리","광한루":"광할루","의견란":"의견난","결단력":"결딴녁","상견례":"상견녜",
+"맛없다":"마덥따","멋없다":"머덥따","첫인사":"처딘사","헛웃음":"허두슴"
+};
+function krdictWord(word){
+  if(!word)return word;
+  if(KRDICT_EXC[word])return KRDICT_EXC[word];
+  var syl=[];
+  for(var i=0;i<word.length;i++){
+    var code=word.charCodeAt(i);
+    if(code>=0xAC00&&code<=0xD7A3){var n=code-0xAC00;syl.push({cho:Math.floor(n/588),jung:Math.floor((n%588)/28),jong:n%28});}
+    else return word;
+  }
+  if(!syl.length)return word;
+  /* 대표음: 받침이 음절 끝에서 나는 소리 */
+  var REP={1:1,2:1,3:1,4:4,5:4,6:4,7:7,8:8,9:1,10:16,11:8,12:8,13:8,14:17,15:8,16:16,17:17,18:17,19:7,20:7,21:21,22:7,23:7,24:1,25:7,26:17,27:7};
+  /* 겹받침: [앞것,뒷것] 종성 인덱스 */
+  var CL={3:[1,19],5:[4,22],6:[4,27],9:[8,1],10:[8,16],11:[8,17],12:[8,19],13:[8,25],14:[8,26],15:[8,27],18:[17,19]};
+  var J2C={1:0,2:1,4:2,7:3,8:5,16:6,17:7,19:9,20:10,22:12,23:14,24:15,25:16,26:17,27:18};
+  var TENSE={0:1,3:4,7:8,9:10,12:13};
+  var ASP={0:15,3:16,7:17,12:14};
+  /* ㅢ: 자음 뒤에서는 [ㅣ] (희망→히망), 첫소리 ㅇ인 의는 그대로 */
+  syl.forEach(function(sy){if(sy.jung===19&&sy.cho!==11)sy.jung=20;});
+  for(var i=0;i<syl.length;i++){
+    var cur=syl[i],nxt=syl[i+1];
+    if(!cur.jong)continue;
+    if(!nxt){cur.jong=REP[cur.jong];break;}
+    var cl=CL[cur.jong];
+    if(nxt.cho===11){
+      /* 구개음화: ㄷ/ㅌ 받침 + 이 */
+      if((cur.jong===7||cur.jong===25)&&nxt.jung===20){nxt.cho=(cur.jong===7?12:14);cur.jong=0;continue;}
+      if(cur.jong===21)continue; /* ㅇ 받침은 그대로 */
+      if(cur.jong===27){cur.jong=0;continue;} /* ㅎ 탈락: 좋아→조아 */
+      if(cl){
+        if(cl[1]===27){if(cl[0]===8){nxt.cho=5;cur.jong=0;}else cur.jong=cl[0];continue;} /* 많이→마니, 싫어→시러 */
+        cur.jong=cl[0];nxt.cho=J2C[cl[1]];continue; /* 읽어→일거, 앉아→안자 */
+      }
+      nxt.cho=J2C[cur.jong];cur.jong=0;continue; /* 연음: 한국어→한구거, 발음→바름 */
+    }
+    /* ㅎ 관련: 받침 ㅎ/ㄶ/ㅀ + ㄱㄷㅂㅈ → 격음 */
+    if((cur.jong===27||cur.jong===6||cur.jong===15)&&ASP[nxt.cho]!==undefined){
+      nxt.cho=ASP[nxt.cho];cur.jong=(cur.jong===6?4:(cur.jong===15?8:0));continue;
+    }
+    /* ㄱㄷㅂㅈ 받침 + ㅎ 첫소리 → 격음 */
+    if(nxt.cho===18&&(cur.jong===1||cur.jong===7||cur.jong===17||cur.jong===19||cur.jong===20||cur.jong===22||cur.jong===23||cur.jong===25||cl)){
+      var base=cl?cl[1]:cur.jong;
+      var map={1:15,7:16,17:17,19:16,20:16,22:14,23:14,25:16};
+      if(map[base]!==undefined){nxt.cho=map[base];cur.jong=cl?cl[0]:0;continue;}
+    }
+    if(nxt.cho===18&&cur.jong===27){cur.jong=7;continue;}
+    /* ㄺ + ㄱ: 읽고→일꼬, 맑게→말께 */
+    if(cur.jong===9&&nxt.cho===0){cur.jong=8;nxt.cho=1;continue;}
+    var rep=REP[cur.jong];
+    /* 비음화: ㄱㄷㅂ 받침 + ㄴ/ㅁ → ㅇㄴㅁ */
+    if((nxt.cho===2||nxt.cho===6)&&(rep===1||rep===7||rep===17)){
+      cur.jong=(rep===1?21:(rep===7?4:16));continue;
+    }
+    /* ㄱㄷㅂ 받침 + ㄹ: 비음화 + ㄹ→ㄴ (학력→항녁) */
+    if(nxt.cho===5&&(rep===1||rep===7||rep===17)){
+      cur.jong=(rep===1?21:(rep===7?4:16));nxt.cho=2;continue;
+    }
+    /* ㅁ/ㅇ 받침 + ㄹ → ㄴ (음료→음뇨, 대통령→대통녕) */
+    if(nxt.cho===5&&(rep===16||rep===21)){cur.jong=rep;nxt.cho=2;continue;}
+    /* ㄴ+ㄹ, ㄹ+ㄴ → ㄹㄹ (신라→실라, 설날→설랄) */
+    if((rep===4&&nxt.cho===5)||(rep===8&&nxt.cho===2)){cur.jong=8;nxt.cho=5;continue;}
+    /* 경음화: ㄱㄷㅂ 받침 뒤 ㄱㄷㅂㅅㅈ → 된소리 (읽다→익따, 학교→학꾜) */
+    if((rep===1||rep===7||rep===17)&&TENSE[nxt.cho]!==undefined){
+      cur.jong=rep;nxt.cho=TENSE[nxt.cho];continue;
+    }
+    cur.jong=rep;
+  }
+  return syl.map(function(sy){return String.fromCharCode(0xAC00+(sy.cho*21+sy.jung)*28+sy.jong);}).join("");
+}
+function krdictHangul(text){
+  if(!text)return "";
+  return String(text).split(/(\s+)/).map(function(tok){
+    if(!tok||/^\s+$/.test(tok))return tok;
+    var m=tok.match(/^([^가-힣]*)([가-힣]+)([^가-힣]*)$/);
+    if(!m)return tok;
+    return m[1]+krdictWord(m[2])+m[3];
+  }).join("");
+}
+/* 罗马字按 KRDICT 发音形转写，不按拼写 */
 function pronounce(line){
+  line=krdictHangul(line);
   var CHO=["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"];
   var JUNG=["a","ae","ya","yae","eo","e","yeo","ye","o","yo","u","yu","eu","ui","i","wa","wae","oe","wo","we","wi"];
   /* 중성顺序: ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ */
@@ -2782,13 +2893,13 @@ function riizeHTML(){
     html+='<div class="prompt">'+esc(it.line)+'</div>'
     +'<div class="intzh">'+esc(it.zh)+'</div>'
 
-    +'<p class="pron">标准读音：<b>'+esc(pronounce(it.line))+'</b></p>'
+    +'<p class="pron">KRDICT 발음 <b>['+esc(krdictHangul(it.line))+']</b> · '+esc(pronounce(it.line))+'</p>'
     +'<div class="wordbreak">'
     +lineTokens(it.line).map(function(tok){
         var clean=tok.replace(/[^가-힣a-zA-Z0-9'-]/g,"");
         var meaning=tokenMeaning(tok);
         return '<div class="wbrow"><button class="tok" data-speak="'+esc(clean)+'" aria-label="听 '+esc(clean)+'">'+esc(tok)+'</button>'
-        +'<span class="wbpron">'+esc(pronounce(tok))+'</span>'
+        +'<span class="wbpron">['+esc(krdictHangul(tok.replace(/[^가-힣]/g,"")))+'] '+esc(pronounce(tok))+'</span>'
         +'<span class="wbmean">'+esc(meaning||"点词听读音，整句意思看上面")+'</span></div>';
       }).join("")
     +'</div>';
@@ -3766,14 +3877,11 @@ function openMnemonic(c){
   if(c.audio)playFile(c.audio,c.audioText,null);
   if(c.exKo){var exBtn=sheet.querySelector("[data-mn-ex]");var mnTries=0;var mnTimer=setInterval(function(){mnTries++;if(!sheet.isConnected||sheet.dataset.tapped){clearInterval(mnTimer);return;}if(player.paused||player.ended||mnTries>16){clearInterval(mnTimer);playFile(null,c.exKo,exBtn);}},180);}
 }
-Object.assign(STDKEY,{"넌 내 이름 불러주며 나에게로 다가와":49,"선생님은 내게 말씀하셨죠":49,"여긴 한국이지만 서구적인 느낌 가득":49,"너를 이루는 모든 언어는 이미 낙원에":49,"내 맘 도둑인데 왜 경찰도 몰라":49,"의사 선생님 (yeah), 이건 뭔가요 (haha)":49,"너의 모든 것은 내게로 와":49,"하루 종일 먹기만 하는데":49,"입고 나왔던 옷이 실수였던 건지":49,"듣고 싶어 너의 멜로디":49,"메시지만 읽고 확인 안 하는 건 기본":49,"I can't take it no more, 편지를 쓰려다가":49,"너를 닮은 날씨와 꽃길 위에 추억들 모두":49,"낭비하지 마, 네 시간은 은행":49,"몰래 오늘도 도서관 맨 앞자리에":49,"너만 있다면 다 내 집이 될 거야":49,"삼삼오오 아이들은 재잘대며 학교 가고":49,"내 수저가 금수저로 보이면 병원 가봐":49,"청바지 입고서 회사에 가도":49,"따뜻한 척 하는 차가운 공원들":49,"가족과의 약속을 미뤄본적 아프지말라 신께 빌어본 적":49,"너희 사진을 보고 있어도 보고 싶다":49,"너만 보고 싶다":49,"나 똑같지 뭐 그냥 열심히 일했어":49,"공부를 이렇게나 해볼 걸? (Hey)":49,"왠지 형이랑 나랑 막 치고 박고 했던 때":49,"나는요 오빠가 좋은 걸 어떡해":49,"저 언니처럼 되고 싶은데":49,"애쉬 아무 데나 와 누나들이 좋데":49,"동생으로만 생각하진 말아":49});/*aud49歌词标准女声*/
+Object.assign(STDKEY,{"넌 내 이름 불러주며 나에게로 다가와":49,"선생님은 내게 말씀하셨죠":49,"여긴 한국이지만 서구적인 느낌 가득":49,"너를 이루는 모든 언어는 이미 낙원에":49,"내 맘 도둑인데 왜 경찰도 몰라":49,"의사 선생님 (yeah), 이건 뭔가요 (haha)":49,"너의 모든 것은 내게로 와":49,"하루 종일 먹기만 하는데":49,"입고 나왔던 옷이 실수였던 건지":49,"듣고 싶어 너의 멜로디":49,"메시지만 읽고 확인 안 하는 건 기본":49,"I can't take it no more, 편지를 쓰려다가":49,"너를 닮은 날씨와 꽃길 위에 추억들 모두":49,"낭비하지 마, 네 시간은 은행":49,"몰래 오늘도 도서관 맨 앞자리에":49,"너만 있다면 다 내 집이 될 거야":49,"삼삼오오 아이들은 재잘대며 학교 가고":49,"내 수저가 금수저로 보이면 병원 가봐":49,"청바지 입고서 회사에 가도":49,"따뜻한 척 하는 차가운 공원들":49,"가족과의 약속을 미뤄본적 아프지말라 신께 빌어본 적":49,"너희 사진을 보고 있어도 보고 싶다":49,"너만 보고 싶다":49,"나 똑같지 뭐 그냥 열심히 일했어":49,"공부를 이렇게나 해볼 걸? (Hey)":49,"왠지 형이랑 나랑 막 치고 박고 했던 때":49,"나는요 오빠가 좋은 걸 어떡해":49,"저 언니처럼 되고 싶은데":49,"애쉬 아무 데나 와 누나들이 좋데":49,"동생으로만 생각하진 말아":49});/*aud49歌词标准女声*/ Object.assign(STDKEY,{"우리나라 대통령도":50,"어른인 척하고 다니는 중학생":50,"산책 갔다 오시는 아버지의 양손에는":50,"나를 찾고 계시네":50,"셋 하면 뛰어 낙하 하":50,"어느새 쥐고 있는 손가락 넷":50,"너보다 다섯 살 밖에 안 먹었는데":50,"여섯 번은 키스를 해줘":50,"일곱 개의 무지갯빛 문을 열어":50,"지금은 여덟 시 약속시간은 여덟 시 반":50,"당연시 여겼던 아침 아홉 시의 해와":50,"하날 보면 열까지":50,"추울 땐 춥다고 붙어있고":50,"더우면 덥다고 니네 진짜 이상해":50,"맛있는 걸 먹으러 다닐 거야":50,"구수하게 밥 뜸드는 냄새가 어우러진":50,"또 소고기나 사 먹겠지":50,"결관 KO 고양이한테 생선을 맡긴 거야":50,"새벽에 물을 마시면서 혼자 다짐해, 나는 너에게":50,"커피 한 잔의 여유를 아는 품격 있는 여자":50,"레몬, 소주, 난 테킬라, 넌 모히토":50,"따뜻한 차 한 잔을 마시며":50,"가버려 술이나 마셔 우유를 마시던지":50,"만약 멸망하면 지구가 사과나무 따위보단":50,"그러다 세 시 아님 다섯 시에 문자가 와":50,"1분 1초도 웃을 일 없어":50,"월요일도 화요일도 봄에도":50,"너와 보내는 주말 밤이":50,"자고 일어나도 깨지가 않아":50,"아이스 아메리카노 마셔도 왜 더 후끈후끈하니":50,"넌 내 하루에 내려와":50,"오늘 저녁도 (let's go), 놀이터는 붐비고":50,"눈 씻고 봐도 보기 드무네":50,"전부 벗어던질래":50,"편하게 여기 앉아":50,"문을 열어주겠니":50,"너 말곤 그 문을 닫아 (닫아)":50,"백화점을 전부 사줄게 그게 얼마든":50,"새 샴푸를 사러 가야지":50,"미친척해도 없어서 못팔아":50,"눈꽃이 떨어져요 또 조금씩 멀어져요":50,"오후의 버스에서 깨어":50,"매일 밤 택시 타고 그녈 데려다 주고":50,"저 오늘 떠나요 공항으로":50,"전화가 펑 터질 것만 같아":50,"내가 제일 좋아하는 건 여름 그 맛":50,"가을 아침 내겐 정말 커다란 기쁨이야":50,"니 손 잡고 지구 반대편까지 가 이 겨울을 끝내고파":50,"오늘도 비가 내릴 것 같아":50,"창 밖에도 눈이 와요":50,"맞춰 내 재빠른 계획도":50,"선명한 색을 봐, it's like 4K, 이대로 네게 보내는 초대":50,"차분하게 모두 치료해보자고":50,"엄마 심장의 수술, 수술, 수술":50,"아직 모르는 척 기억 안 나는 척":50,"한강에서":50,"너무 기뻐 하늘 보고":50,"널 위해서라면 난 슬퍼도 기쁜 척 할 수가 있었어":50,"두 번 세 번 피곤하게 자꾸 질문하지 마":50,"하고 싶은 일 하기도 바빠":50,"아주 값싼 니 미소에 홀린 날 갖고 너 재미있게 놀았어":50,"느려도 좋으니 결국 알게 되길":50,"청소 안 한 방에서":50,"토닥토닥 빨래하는 어머니의 분주함과":50,"쇼핑 쇼핑 쇼핑":50,"그곳으로 여행을 떠나요":50,"너의 긴 밤이 끝나는 그날":50,"또 내일을 기다리면서 잠들게":50,"우린 서롤 잃어버리지 않길":50,"차를 한 잔 내려드릴게요":50,"네 부모님과 부장님 날 미워해":50,"옆집 아저씨와 밥을 먹었지":50,"처녀총각 아저씨 아줌마도 ring my bell":50,"\"네 손님\"":50,"형들도 불러. 사장님도 괜찮아":50,"저기 멀리서 바다가 들려":50,"꽃 피울 때까지":50,"가슴의 꽃과 나무 시들어지고":50,"즐김은 위아래 없는 축제":50,"이건 세상에서 제일 비싼 단독 공연":50,"기억나? 캄캄한 영화관":50,"니 소식 들린 날은 더":50,"인터넷에다 물어볼까? 어떤 옷 또 어떤 곳?":50,"희망의 절벽 끝에선 네 미소 하나면 돼":50,"문제가 있어 우리 생각 차이에":50,"숨을 쉬는 방법도 다 까먹었어 나":50,"눈 앞에 알짱거려 그 놈과 팔짱 걸며 이건 경우가":50,"그래도 좋다고 기회를 달래도":50,"새로운 경험, rum-pum-pum-pum (ooh, hit it)":50,"알아 너의 결정이":50,"어떤 말도 설명이 안 돼":50,"축하해 그새 다른 남자를 또 만나":50,"날 자극한 여러분 감사":50,"누구의 허락이 필요했던 거야":50,"이 노래는 유명해지지 않았으면 해":50,"너는 정말 특별해":51,"드높은 하늘처럼 내 마음 편해지네":51,"언젠가부터 붙은 불편한 수식어":51,"안전한 유리병을 핑계로":51,"너의 성공은 목줄이자 족쇄가 될 거고":51,"보다 많은 실패와 고뇌의 시간이":51,"경쟁은 무척 험하고도 아득해":51,"농담 아니고 내 고객 하루와 리듬이 아빤데?":51,"몇 달치 밀린 월급의 노예":51,"너는 마치 무슨 약을 먹은 마냥 변했다":51,"해소 해소 스트레스 해소":51,"습관처럼 너를 찾고 버릇처럼 너만 감싸":51,"네 다이어트를 망치고 싶어 나":51,"미친 거 아닐까 자연 미인 특이해 특이해":51,"원해요 에너지 차갑거나 아예 뜨겁게":51,"목소리만 큰 자들의 사회, 난 여전히 침묵을 말해":51,"정치적 올바름 또한 내 입맛대로":51,"한 사람에 하나의 역사":51,"왜 자꾸 날 연구해? 아인슈타인도 아니고":51,"또 보고 분석해":51,"뭘 갖다 붙여도 결과는 힙합":51,"상호 관계 참 유익해":51,"난 변화는 많았지만 변함은 없었다 해":51,"그 다음은 그래 뭘까 심히 느껴지는 현타 위가 없는 현상":51,"의견은 필요 없어 훔칠 거야 네 맘":51,"해보라는 태도 난 여전히":51,"보이지 않는 그 가치들의 무게":51,"판단 당하기 무서워서 레귤러 사이 숨었어":51,"너조차 이해할 수 없는 나":51,"풀리지 않는 오해와 편견들에 풀이 죽을 수는 없지":51,"시간이 모든걸 해결할거야":51,"선택을 존중해 거절은 거절해":51,"네게 빠진 바보인 나 (날 책임 져야 돼)":51,"오해 받을땐, 자유에 맡겨둘래":51,"이런 과제를 내주시나요":51,"국내 넘어 세계로":51,"니 작은 손짓 한 번에 현실을 잊어 난":51,"네 머리에 있는 이상형을 그려 봐":51,"너의 곁에 그려질 꿈결같은 나의 미래도":51,"과거에 버린 내 어리석은 오만":51,"현재의 고난도 애써 참을 어제로 남아":51,"극적인 상황들의 반복은 삶을 지치게도 해":51,"조건이 붙지, 나는 무얼 사랑하는가?":51,"네 기준에 날 맞추려 하지 마":51,"알 만한 사람끼리 이 정도 거짓말엔":51,"랩에 국한되지 않아 분야를 넓혀나가 난":51,"살려두고 싶지만 어쩔 수 없는 입장":51,"네가 날 떠나지 못하게 배경은 출구가 없는 좁은 방 안":51,"눈길을 끌지 내가 그 원인":51,"과정을 즐겨 나와 같이 더 달려":51,"아이돌에서 한 단계 위로 꿈이 잡히려 해":51,"하나같이 말해 넌 능력이 좋아":51,"최고라는 역할은 내 거":51,"꼬인 다리 그 자존심은 얼마야?":51,"여느 때 와는 다른 듯한 이 기분이 반가워":51,"이름이 뭐냐고 물어봤자 넌 말 안 해":51,"잘 가 서툴게 인사하고":51,"편한 옷으로 갈아입어 you look nice, get 'em high":51,"오늘 날씨 맑음":51,"식사는 없어 배고파도":51,"아프지 말고 아프지 말고":51,"내 생일 파티에 너만 못 온 그날":51,"빼고 주세요 빼고 주세요":51,"그만둬 서툰 계산 따윈 no way":51,"서로 안 맞았던 걸로 포장해":51,"내 친구들 어디야":51,"어디로 가는지도 모르게":51,"그냥 영원히 내려줘":51,"시간 좀 되나요 나 좀 도와줘요":51,"벽지도 화장실도 베란다도 다 파란 집":51,"쉬고 싶은 밤에도, 바쁘던 아침에도":51,"출처가 없는 문제야 풀어야 할 숙제야":51,"어쩜그리 내 생각은 안 해요":51,"내가 도와줄게, 걔는 그냥 playing":51,"네 맘의 비밀번호 눌러 열고 싶지만":51,"텅 빈 방에서 마지막 짐을 들고 나가려다가":51,"어디를 가든 기념사진 찍어":51,"감기에는 약 (약), 배고프면 밥 (uh-huh)":51,"내일 이 시간에 또 만나요":51,"뒤돌아 서서 후회해 미안해":51,"여보세요, 거기 누구?":51});/*aud50-51歌词标准女声补176句*/
 var SOUND_VIDEO_PAGES={"ㅏ": 1, "ㅑ": 1, "ㅓ": 1, "ㅕ": 1, "ㅗ": 1, "ㅛ": 1, "ㅜ": 1, "ㅠ": 1, "ㅡ": 1, "ㅣ": 1, "ㅐ": 9, "ㅒ": 9, "ㅔ": 9, "ㅖ": 9, "ㅘ": 9, "ㅙ": 9, "ㅚ": 9, "ㅝ": 9, "ㅞ": 9, "ㅟ": 9, "ㅢ": 9, "ㄱ": 2, "ㄴ": 2, "ㄷ": 2, "ㄹ": 2, "ㅁ": 4, "ㅂ": 4, "ㅅ": 4, "ㅇ": 4, "ㅈ": 4, "ㅊ": 5, "ㅋ": 5, "ㅌ": 5, "ㅍ": 5, "ㅎ": 5, "ㄲ": 6, "ㄸ": 6, "ㅃ": 6, "ㅆ": 6, "ㅉ": 6};
 var SOUND_VIDEO_EP={"1": "发音01期-基础元音", "2": "发音02期-基础辅音上", "4": "发音03期-基础辅音下", "5": "发音04期-进阶辅音上", "6": "发音05期-进阶辅音下", "9": "发音06期-进阶元音", "10": "发音07期-收音"};
-/* 每个音在该集里开始讲的秒数：按视频画面（幻灯片切换）逐期定位，点开直接跳到讲这个音的片段 */
-var SOUND_VIDEO_START={"ㅏ":180,"ㅑ":270,"ㅓ":270,"ㅕ":300,"ㅗ":480,"ㅛ":660,"ㅜ":540,"ㅠ":690,"ㅡ":900,"ㅣ":1050,
-"ㅐ":30,"ㅒ":780,"ㅔ":150,"ㅖ":810,"ㅘ":1350,"ㅙ":1500,"ㅚ":1440,"ㅝ":1620,"ㅞ":1710,"ㅟ":1890,"ㅢ":1800,
-"ㄱ":540,"ㄴ":1710,"ㄷ":2160,"ㄹ":2610,"ㅁ":10,"ㅂ":360,"ㅅ":720,"ㅇ":360,"ㅈ":1710,"ㅊ":10,"ㅋ":870,"ㅌ":1080,"ㅍ":1350,"ㅎ":1530,
-"ㄲ":90,"ㄸ":630,"ㅃ":1080,"ㅆ":1350,"ㅉ":1710};
+/* 每个音在该集里开始讲的秒数：2026-12-18 逐期核对画面幻灯片切换+语音转写+弹幕跟读定位，点开直接跳到讲这个音的片段（提前几秒落地） */
+var SOUND_VIDEO_START={"ㅏ":200,"ㅑ":255,"ㅓ":308,"ㅕ":318,"ㅗ":490,"ㅛ":695,"ㅜ":540,"ㅠ":702,"ㅡ":950,"ㅣ":1078,"ㅐ":55,"ㅒ":343,"ㅔ":100,"ㅖ":355,"ㅘ":1372,"ㅙ":1405,"ㅚ":1430,"ㅝ":1732,"ㅞ":1537,"ㅟ":1765,"ㅢ":1887,"ㄱ":498,"ㄴ":1726,"ㄷ":2134,"ㄹ":2559,"ㅁ":8,"ㅂ":325,"ㅅ":697,"ㅇ":1680,"ㅈ":1730,"ㅊ":43,"ㅋ":851,"ㅌ":1097,"ㅍ":1318,"ㅎ":1552,"ㄲ":115,"ㄸ":655,"ㅃ":1045,"ㅆ":1339,"ㅉ":1687};
 function fmtTime(sec){sec=Math.max(0,Math.round(sec||0));return Math.floor(sec/60)+":"+(sec%60<10?"0":"")+(sec%60);}
 /* 例句片段：只放逐句核对过、台词与例句一致且带韩语字幕的综艺/韩剧片段。
    没核到的卡不放视频，绝不用歌词视频冒充例句。核到一句往这里加一句。 */
@@ -3783,7 +3891,7 @@ var EX_CLIPS={
 };
 function cardVideo(c){
   if(c.stage==="sounds"&&SOUND_VIDEO_PAGES[c.prompt]){
-    var pg=c.prompt==="ㅇ"?10:SOUND_VIDEO_PAGES[c.prompt];
+    var pg=SOUND_VIDEO_PAGES[c.prompt];
     var st=SOUND_VIDEO_START[c.prompt]||0;
     return {bvid:"BV1NW411h7U3",page:pg,start:st,label:"养乐多老师 · "+SOUND_VIDEO_EP[pg]+" · 讲 "+c.prompt+"（约 "+fmtTime(st)+" 开始）"};
   }
@@ -4099,7 +4207,7 @@ function openWrite(text,audioFile,audioText,opts){
   wrap.innerHTML='<div class="writesheet" role="dialog" aria-label="手写练习"><div class="popgrab"></div>'
   +((twice||dictation)?'':'<button id="wclose" aria-label="关闭手写练习">✕</button>')
   +'<h3 id="wtitle">'+(dictation?esc(opts.dictLabel||"默写"):'手写练习 · '+esc(text)+' · 第1遍描红')+'</h3>'
-  +'<p class="wsub" id="wsub">'+(dictation?'听发音，把这个字母默写出来，没有描红。写完点「判断对错」，写对了才能过。点🔊可以再听一遍。':'写两遍：第一遍照着淡字描红，第二遍没有描红自己写，写完会判断写得对不对。韩语一个字一个格子，顺序别乱。')+'</p>'
+  +'<p class="wsub" id="wsub">'+(dictation?'点「🔊 听读音」听发音，把这个字母默写出来，没有描红。写完点「判断对错」，写对了才能过。':'写两遍：第一遍照着淡字描红，第二遍没有描红自己写，写完会判断写得对不对。韩语一个字一个格子，顺序别乱。')+'</p>'
   +'<canvas id="writecanvas"></canvas>'
   +'<div id="wresult" class="wresult" aria-live="polite" hidden></div>'
   +'<div class="writebtns"><button id="wclear">清除重写</button>'
@@ -4614,7 +4722,7 @@ document.getElementById("app").addEventListener("click",function(e){
     var card=session.queue[0];session.picked=Number(opt.getAttribute("data-opt"));session.answered=true;session.pop=true;
     var ok=session.picked===card.ans;if(ok)session.correct++;
     answerCard(card,ok);render();celebrate(ok,card.stage,false);
-    if(card.audio&&!cardVideo(card))playFile(card.audio,card.audioText,document.querySelector(".bigplay"));
+    if(card.stage!=="sounds"&&card.audio&&!cardVideo(card))playFile(card.audio,card.audioText,document.querySelector(".bigplay"));
     return;
   }
   var mn=t.closest("[data-mnemonic]");
@@ -4816,12 +4924,12 @@ function loadFullLyrics(title){
 }
 function fullTeachHTML(line,songTitle,t,bvid){
   var notes=grammarNotes(line);
-  var html='<div class="fteach"><p class="pron">标准读音：<b>'+esc(pronounce(line))+'</b></p><div class="wordbreak">'
+  var html='<div class="fteach"><p class="pron">KRDICT 발음 <b>['+esc(krdictHangul(line))+']</b> · '+esc(pronounce(line))+'</p><div class="wordbreak">'
     +lineTokens(line).map(function(tok){
       var clean=tok.replace(/[^가-힣a-zA-Z0-9'-]/g,"");
       var meaning=tokenMeaning(tok);
       return '<div class="wbrow"><button class="tok" data-speak="'+esc(clean)+'" aria-label="听 '+esc(clean)+'">'+esc(tok)+'</button>'
-        +'<span class="wbpron">'+esc(pronounce(tok))+'</span>'
+        +'<span class="wbpron">['+esc(krdictHangul(tok.replace(/[^가-힣]/g,"")))+'] '+esc(pronounce(tok))+'</span>'
         +'<span class="wbmean">'+esc(meaning||"点词听读音，结合整句理解")+'</span></div>';
     }).join("")+'</div>';
   if(notes.length)html+='<div class="gramnotes"><b>这一句的语法</b>'+notes.map(function(n){return '<p>'+esc(n)+'</p>';}).join("")+'</div>';

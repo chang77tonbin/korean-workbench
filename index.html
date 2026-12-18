@@ -900,6 +900,22 @@ html,body{overflow-x:hidden;overflow-y:auto}
 .selfcheck ul{margin:10px 0;padding-left:20px;line-height:1.65}
 .selfcheck .ok{color:#177245}.selfcheck .bad{color:#b42318;font-weight:700}
 .selfcheck textarea{width:100%;min-height:120px;box-sizing:border-box;border-radius:12px;padding:10px;font-size:13px}
+/* ===== 全页遮挡修复：所有弹窗统一高于底栏(.tabs z-index:95)，底部按钮不再被底栏遮挡 =====
+   章节目录110 < 答错教学120 < 手写130(从教学页打开) < 谐音/视频/终点惊喜140 < 庆祝特效150(不挡点击) */
+.sheetwrap{z-index:110!important}
+.popwrap{z-index:120!important}
+.writewrap{z-index:130!important}
+.mnsheet,.vidsheet{z-index:140!important}
+.fxwrap{z-index:150!important;pointer-events:none!important}
+#bgmbar,#bgmpanel,#bgmmini{z-index:96!important}
+#bgmbar{bottom:calc(68px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+#bgmpanel{bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+.sheet,.mnin,.writesheet,.vidsheet .vin{max-height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-padding-bottom:88px}
+.vidsheet .vin{padding-bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.mnin .popbtns,.vidsheet .popbtns{position:sticky!important;bottom:calc(-18px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5;flex-wrap:wrap;background:#fff7fa;padding:10px 0 calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.vidsheet .popbtns{background:#fffdf5}
+.mnin .popbtns button,.vidsheet .popbtns button{flex:1 1 auto;min-height:48px}
+.writebtns{position:sticky;bottom:calc(-18px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5;background:#fffdf0;padding:10px 0 calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 </style>
 </head>
 <body>
@@ -1689,8 +1705,17 @@ function runSelfCheck(){
       var ok=c.audio||(typeof STDKEY!=="undefined"&&STDKEY[c.audioText])||(typeof AUDKEY!=="undefined"&&AUDKEY[c.audioText])||(typeof TOKAUDIO!=="undefined"&&TOKAUDIO[c.audioText]);
       if(!ok)wordMiss++;});
     add(wordMiss===0,"读音·单词标准女声",wordTotal+"张，缺预录"+wordMiss);
-    var lyricFallback=(typeof cardSentenceVideoHTML==="function")?String(cardSentenceVideoHTML).indexOf("歌词里这一句")>=0:true;
-    add(!lyricFallback,"例句视频·无健身/歌词冒充",lyricFallback?"仍有歌词视频兜底":"只放韩剧/综艺/动画台词");
+    var lyricFallback=(typeof cardSentenceVideoHTML==="function")&&String(cardSentenceVideoHTML).indexOf("歌词里这一句")>=0;
+    var wordVid=0,wordVidTotal=0;
+    CARDS.forEach(function(c){if(c.stage!=="words")return;wordVidTotal++;
+      if(EX_CLIPS[c.id]||clipMatchFor(c)||(c.kpop&&c.kpop.bvid)||songLineMatchFor(c))wordVid++;});
+    add(lyricFallback&&wordVid>=400,"例句视频·单词已恢复","单词"+wordVidTotal+"张，有例句视频"+wordVid+"张（韩剧/综艺/动画台词优先，歌词兜底，无健身视频）");
+    var zOk=true,zDetail="";
+    [[".tabs",95],[".sheetwrap",110],[".popwrap",120],[".writewrap",130],[".mnsheet",140],[".vidsheet",140]].forEach(function(pair){
+      var el=document.createElement("div");el.className=pair[0].slice(1);el.style.cssText="position:fixed;visibility:hidden";
+      document.body.appendChild(el);var z=parseInt(getComputedStyle(el).zIndex,10);el.remove();
+      zDetail+=pair[0]+"="+z+" ";if(z!==pair[1])zOk=false;});
+    add(zOk,"遮盖·弹窗高于底栏",zDetail+"（底栏95，弹窗底部按钮不被遮挡）");
     var ff=getComputedStyle(document.body).fontFamily;
     var probe=document.createElement("span");probe.textContent="이름 한국어 名字";probe.style.cssText="position:absolute;visibility:hidden;font-size:20px";document.body.appendChild(probe);
     var pw=probe.getBoundingClientRect().width;probe.remove();
@@ -3756,14 +3781,41 @@ function sentenceVideoHTML(meta,line,zh,bvid,start,mark){
   +'<button class="primary" data-video="'+esc(bvid)+'" data-start="'+(start||0)+'">▶ 看这一句（视频跳到 '+fmtTime(start||0)+'，卡里直接播）</button><div class="video-slot"></div>'
   +'</div>';
 }
+/* 单词例句视频恢复：韩剧/综艺/动画台词优先，歌词例句兜底（标明是歌词，跳到含这个词的那一句）。
+   健身操/无关视频不恢复；显示的句子就是视频里唱/说的那一句，没对上的不硬凑。 */
+var __songLinePool=null,__songMatchCache={};
+function songLineMatchFor(c){
+  if(!c||(c.stage!=="words"&&c.stage!=="scenes")||!c.prompt||c.prompt.length<2)return null;
+  if(c.prompt==="사과"||c.prompt==="사과하다"||c.prompt==="하자")return null;
+  if(c.id in __songMatchCache)return __songMatchCache[c.id];
+  if(!__songLinePool){__songLinePool=[];var seen={};
+    CARDS.forEach(function(x){var k=x.kpop;if(k&&k.bvid&&k.line){var key=k.bvid+"|"+k.line;if(!seen[key]){seen[key]=1;__songLinePool.push(k);}}});}
+  var base=c.prompt.split("/")[0].trim(),variants=[base];
+  if(/하다$/.test(base)&&base.length>=4)variants.push(base.slice(0,-2));
+  if(/되다$/.test(base)&&base.length>=4)variants.push(base.slice(0,-2));
+  if(/다$/.test(base)&&base.length>=3)variants.push(base.slice(0,-1));
+  variants=variants.map(function(v){return v.trim();}).filter(function(v,i){return v.length>=2&&/[가-힣]$/.test(v)&&variants.indexOf(v)===i;});
+  var hit=null;
+  for(var vi=0;vi<variants.length&&!hit;vi++){
+    var v=variants[vi];
+    var re=new RegExp("(^|[\\s\"“'(])"+v.replace(/[.*+?^${}()|[\\]\\]/g,"\\$&")+"(은|는|이|가|을|를|에|에서|도|만|와|과|랑|의|으로|로|부터|까지|처럼|보다|하고|입니다|이에요|예요|이야|이다|야|세요|니까|면|게요|한|할|하는|해서|하면|했|해요|합니다|고|지|잖아|거든|는데|면서|지만|거나|도록|게|기|이|히)?([\\s.,!?…\"')]|$)");
+    for(var pi=0;pi<__songLinePool.length;pi++){var k=__songLinePool[pi];
+      if(re.test(k.line)){hit={line:k.line,zh:k.zh,bvid:k.bvid,start:k.start||0,mark:v,song:k.song,artist:k.artist};break;}}
+  }
+  __songMatchCache[c.id]=hit;
+  return hit;
+}
 function cardSentenceVideoHTML(c){
   if(EX_CLIPS[c.id])return "";
-  /* 优先级：韩剧/综艺片段里有这个词/这个语法 > 动画片段 > 歌词（歌词难辨认，只作备选并标明是歌词） */
+  /* 优先级：韩剧/综艺片段里有这个词/这个语法 > 动画片段 > 这张卡自己的歌词例句 > 歌词池里含这个词的一句 */
   var m=clipMatchFor(c);
   if(m)return sentenceVideoHTML((m.kind==="variety"?"📺 综艺片段里这一句 · ":m.kind==="anime"?"🐧 动画片段里这一句 · ":"📺 韩剧片段里这一句 · ")+m.src+" · 含韩语字幕",m.line,m.zh,m.bvid,m.start,m.mark||c.prompt);
   var g=grammarClipMatchFor(c);
   if(g)return sentenceVideoHTML((g.kind==="variety"?"📺 综艺片段里这个语法 · ":g.kind==="anime"?"🐧 动画片段里这个语法 · ":"📺 韩剧片段里这个语法 · ")+g.src+" · 含韩语字幕",g.line,g.zh,g.bvid,g.start,g.mark);
-  /* 健身操/无关视频和歌词视频全部清掉：例句只放韩剧、综艺、动画里含这个词/这句且带韩语字幕的台词；没核到的不硬凑。 */
+  var k=c.kpop;
+  if(k&&k.bvid&&k.line)return sentenceVideoHTML("🎤 歌词里这一句 · "+(k.artist?k.artist+" ":"")+"《"+k.song+"》 · 含这个词",k.line,k.zh,k.bvid,k.start||0,k.surface||c.prompt);
+  var s=songLineMatchFor(c);
+  if(s)return sentenceVideoHTML("🎤 歌词里这一句 · "+(s.artist?s.artist+" ":"")+"《"+s.song+"》 · 含这个词",s.line,s.zh,s.bvid,s.start,s.mark);
   return "";
 }
 function detailHTML(c,auto,noVideo){

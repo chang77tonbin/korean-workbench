@@ -1860,9 +1860,9 @@ function runSelfCheck(){
       var oldSave=parseSave(JSON.stringify({store:{cards:{"word-1-6":{streak:2,seen:3,next:1,last:1}},game:{unlocked:5,stars:{"1":3}}}}));
       add(oldSave.cards["word-1-6"].seen===3&&oldSave.game.unlocked===5,"存档·旧存档迁移兼容","旧格式存档可导入，卡片进度/关卡不丢");
     }catch(e){add(false,"存档·旧存档迁移兼容","旧格式导入失败："+(e&&e.message||e));}
-    var entryFns=["grammarNotes","krdictWord","scoreReading","startReading","playPronunciation","save","parseSave"];
-    var entryMiss=entryFns.filter(function(n){return typeof window[n]!=="function"&&typeof eval(n)!=="function";});
-    add(entryMiss.length===0,"入口·功能函数齐全",entryMiss.length?("缺："+entryMiss.join("、")):entryFns.join("/")+" 都在");
+    var entryFns=[["grammarNotes",typeof grammarNotes],["krdictWord",typeof krdictWord],["scoreReading",typeof scoreReading],["startReading",typeof startReading],["playPronunciation",typeof playPronunciation],["save",typeof save],["parseSave",typeof parseSave]];
+    var entryMiss=entryFns.filter(function(p){return p[1]!=="function";}).map(function(p){return p[0];});
+    add(entryMiss.length===0,"入口·功能函数齐全",entryMiss.length?("缺："+entryMiss.join("、")):entryFns.map(function(p){return p[0];}).join("/")+" 都在");
     add("WARN","读音·待人工审核","의 作助词读[의/에]两可、할 수 这类跨词连音/紧音、未收进例外表的ㄴ첨가复合词，规则引擎不硬判，需人工抽查词典");
     var zOk=true,zDetail="";
     [[".tabs",95],[".sheetwrap",110],[".popwrap",120],[".writewrap",130],[".mnsheet",140],[".vidsheet",140]].forEach(function(pair){
